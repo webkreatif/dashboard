@@ -8,6 +8,7 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import { fontSans } from "@/config/fonts";
+import Context from "./context";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -47,9 +48,11 @@ export default function RootLayout({
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <main className="container">
-            {children}
-          </main>
+          <Context>
+            <main className="container">
+              {children}
+            </main>
+          </Context>
         </Providers>
       </body>
     </html>
