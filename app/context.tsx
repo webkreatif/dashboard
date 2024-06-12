@@ -10,14 +10,19 @@ import { FirebaseAnalyticsContext } from "@/stores/FirebaseAnalyticsStore";
 import { Auth, User, getAuth, onAuthStateChanged } from "firebase/auth";
 import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import { usePathname, useRouter } from "next/navigation";
+import { UserDataContext } from "@/stores/UserDataStore";
 
 export default function Context({ children }: {
     children: React.ReactNode;
 }) {
+    const router = useRouter();
+    const path = usePathname();
     const [firebaseApp, setFirebaseApp] = useState<FirebaseApp | null>(null);
     const [firebaseAnalytics, setFirebaseAnalytics] = useState<Analytics | null>(null);
     const [firebaseAuth, setFirebaseAuth] = useState<Auth | null>(null);
     const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+    const [userData, setUserData] = useState<Map<string, any> | null>(null);
 
     useEffect(() => {
         if (!firebaseApp) {
@@ -37,21 +42,22 @@ export default function Context({ children }: {
         if (firebaseApp && !firebaseAuth) {
             const auth = getAuth(firebaseApp);
 
+            if (auth) {
+                onAuthStateChanged(auth, (user) => {
+                    if (!user && (path !== "/login" && path !== "/register")) {
+                        router.push("/login");
+                    }
+
+                    setFirebaseUser(user);
+                });
+            }
+
             setFirebaseAuth(auth);
-        }
-
-        if (firebaseAuth) {
-            const unsubscribe = onAuthStateChanged(firebaseAuth, (user) => {
-                setFirebaseUser(user);
-            });
-
-            return unsubscribe;
         }
     }, [
         firebaseApp,
         firebaseAnalytics,
-        firebaseAuth,
-        firebaseUser
+        firebaseAuth
     ])
 
     return (
@@ -59,7 +65,9 @@ export default function Context({ children }: {
             <FirebaseAuthContext.Provider value={firebaseAuth}>
                 <FirebaseAnalyticsContext.Provider value={firebaseAnalytics}>
                     <FirebaseUserContext.Provider value={firebaseUser}>
-                        {children}
+                        <UserDataContext.Provider value={[userData, setUserData]}>
+                            {children}
+                        </UserDataContext.Provider>
                     </FirebaseUserContext.Provider>
                 </FirebaseAnalyticsContext.Provider>
             </FirebaseAuthContext.Provider>

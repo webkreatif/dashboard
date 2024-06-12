@@ -60,6 +60,7 @@ export default function Page() {
                             </button>
                         }
                             type={passwordVisible ? "text" : "password"} />
+                        <Link href={"/reset"} className="text-sm text-center text-default-400">Lupa Password?</Link>
                     </CardBody>
                     <CardFooter className="mt-10 flex flex-col gap-y-4">
                         <Button type="submit" color="primary" radius="none" className="w-full">Masuk Kembali</Button>
