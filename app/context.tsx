@@ -12,6 +12,8 @@ import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { usePathname, useRouter } from "next/navigation";
 import { UserDataContext } from "@/stores/UserDataStore";
+import { fetchUserData } from "./actions";
+import Loading from "@/components/loading";
 
 export default function Context({ children }: {
     children: React.ReactNode;
@@ -45,9 +47,19 @@ export default function Context({ children }: {
             if (auth) {
                 onAuthStateChanged(auth, (user) => {
                     if (!user && (path !== "/login" && path !== "/register")) {
-                        router.push("/login");
+                        return router.push("/login");
                     }
 
+                    user?.getIdToken().then(token => {
+                        fetchUserData(token).then(data => {
+                            if (!data) {
+                                return router.push("/register/information")
+                            }
+
+                            setUserData(data)
+                            console.log(data)
+                        })
+                    })
                     setFirebaseUser(user);
                 });
             }
