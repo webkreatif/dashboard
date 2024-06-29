@@ -5,9 +5,14 @@ export async function fetchUserData(token: string) {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": token
+            "Authorization": token,
+            "Api-Key": process.env.API_KEY!
         }
     })
+
+    if (res.status === 404) {
+        return null
+    }
 
     if (res.ok) {
         const data = await res.json()

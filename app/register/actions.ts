@@ -18,13 +18,14 @@ export async function registerAccount({
     state: string,
     zip: string,
     country: string
-}, 
+},
     uid: string
 ): Promise<boolean> {
     const res = await fetch(process.env.BASE_API_URL + "/user/register/" + uid, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Api-Key": process.env.API_KEY!
         },
         body: JSON.stringify({
             username,
