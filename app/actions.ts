@@ -6,7 +6,7 @@ export async function fetchUserData(token: string) {
         headers: {
             "Content-Type": "application/json",
             "Authorization": token,
-            "Api-Key": process.env.API_KEY!
+            "X-Api-Key": process.env.API_KEY!
         }
     })
 

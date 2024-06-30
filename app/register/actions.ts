@@ -25,7 +25,7 @@ export async function registerAccount({
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Api-Key": process.env.API_KEY!
+            "X-Api-Key": process.env.API_KEY!
         },
         body: JSON.stringify({
             username,
