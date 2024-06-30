@@ -57,7 +57,6 @@ export default function Context({ children }: {
                             }
 
                             setUserData(data)
-                            console.log(data)
                         })
                     })
                     setFirebaseUser(user);
