@@ -1,17 +1,13 @@
 "use client"
 
-import { useContext, useEffect, useState } from "react";
-import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import { useContext } from "react";
 import { UserDataContext } from "@/stores/UserDataStore";
-import { fetchUserData } from "./actions";
 import Breadcrumb from "@/components/breadCrumb";
 import HomeCard from "@/components/homeCard";
 import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue } from "@nextui-org/table";
 import { Divider } from "@nextui-org/divider";
 import Loading from "@/components/loading";
-import Image from "next/image";
 import Navbar from "@/components/navbar";
-import { useRouter } from "next/navigation";
 
 const rows = [
   {

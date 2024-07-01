@@ -7,7 +7,6 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import Context from "./context";
-import Script from "next/script";
 
 const outfit = Outfit({
   subsets: ["latin"],

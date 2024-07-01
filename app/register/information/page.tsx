@@ -5,9 +5,9 @@ import { Input } from "@nextui-org/input";
 import { Button } from "@nextui-org/button";
 import Image from "next/image";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import { use, useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { registerAccount } from "../actions";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
     const router = useRouter()

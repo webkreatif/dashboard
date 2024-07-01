@@ -13,7 +13,6 @@ import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { usePathname, useRouter } from "next/navigation";
 import { UserDataContext } from "@/stores/UserDataStore";
 import { fetchUserData } from "./actions";
-import Loading from "@/components/loading";
 
 export default function Context({ children }: {
     children: React.ReactNode;

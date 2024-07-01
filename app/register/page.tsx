@@ -12,7 +12,6 @@ import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { authErrorMessage } from "@/config/errorMessage";
 import { FirebaseError } from "firebase/app";
-import { Select, SelectSection, SelectItem } from "@nextui-org/select";
 import { registerAccount } from "./actions";
 import { useRouter } from "next/navigation";
 
