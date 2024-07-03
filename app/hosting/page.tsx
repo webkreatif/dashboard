@@ -27,7 +27,7 @@ export default function Page() {
             <section>
                 {data && data.length > 0 ? data?.map((item) => (
                     <div className="text-white">
-                        {item.Title}
+                        {item.title}
                     </div>
                 )) : (
                     <Loading fullScreen={false} />
