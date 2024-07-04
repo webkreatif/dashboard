@@ -1,4 +1,4 @@
-import {nextui} from '@nextui-org/theme'
+import { nextui } from '@nextui-org/theme'
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -12,15 +12,10 @@ module.exports = {
       padding: "1.5rem",
       center: true,
     },
-    extend: {
-      colors: {
-        white: '#EBE9FC'
-      }
-    },
   },
   darkMode: "class",
   plugins: [nextui({
-    defaultTheme: 'dark',
+    defaultTheme: 'light',
     themes: {
       dark: {
         colors: {
@@ -29,6 +24,15 @@ module.exports = {
           secondary: "#020024",
           foreground: '#EBE9FC',
           accent: '#0600C2'
+        }
+      },
+      light: {
+        colors: {
+          background: "#FBFBFE",
+          primary: "#4C44F3",
+          secondary: "#DDDBFF",
+          foreground: '#050316',
+          accent: '#443DFF'
         }
       }
     }
