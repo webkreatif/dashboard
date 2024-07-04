@@ -131,7 +131,7 @@ export default function Page() {
                         </div>
                     </CardBody>
                     <CardFooter className="mt-10 flex flex-col gap-y-4">
-                        <Button type="submit" color="primary" radius="none" className="w-full">Buat Akun</Button>
+                        <Button type="submit" color="primary" radius="none" className="w-full font-semibold">Buat Akun</Button>
                         <Link href={"/login"} className="w-full">
                             <Button color="default" radius="none" className="w-full">Masuk Akun</Button>
                         </Link>

@@ -63,7 +63,7 @@ export default function Page() {
                         <Link href={"/reset"} className="text-sm text-center text-default-400">Lupa Password?</Link>
                     </CardBody>
                     <CardFooter className="mt-10 flex flex-col gap-y-4">
-                        <Button type="submit" color="primary" radius="none" className="w-full">Masuk Kembali</Button>
+                        <Button type="submit" color="primary" radius="none" className="w-full font-semibold">Masuk Kembali</Button>
                         <Link href={"/register"} className="w-full">
                             <Button color="default" radius="none" className="w-full">Buat Akun</Button>
                         </Link>

@@ -50,7 +50,7 @@ export default function Page() {
                             <Input isRequired required name="email" label="Email" radius="none" variant="faded" labelPlacement="outside" />
                         </CardBody>
                         <CardFooter className="mt-10 flex flex-col gap-y-4">
-                            <Button type="submit" color="primary" radius="none" className="w-full">Reset Password</Button>
+                            <Button type="submit" color="primary" radius="none" className="w-full font-semibold">Reset Password</Button>
                         </CardFooter>
                     </form>
                 </Card>
@@ -70,7 +70,7 @@ export default function Page() {
                         <p className="text-center text-sm w-1/2 text-default-400">Email reset password telah terkirim, silahkan cek email anda untuk melanjutkan proses reset password.</p>
                     </CardHeader>
                     <CardFooter className="mt-10 flex flex-col gap-y-4">
-                        <Button onClick={() => router.push("/login")} color="primary" radius="none" className="w-full">Kembali</Button>
+                        <Button onClick={() => router.push("/login")} color="primary" radius="none" className="w-full font-semibold">Kembali</Button>
                     </CardFooter>
                 </Card>
             </main>

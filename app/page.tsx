@@ -72,7 +72,7 @@ export default function Home() {
   }
 
   return (
-    <main className="text-white py-10">
+    <main className="py-10 text-foreground">
       <Navbar />
 
       <Divider className="my-5" />
