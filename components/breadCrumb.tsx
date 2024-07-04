@@ -14,7 +14,7 @@ export default function Breadcrumb() {
                 if (item === "") return null
 
                 return (
-                    <BreadcrumbItem className="capitalize" key={index} href={`${path.split(item)[0]}${item}`}>{item}</BreadcrumbItem>
+                    <BreadcrumbItem className="capitalize" key={index} href={`${path.split(item)[0]}${item}`}>{item.split("-").join(" ")}</BreadcrumbItem>
                 )
             })}
         </Breadcrumbs>
