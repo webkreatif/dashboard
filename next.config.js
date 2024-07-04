@@ -1,4 +1,13 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
+const nextConfig = {
+    images: {
+        remotePatterns: [
+            {
+                hostname: "test-directus.webkreatif.id",
+                protocol: "https",
+            }
+        ]
+    }
+}
 
 module.exports = nextConfig
