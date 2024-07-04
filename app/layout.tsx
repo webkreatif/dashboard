@@ -7,6 +7,7 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import Context from "./context";
+import Theme from "./theme";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -45,16 +46,18 @@ export default function RootLayout({
     <html suppressHydrationWarning lang="en">
       <body
         className={clsx(
-          "min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-white",
+          "min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-foreground light:selection:text-background",
           rubik.className,
         )}
       >
-        <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <Context>
-            <main className="container">
-              {children}
-            </main>
-          </Context>
+        <Providers themeProps={{ attribute: "class" }}>
+          <Theme>
+            <Context>
+              <main className="container">
+                {children}
+              </main>
+            </Context>
+          </Theme>
         </Providers>
       </body>
     </html>
