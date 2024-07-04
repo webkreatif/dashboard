@@ -14,12 +14,15 @@ export default function Navbar() {
   return (
     <nav>
       <div className="mb-10 flex justify-between items-center">
-        <Image src="/logo-long.png" width={200} height={50} alt="Logo" className="w-32 md:w-40" />
+        <Link href={"https://www.webkreatif.id"} className="flex items-center gap-x-2">
+          <Image src="/logo-transparent.png" width={200} height={200} alt="Logo" className="w-12" />
+          <h1 className=" font-semibold">Web Kreatif</h1>
+        </Link>
         <Popover placement="bottom-end">
           <PopoverTrigger>
             <div className="flex items-center gap-x-3 justify-center cursor-pointer">
               <p className="text-sm md:text-xl">{userData ? userData.username : "Akun Saya"}</p>
-              <UserIcon className="fill-white size-5 mt-1" />
+              <UserIcon className="fill-foreground size-5 mt-1" />
             </div>
           </PopoverTrigger>
           <PopoverContent className="flex flex-col items-start px-5 py-3">
