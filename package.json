@@ -33,7 +33,6 @@
 		"@types/react-dom": "18.3.0",
 		"@typescript-eslint/eslint-plugin": "^7.10.0",
 		"@typescript-eslint/parser": "^7.10.0",
-		"@webkreatif/directus-manager": "^0.0.5",
 		"autoprefixer": "10.4.19",
 		"clsx": "^2.0.0",
 		"eslint": "^8.56.0",
@@ -54,6 +53,7 @@
 		"postcss": "8.4.38",
 		"react": "18.3.1",
 		"react-dom": "18.3.1",
+		"react-markdown": "^9.0.1",
 		"tailwind-variants": "^0.1.20",
 		"tailwindcss": "3.4.3",
 		"typescript": "5.0.4"
