@@ -33,7 +33,7 @@ export default function Page() {
 
             <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-5 gap-3">
                 {data && data.length > 0 ? data?.filter(v => v.title.toLowerCase().includes(search.toLowerCase())).map((item) => (
-                    <Card key={item.id} className="w-full aspect-auto md:aspect-[3/4] md:px-3 md:py-2 lg:px-4 lg:py-3 border-2" style={{ borderColor: item.theme_color }}>
+                    <Card key={item.id} className="w-full aspect-auto md:aspect-[3/4] md:px-3 md:py-2 lg:px-4 lg:py-3 border-2 border-primary" style={{ borderColor: item.theme_color }}>
                         <CardBody className="flex flex-col justify-between">
                             <div className="h-full flex items-center">
                                 <Image priority alt={item.title} width={1000} height={1000} src={`https://test-directus.webkreatif.id/assets/${item.image}`} className="object-cover" />

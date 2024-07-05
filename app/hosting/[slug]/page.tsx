@@ -18,6 +18,7 @@ import Breadcrumb from "@/components/breadCrumb";
 export default function Page() {
     const [data, setData] = useState<any | null>(null)
     const { slug } = useParams() as { slug: string }
+    const [search, setSearch] = useState<string>("")
 
     useEffect(() => {
         getHosting(slug).then(res => {
@@ -48,19 +49,41 @@ export default function Page() {
 
             <section className="mt-5">
                 <div className="md:grid flex flex-col-reverse md:grid-cols-4 lg:grid-cols-6 gap-5 justify-between">
-                    <div className="md:col-span-3 lg:col-span-5 mt-5 md:mt-0">
+                    <div className="md:col-span-3 lg:col-span-4 mt-5 md:mt-0">
                         <h1 className="text-2xl lg:text-4xl font-semibold">{data.title}</h1>
-                        <Markdown className="mt-5 text-sm">{data.description}</Markdown>
+                        <Markdown className="mt-5 text-sm hidden md:block text-balance">{data.description}</Markdown>
                     </div>
+                    <div className="hidden lg:block" />
                     <Image priority alt={data.title} width={200} height={200} src={`https://test-directus.webkreatif.id/assets/${data.image}`} className="object-cover w-full" />
                 </div>
 
-                <div>
+                <Divider className="my-5" />
+
+                <Input placeholder="Cari produk" className="w-full" onValueChange={(v) => setSearch(v)} />
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 mt-5">
                     {/* @ts-ignore */}
-                    {data.variant && data.variant.length > 0 ? data.variant.map((item) => (
-                        <div>
-                            {item.title}
-                        </div>
+                    {data.variant && data.variant.length > 0 ? data.variant.filter(item => item.title.toLowerCase().includes(search.toLowerCase())).map((item) => (
+                        <Card>
+                            <CardBody>
+                                <div className="flex flex-col md:flex-row justify-between">
+                                    <div>
+                                        <h2 className="font-semibold">
+                                            {item.title}
+                                        </h2>
+                                        <ul className="text-xs mt-3 space-y-1">
+                                            <li>Cpu {item.cpu}</li>
+                                            <li>Ram {item.ram} MB</li>
+                                            <li>Storage {item.storage} GB</li>
+                                        </ul>
+                                    </div>
+                                    <p className="font-semibold text-xl mt-5 md:mt-0">{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.price_per_day)}<span className="text-sm"> / Hari</span></p>
+                                </div>
+                                <Button color="primary" className="mt-5 font-semibold w-full" style={{ backgroundColor: data.theme_color }}>
+                                    Beli
+                                </Button>
+                            </CardBody>
+                        </Card>
                     )) : (
                         <div className="col-span-10">
                             <Loading fullScreen={false} />
