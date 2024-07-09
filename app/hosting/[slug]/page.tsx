@@ -23,7 +23,6 @@ export default function Page() {
     useEffect(() => {
         getHosting(slug).then(res => {
             setData(res)
-            console.log(res)
         })
     }, [])
 
@@ -72,15 +71,18 @@ export default function Page() {
                                             {item.title}
                                         </h2>
                                         <ul className="text-xs mt-3 space-y-1">
-                                            <li>Cpu {item.cpu}</li>
+                                            <li>vCpu {item.cpu}</li>
                                             <li>Ram {item.ram} MB</li>
                                             <li>Storage {item.storage} GB</li>
                                         </ul>
                                     </div>
                                     <p className="font-semibold text-xl mt-5 md:mt-0">{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.price_per_day)}<span className="text-sm"> / Hari</span></p>
                                 </div>
-                                <Button color="primary" className="mt-5 font-semibold w-full" style={{ backgroundColor: data.theme_color }}>
-                                    Beli
+
+                                <Button isDisabled={(item.status === "archived") || (data.status === "archived")} className="font-semibold text-lg w-full p-0 mt-5" style={{ backgroundColor: item.theme_color }} color="primary">
+                                    <Link className="w-full" href={`/order/hosting/${item.slug}`}>
+                                        {(item.status === "archived") || (data.status === "archived") ? "Produk Kosong" : "Beli"}
+                                    </Link>
                                 </Button>
                             </CardBody>
                         </Card>
