@@ -54,7 +54,7 @@ export default function Page() {
     }, [user])
 
     useEffect(() => {
-        if (!data || !duration || !paymentMethod) return
+        if (!user || !duration || !paymentMethod || !data) return
         user?.getIdToken().then(token => {
             setFormDisabled(true)
             getGross(data.price_per_day, parseInt(duration!), paymentMethod!.toLowerCase(), token).then(res => {
@@ -62,7 +62,7 @@ export default function Page() {
                 setFormDisabled(false)
             })
         })
-    }, [user, duration, paymentMethod])
+    }, [user, duration, paymentMethod, data])
 
     function handleOrder() {
         user?.getIdToken().then(token => {
