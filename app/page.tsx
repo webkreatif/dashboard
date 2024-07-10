@@ -71,6 +71,8 @@ export default function Home() {
     return <Loading />;
   }
 
+  console.log(userData);
+
   return (
     <main className="py-10 text-foreground">
       <Navbar />
@@ -80,11 +82,11 @@ export default function Home() {
       <h1 className="text-3xl font-semibold lg:text-4xl mb-5 mt-10">Selamat {greeting}, {userData.username}</h1>
       <Breadcrumb />
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square">
-        <HomeCard title="Diproses" number={0} />
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square font-semibold">
+        <HomeCard title="Saldo" number={new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(userData.balance)} />
         <HomeCard title="Belum Diproses" number={0} />
-        <HomeCard title="Belum Dibayar" number={0} />
-        <HomeCard title="Total Order" number={0} />
+        <HomeCard title="Belum Dibayar" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "pending").length} />
+        <HomeCard title="Total Order" number={userData.checkouts.length} />
       </section>
 
       <div className="mt-20 rounded-lg">

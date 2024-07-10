@@ -6,7 +6,7 @@ export default function HomeCard({
     number
 }: {
     title: string,
-    number: 0
+    number: 0 | string
 }) {
     return (
         <Card isPressable className="w-full aspect-square">
