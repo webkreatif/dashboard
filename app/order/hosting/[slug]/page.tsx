@@ -10,11 +10,15 @@ import { Button } from "@nextui-org/button";
 import { Input } from "@nextui-org/input";
 import Link from "next/link";
 import { createOrder, getGross, getPaymentMethod, getVariantData } from "./actions";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Select, SelectItem } from "@nextui-org/select";
-import Turnstile from "react-turnstile";
+import Turnstile, { useTurnstile } from "react-turnstile";
+import toast, { Toaster } from 'react-hot-toast';
+
 
 export default function Page() {
+    const router = useRouter()
+    const turnstile = useTurnstile()
     const [data, setData] = useState<any | null>()
     const [paymentMethods, setPaymentMethods] = useState<{ key: string, label: string }[] | null>()
     const { slug } = useParams() as { slug: string }
@@ -60,13 +64,38 @@ export default function Page() {
         })
     }, [user, duration, paymentMethod])
 
-
     function handleOrder() {
         user?.getIdToken().then(token => {
-            createOrder(slug, captchaToken!, token, envData!, paymentMethod!.toLowerCase(), price.gross).then(res => {
-                console.log(res)
+            setCaptchaDone(false)
+            createOrder(slug, captchaToken!, token, envData!, paymentMethod!.toLowerCase(), parseInt(duration!)).then(res => {
+                if (!res) return captchaInvalid()
+
+                switch (paymentMethod?.toLowerCase()) {
+                    case "qris":
+                        router.push(res.redirectUrl + "#/other-qris")
+                        break;
+
+                    default:
+                        router.push(res.redirectUrl + `#/bank-transfer/${paymentMethod?.toLowerCase()}-va`)
+                        break;
+                }
             })
         })
+    }
+
+    function captchaInvalid() {
+        toast.custom((t) => (
+            <Card className="border-red-500 border">
+                <CardBody className="font-semibold">
+                    ❌ Captcha tidak valid
+                </CardBody>
+            </Card>
+        ), {
+            position: "top-right"
+        })
+        turnstile.reset()
+        setCaptchaDone(false)
+        setFormDisabled(false)
     }
 
     function updateEnv(name: string, value: string) {

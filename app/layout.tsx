@@ -8,6 +8,7 @@ import { Providers } from "./providers";
 import { siteConfig } from "@/config/site";
 import Context from "./context";
 import Theme from "./theme";
+import { Toaster } from 'react-hot-toast';
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -54,6 +55,8 @@ export default function RootLayout({
           <Theme>
             <Context>
               <main className="container">
+                <Toaster />
+
                 {children}
               </main>
             </Context>

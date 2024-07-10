@@ -48,7 +48,11 @@ export async function getPaymentMethod(token: string) {
     return result.data
 }
 
-export async function createOrder(slug: string, captchaToken: string, userToken: string, env: { name: string, value: string }[], method: string, gross: number) {
+export async function createOrder(slug: string, captchaToken: string, userToken: string, env: { name: string, value: string }[], method: string, duration: number): Promise<{
+    checkoutId: string,
+    redirectUrl: string,
+    method: string,
+} | null> {
     const res = await fetch(process.env.BASE_API_URL + `/checkout/hosting/create/${slug}`, {
         method: "POST",
         headers: {
@@ -61,10 +65,14 @@ export async function createOrder(slug: string, captchaToken: string, userToken:
             data: {
                 env
             },
-            amount: gross,
+            duration,
             method
         })
     })
+
+    if (res.status === 403) {
+        return null
+    }
 
     const result = await res.json()
 
