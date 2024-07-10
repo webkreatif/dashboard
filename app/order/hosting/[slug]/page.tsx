@@ -39,6 +39,8 @@ export default function Page() {
     useEffect(() => {
         if (!data) {
             getVariantData(slug).then(res => {
+                if (res.status.toLowerCase() !== "published") return router.push("/hosting")
+
                 setData(res)
                 setEnvData(res.env.map((env: any) => ({ name: env.name, value: env.default_value })))
             })
@@ -108,6 +110,8 @@ export default function Page() {
     function handlePlaceOrder() {
         setCaptchaDone(true)
         setFormDisabled(true)
+
+        document.getElementById("order-card")?.scrollIntoView()
     }
 
     return (
@@ -239,7 +243,7 @@ export default function Page() {
                         <div className="hidden lg:block" />
                         <Divider className="my-5 md:hidden" />
 
-                        <Card className="w-full h-fit md:sticky md:top-10">
+                        <Card id="order-card" className="w-full h-fit md:sticky md:top-10">
                             <CardHeader className="w-full">
                                 <h1 className="text-center font-semibold md:text-2xl w-full">Informasi Order</h1>
                             </CardHeader>
