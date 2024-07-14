@@ -70,11 +70,18 @@ export default function Page() {
                                         <h2 className="font-semibold">
                                             {item.title}
                                         </h2>
-                                        <ul className="text-xs mt-3 space-y-1">
-                                            <li>vCpu {item.cpu}</li>
-                                            <li>Ram {item.ram} MB</li>
-                                            <li>Storage {item.storage} GB</li>
-                                        </ul>
+                                        <table className="text-xs mt-3 space-y-1">
+                                            <td>
+                                                <tr>▪ vCpu</tr>
+                                                <tr>▪ Ram</tr>
+                                                <tr>▪ Storage</tr>
+                                            </td>
+                                            <td className="pl-3 font-semibold">
+                                                <tr>{item.cpu}</tr>
+                                                <tr>{item.ram} MB</tr>
+                                                <tr>{item.storage} GB</tr>
+                                            </td>
+                                        </table>
                                     </div>
                                     <p className="font-semibold text-xl mt-5 md:mt-0">{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.price_per_day)}<span className="text-sm"> / Hari</span></p>
                                 </div>
