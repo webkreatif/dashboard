@@ -1,6 +1,6 @@
 "use client"
 
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { UserDataContext } from "@/stores/UserDataStore";
 import Breadcrumb from "@/components/breadCrumb";
 import HomeCard from "@/components/homeCard";
@@ -8,51 +8,38 @@ import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKey
 import { Divider } from "@nextui-org/divider";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
-
-const rows = [
-  {
-    key: "1",
-    product: "Hosting",
-    expired: "10/10/2020",
-    status: "Aktif",
-  },
-  {
-    key: "2",
-    product: "Website",
-    expired: "10/10/2020",
-    status: "Aktif",
-  },
-  {
-    key: "3",
-    product: "Layanan",
-    expired: "10/10/2020",
-    status: "Aktif",
-  },
-  {
-    key: "4",
-    product: "Hosting",
-    expired: "10/10/2020",
-    status: "Nonaktif",
-  },
-];
+import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import { getUserProducts } from "./actions";
 
 const columns = [
   {
-    key: "product",
-    label: "Produk",
+    key: "name",
+    label: "Nama Produk",
   },
   {
-    key: "expired",
-    label: "Jatuh Tempo",
+    key: "variant",
+    label: "Produk Varian",
   },
   {
     key: "status",
-    label: "Status",
+    label: "Status Produk",
   },
 ];
 
 export default function Home() {
   const [userData, setUserData] = useContext(UserDataContext)
+  const user = useContext(FirebaseUserContext)
+  const [userProducts, setUserProducts] = useState<{ name: string, variant: string, status: string }[]>([])
+
+  useEffect(() => {
+    if (!user) return;
+
+    user.getIdToken().then(token => {
+      getUserProducts(token).then(res => {
+        setUserProducts(res)
+      })
+    })
+  }, [user])
 
   const currentHour = new Date().getHours();
   let greeting = "";
@@ -71,8 +58,6 @@ export default function Home() {
     return <Loading />;
   }
 
-  console.log(userData);
-
   return (
     <main className="py-10 text-foreground">
       <Navbar />
@@ -84,7 +69,7 @@ export default function Home() {
 
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square font-semibold">
         <HomeCard title="Saldo" number={new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(userData.balance)} />
-        <HomeCard title="Belum Diproses" number={0} />
+        <HomeCard title="Diproses" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "active").length} />
         <HomeCard title="Belum Dibayar" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "pending").length} />
         <HomeCard title="Total Order" number={userData.checkouts.length} />
       </section>
@@ -97,9 +82,9 @@ export default function Home() {
               <TableHeader columns={columns}>
                 {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
               </TableHeader>
-              <TableBody items={rows}>
+              <TableBody emptyContent={"Tidak ada produk"} items={userProducts.map((pr) => ({ key: pr.name, name: pr.name, status: pr.status, variant: pr.variant }))}>
                 {(item) => (
-                  <TableRow key={item.key}>
+                  <TableRow key={item.name}>
                     {(columnKey) => <TableCell>{getKeyValue(item, columnKey)}</TableCell>}
                   </TableRow>
                 )}
