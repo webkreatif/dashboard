@@ -267,7 +267,7 @@ export default function Page() {
                                         <p className="font-semibold">Durasi hosting: {duration} Hari</p>
                                     </div>
                                 </div>
-                                <p className="font-semibold mt-5 text-xl">Total: {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(data.price_per_day * parseInt(duration!))}</p>
+                                <p className="font-semibold mt-5 text-xl">Total: {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(price.gross)}</p>
                             </CardBody>
                             <CardFooter>
                                 <Button onClick={() => handleOrder()} isDisabled={!captchaDone} color="primary" className="w-full font-semibold">Bayar {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(price.gross)}</Button>
