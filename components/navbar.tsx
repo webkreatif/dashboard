@@ -7,6 +7,7 @@ import { Popover, PopoverTrigger, PopoverContent } from "@nextui-org/popover";
 import { popupNavbarLinks } from "@/config/links";
 import Link from "next/link";
 import UserIcon from "./icons/User";
+import { Divider } from "@nextui-org/divider";
 
 export default function Navbar() {
   const [userData, setUserData] = useContext(UserDataContext) as any
@@ -47,6 +48,11 @@ export default function Navbar() {
         </li>
         {/* <li>Layanan</li>
         <li>Website</li> */}
+        <li>
+          <Link href={"/checkouts"}>
+            Invoice
+          </Link>
+        </li>
         <li>
           <Link href={"/hosting"}>
             Hosting
