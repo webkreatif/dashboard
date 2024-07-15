@@ -72,10 +72,10 @@ export default function Home() {
       <Breadcrumb />
 
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square font-semibold">
-        <HomeCard title="Saldo" number={new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(userData.balance)} />
-        <HomeCard title="Diproses" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "active").length} />
-        <HomeCard title="Belum Dibayar" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "pending").length} />
-        <HomeCard title="Total Order" number={userData.checkouts.length} />
+        <HomeCard href="/checkouts" title="Saldo" number={new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(userData.balance)} />
+        <HomeCard href="/checkouts" title="Diproses" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "active").length} />
+        <HomeCard href="/checkouts" title="Belum Dibayar" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "pending").length} />
+        <HomeCard href="/checkouts" title="Total Order" number={userData.checkouts.length} />
       </section>
 
       <div className="mt-20 rounded-lg">
