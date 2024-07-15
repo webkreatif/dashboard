@@ -13,6 +13,10 @@ import { getUserProducts } from "./actions";
 
 const columns = [
   {
+    key: "type",
+    label: "Tipe Produk",
+  },
+  {
     key: "name",
     label: "Nama Produk",
   },
@@ -29,7 +33,7 @@ const columns = [
 export default function Home() {
   const [userData, setUserData] = useContext(UserDataContext)
   const user = useContext(FirebaseUserContext)
-  const [userProducts, setUserProducts] = useState<{ name: string, variant: string, status: string }[]>([])
+  const [userProducts, setUserProducts] = useState<{ type: string, name: string, variant: string, status: string }[]>([])
 
   useEffect(() => {
     if (!user) return;
@@ -82,7 +86,7 @@ export default function Home() {
               <TableHeader columns={columns}>
                 {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
               </TableHeader>
-              <TableBody emptyContent={"Tidak ada produk"} items={userProducts.map((pr) => ({ key: pr.name, name: pr.name, status: pr.status, variant: pr.variant }))}>
+              <TableBody emptyContent={"Tidak ada produk"} items={userProducts.map((pr) => ({ type: pr.type, key: pr.name, name: pr.name, status: pr.status, variant: pr.variant }))}>
                 {(item) => (
                   <TableRow key={item.name}>
                     {(columnKey) => <TableCell>{getKeyValue(item, columnKey)}</TableCell>}
