@@ -9,8 +9,6 @@ import { Divider } from "@nextui-org/divider";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import { Button } from "@nextui-org/button";
-import Link from "next/link";
 import { getCheckout } from "./actions";
 import { useParams } from "next/navigation";
 import { Card, CardBody, CardHeader } from "@nextui-org/card";
@@ -78,7 +76,7 @@ export default function Home() {
                             <Divider className="my-5" />
 
                             <div>
-                                <Table title="Produk" selectionMode="none" aria-label="Checkout data" className="" layout="auto">
+                                <Table selectionMode="none" aria-label="Checkout data" className="" layout="auto">
                                     <TableHeader>
                                         <TableColumn key="id">Tipe</TableColumn>
                                         <TableColumn key="name">Nama</TableColumn>
