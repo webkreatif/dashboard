@@ -3,33 +3,12 @@
 import { useContext, useEffect, useState } from "react";
 import { UserDataContext } from "@/stores/UserDataStore";
 import Breadcrumb from "@/components/breadCrumb";
-import HomeCard from "@/components/homeCard";
 import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue } from "@nextui-org/table";
 import { Divider } from "@nextui-org/divider";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
-import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { Button } from "@nextui-org/button";
 import Link from "next/link";
-
-const columns = [
-    {
-        key: "type",
-        label: "Tipe Produk",
-    },
-    {
-        key: "date",
-        label: "Tanggal",
-    },
-    {
-        key: "status",
-        label: "Status",
-    },
-    {
-        key: "action",
-        label: "Aksi",
-    },
-];
 
 interface Checkout {
     id: string
@@ -61,7 +40,7 @@ export default function Home() {
 
                     <TableBody emptyContent={"Tidak ada data"} items={userData.checkouts.map((pr: Checkout) => ({ type: pr.type, id: pr.id, createdAt: pr.createdAt, status: pr.status }))}>
                         {(item: Checkout) => (
-                            <TableRow key={item.id}>
+                            <TableRow href={`/checkouts/${item.id}`} key={item.id} className="cursor-pointer">
                                 <TableCell>{item.id}</TableCell>
                                 <TableCell>{item.type}</TableCell>
                                 <TableCell>{new Date(item.createdAt).toLocaleDateString("id-ID", {
@@ -71,7 +50,8 @@ export default function Home() {
                                     hour: "numeric",
                                     minute: "numeric",
                                     second: "numeric"
-                                })}</TableCell>
+                                })}
+                                </TableCell>
                                 <TableCell className={
                                     item.status.toLowerCase() === "active"
                                         ? "text-primary" :
