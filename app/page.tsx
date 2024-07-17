@@ -10,6 +10,8 @@ import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { getUserProducts } from "./actions";
+import { Button } from "@nextui-org/button";
+import Link from "next/link";
 
 const columns = [
   {
@@ -28,12 +30,31 @@ const columns = [
     key: "status",
     label: "Status Produk",
   },
+  {
+    key: "date",
+    label: "Tenggat Waktu",
+  },
+  {
+    key: "action",
+    label: null,
+  }
 ];
 
 export default function Home() {
   const [userData, setUserData] = useContext(UserDataContext)
   const user = useContext(FirebaseUserContext)
-  const [userProducts, setUserProducts] = useState<{ type: string, name: string, variant: string, status: string }[]>([])
+  const [userProducts, setUserProducts] = useState<{
+    id: string,
+    type: string,
+    name: string,
+    variant: string,
+    status: string,
+    checkouts: {
+      checkout: {
+        expiredAt: string
+      }
+    }[]
+  }[]>([])
 
   useEffect(() => {
     if (!user) return;
@@ -82,14 +103,29 @@ export default function Home() {
         <div>
           <section className="mt-10">
             <h2 className="font-semibold text-xl">Orderan/Produk Anda</h2>
-            <Table onSelectionChange={(e) => console.log(e)} selectionMode="multiple" aria-label="Ordered Products" className="mt-10">
+            <Table selectionMode="none" aria-label="Ordered Products" className="mt-10">
               <TableHeader columns={columns}>
                 {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
               </TableHeader>
-              <TableBody emptyContent={"Tidak ada produk"} items={userProducts.map((pr) => ({ type: pr.type, key: pr.name, name: pr.name, status: pr.status, variant: pr.variant }))}>
+              <TableBody emptyContent={"Tidak ada produk"} items={userProducts.map((pr) => ({ type: pr.type, key: pr.id, name: pr.name, status: pr.status, variant: pr.variant, date: pr.checkouts[0].checkout.expiredAt }))}>
                 {(item) => (
-                  <TableRow key={item.name}>
-                    {(columnKey) => <TableCell>{getKeyValue(item, columnKey)}</TableCell>}
+                  <TableRow href={`/detail/${item.key}`} key={item.key} className="cursor-pointer">
+                    <TableCell>{item.type}</TableCell>
+                    <TableCell>{item.name}</TableCell>
+                    <TableCell>{item.variant}</TableCell>
+                    <TableCell>{item.status}</TableCell>
+                    <TableCell>{new Date(item.date).toLocaleDateString("id-ID", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "numeric"
+                    })}</TableCell>
+                    <TableCell className="flex justify-end items-center">
+                      <Link href={`/detail/${item.key}`}>
+                        <Button color="primary">Detail</Button>
+                      </Link>
+                    </TableCell>
                   </TableRow>
                 )}
               </TableBody>
