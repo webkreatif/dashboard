@@ -1,17 +1,20 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
 
 export default function Theme({ children }: { children: React.ReactNode }) {
-    const [theme, setTheme] = useState<"light" | "dark" | null>()
+  const [theme, setTheme] = useState<"light" | "dark" | null>();
 
-    useEffect(() => {
-        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? setTheme("dark") : setTheme("light")
-    }, [])
+  useEffect(() => {
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? setTheme("dark")
+      : setTheme("light");
+  }, []);
 
-    if (!theme) {
-        return null
-    }
+  if (!theme) {
+    return null;
+  }
 
-    return children
+  return children;
 }

@@ -1,22 +1,28 @@
-"use client"
+"use client";
 
-import { usePathname } from "next/navigation"
+import { usePathname } from "next/navigation";
 import { Breadcrumbs, BreadcrumbItem } from "@nextui-org/breadcrumbs";
 
 export default function Breadcrumb() {
-    const path = usePathname()
+  const path = usePathname();
 
-    return (
-        <Breadcrumbs size="lg">
-            <BreadcrumbItem href="/">Dashboard</BreadcrumbItem>
+  return (
+    <Breadcrumbs size="lg">
+      <BreadcrumbItem href="/">Dashboard</BreadcrumbItem>
 
-            {path.split("/").map((item, index) => {
-                if (item === "") return null
+      {path.split("/").map((item, index) => {
+        if (item === "") return null;
 
-                return (
-                    <BreadcrumbItem className="capitalize" key={index} href={`${path.split(item)[0]}${item}`}>{item.split("-").join(" ")}</BreadcrumbItem>
-                )
-            })}
-        </Breadcrumbs>
-    )
+        return (
+          <BreadcrumbItem
+            key={index}
+            className="capitalize"
+            href={`${path.split(item)[0]}${item}`}
+          >
+            {item.split("-").join(" ")}
+          </BreadcrumbItem>
+        );
+      })}
+    </Breadcrumbs>
+  );
 }

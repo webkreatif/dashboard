@@ -1,19 +1,14 @@
 import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import clsx from "clsx";
-import { Outfit, Rubik } from "next/font/google";
+import { Rubik } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 
 import { Providers } from "./providers";
-
-import { siteConfig } from "@/config/site";
 import Context from "./context";
 import Theme from "./theme";
-import { Toaster } from 'react-hot-toast';
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-});
+import { siteConfig } from "@/config/site";
 
 const rubik = Rubik({
   weight: "400",

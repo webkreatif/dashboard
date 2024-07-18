@@ -1,17 +1,26 @@
-"use client"
+"use client";
 
 import { useContext, useEffect, useState } from "react";
+import {
+  Table,
+  TableHeader,
+  TableColumn,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "@nextui-org/table";
+import { Divider } from "@nextui-org/divider";
+import { Button } from "@nextui-org/button";
+import Link from "next/link";
+
+import { getUserProducts } from "./actions";
+
 import { UserDataContext } from "@/stores/UserDataStore";
 import Breadcrumb from "@/components/breadCrumb";
 import HomeCard from "@/components/homeCard";
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, getKeyValue } from "@nextui-org/table";
-import { Divider } from "@nextui-org/divider";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import { getUserProducts } from "./actions";
-import { Button } from "@nextui-org/button";
-import Link from "next/link";
 
 const columns = [
   {
@@ -37,34 +46,36 @@ const columns = [
   {
     key: "action",
     label: null,
-  }
+  },
 ];
 
 export default function Home() {
-  const [userData, setUserData] = useContext(UserDataContext)
-  const user = useContext(FirebaseUserContext)
-  const [userProducts, setUserProducts] = useState<{
-    id: string,
-    type: string,
-    name: string,
-    variant: string,
-    status: string,
-    checkouts: {
-      checkout: {
-        expiredAt: string
-      }
+  const [userData] = useContext(UserDataContext);
+  const user = useContext(FirebaseUserContext);
+  const [userProducts, setUserProducts] = useState<
+    {
+      id: string;
+      type: string;
+      name: string;
+      variant: string;
+      status: string;
+      checkouts: {
+        checkout: {
+          expiredAt: string;
+        };
+      }[];
     }[]
-  }[]>([])
+  >([]);
 
   useEffect(() => {
     if (!user) return;
 
-    user.getIdToken().then(token => {
-      getUserProducts(token).then(res => {
-        setUserProducts(res)
-      })
-    })
-  }, [user])
+    user.getIdToken().then((token) => {
+      getUserProducts(token).then((res) => {
+        setUserProducts(res);
+      });
+    });
+  }, [user]);
 
   const currentHour = new Date().getHours();
   let greeting = "";
@@ -89,38 +100,89 @@ export default function Home() {
 
       <Divider className="my-5" />
 
-      <h1 className="text-3xl font-semibold lg:text-4xl mb-5 mt-10">Selamat {greeting}, {userData.username}</h1>
+      <h1 className="text-3xl font-semibold lg:text-4xl mb-5 mt-10">
+        Selamat {greeting}, {userData.username}
+      </h1>
       <Breadcrumb />
 
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square font-semibold">
-        <HomeCard href="/checkouts" title="Saldo" number={new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(userData.balance)} />
-        <HomeCard href="/checkouts" title="Diproses" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "active").length} />
-        <HomeCard href="/checkouts" title="Belum Dibayar" number={userData.checkouts.filter((v: any) => v.status.toLowerCase() === "pending").length} />
-        <HomeCard href="/checkouts" title="Total Order" number={userData.checkouts.length} />
+        <HomeCard
+          href="/checkouts"
+          number={new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+          }).format(userData.balance)}
+          title="Saldo"
+        />
+        <HomeCard
+          href="/checkouts"
+          number={
+            userData.checkouts.filter(
+              (v: any) => v.status.toLowerCase() === "active",
+            ).length
+          }
+          title="Diproses"
+        />
+        <HomeCard
+          href="/checkouts"
+          number={
+            userData.checkouts.filter(
+              (v: any) => v.status.toLowerCase() === "pending",
+            ).length
+          }
+          title="Belum Dibayar"
+        />
+        <HomeCard
+          href="/checkouts"
+          number={userData.checkouts.length}
+          title="Total Order"
+        />
       </section>
 
       <div className="mt-20 rounded-lg">
         <div>
           <section className="mt-10">
             <h2 className="font-semibold text-xl">Orderan/Produk Anda</h2>
-            <Table selectionMode="none" aria-label="Ordered Products" className="mt-10">
+            <Table
+              aria-label="Ordered Products"
+              className="mt-10"
+              selectionMode="none"
+            >
               <TableHeader columns={columns}>
-                {(column) => <TableColumn key={column.key}>{column.label}</TableColumn>}
+                {(column) => (
+                  <TableColumn key={column.key}>{column.label}</TableColumn>
+                )}
               </TableHeader>
-              <TableBody emptyContent={"Tidak ada produk"} items={userProducts.map((pr) => ({ type: pr.type, key: pr.id, name: pr.name, status: pr.status, variant: pr.variant, date: pr.checkouts[0].checkout.expiredAt }))}>
+              <TableBody
+                emptyContent={"Tidak ada produk"}
+                items={userProducts.map((pr) => ({
+                  type: pr.type,
+                  key: pr.id,
+                  name: pr.name,
+                  status: pr.status,
+                  variant: pr.variant,
+                  date: pr.checkouts[0].checkout.expiredAt,
+                }))}
+              >
                 {(item) => (
-                  <TableRow href={`/detail/${item.key}`} key={item.key} className="cursor-pointer">
+                  <TableRow
+                    key={item.key}
+                    className="cursor-pointer"
+                    href={`/detail/${item.key}`}
+                  >
                     <TableCell>{item.type}</TableCell>
                     <TableCell>{item.name}</TableCell>
                     <TableCell>{item.variant}</TableCell>
                     <TableCell>{item.status}</TableCell>
-                    <TableCell>{new Date(item.date).toLocaleDateString("id-ID", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                      hour: "numeric",
-                      minute: "numeric"
-                    })}</TableCell>
+                    <TableCell>
+                      {new Date(item.date).toLocaleDateString("id-ID", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        hour: "numeric",
+                        minute: "numeric",
+                      })}
+                    </TableCell>
                     <TableCell className="flex justify-end items-center">
                       <Link href={`/detail/${item.key}`}>
                         <Button color="primary">Detail</Button>
@@ -133,7 +195,6 @@ export default function Home() {
           </section>
         </div>
       </div>
-
     </main>
   );
 }
