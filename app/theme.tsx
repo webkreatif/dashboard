@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-export default function Theme({ children }: { children: React.ReactNode }) {
+export default function Theme({
+  children,
+}: {
+  children: React.ReactNode;
+}): JSX.Element | null {
   const [theme, setTheme] = useState<"light" | "dark" | null>();
 
   useEffect(() => {
@@ -16,5 +20,5 @@ export default function Theme({ children }: { children: React.ReactNode }) {
     return null;
   }
 
-  return children;
+  return <div>{children}</div>;
 }
