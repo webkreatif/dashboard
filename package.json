@@ -25,7 +25,7 @@
 		"@nextui-org/select": "^2.2.2",
 		"@nextui-org/snippet": "^2.0.36",
 		"@nextui-org/switch": "^2.0.29",
-		"@nextui-org/system": "2.2.0",
+		"@nextui-org/system": "2.2.3",
 		"@nextui-org/table": "^2.0.36",
 		"@nextui-org/theme": "2.2.4",
 		"@react-aria/ssr": "^3.9.2",
