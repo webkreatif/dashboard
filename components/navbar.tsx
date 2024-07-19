@@ -9,6 +9,7 @@ import UserIcon from "./icons/User";
 
 import { popupNavbarLinks } from "@/config/links";
 import { UserDataContext } from "@/stores/UserDataStore";
+import { truncateString } from "@/lib/truncateString";
 
 export default function Navbar() {
   const [userData] = useContext(UserDataContext) as any;
@@ -32,8 +33,8 @@ export default function Navbar() {
         <Popover placement="bottom-end">
           <PopoverTrigger>
             <div className="flex items-center gap-x-3 justify-center cursor-pointer">
-              <p className="text-sm md:text-xl">
-                {userData ? userData.username : "Akun Saya"}
+              <p className="text-sm md:text-xl truncate ...">
+                {userData ? truncateString(userData.username, 10) : "Akun Saya"}
               </p>
               <UserIcon className="fill-foreground size-5 mt-1" />
             </div>

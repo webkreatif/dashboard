@@ -21,6 +21,7 @@ import HomeCard from "@/components/homeCard";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import { truncateString } from "@/lib/truncateString";
 
 const columns = [
   {
@@ -59,11 +60,7 @@ export default function Home() {
       name: string;
       variant: string;
       status: string;
-      checkouts: {
-        checkout: {
-          expiredAt: string;
-        };
-      }[];
+      expiredAt: string;
     }[]
   >([]);
 
@@ -101,7 +98,7 @@ export default function Home() {
       <Divider className="my-5" />
 
       <h1 className="text-3xl font-semibold lg:text-4xl mb-5 mt-10">
-        Selamat {greeting}, {userData.username}
+        Selamat {greeting}, {truncateString(userData.username, 15)}
       </h1>
       <Breadcrumb />
 
@@ -161,7 +158,7 @@ export default function Home() {
                   name: pr.name,
                   status: pr.status,
                   variant: pr.variant,
-                  date: pr.checkouts[0].checkout.expiredAt,
+                  date: pr.expiredAt,
                 }))}
               >
                 {(item) => (
@@ -174,15 +171,19 @@ export default function Home() {
                     <TableCell>{item.name}</TableCell>
                     <TableCell>{item.variant}</TableCell>
                     <TableCell>{item.status}</TableCell>
-                    <TableCell>
-                      {new Date(item.date).toLocaleDateString("id-ID", {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric",
-                        hour: "numeric",
-                        minute: "numeric",
-                      })}
-                    </TableCell>
+                    {item.date ? (
+                      <TableCell>
+                        {new Date(item.date).toLocaleDateString("id-ID", {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                          hour: "numeric",
+                          minute: "numeric",
+                        })}
+                      </TableCell>
+                    ) : (
+                      <TableCell>-</TableCell>
+                    )}
                     <TableCell className="flex justify-end items-center">
                       <Link href={`/detail/${item.key}`}>
                         <Button color="primary">Detail</Button>
