@@ -83,7 +83,7 @@ export async function createOrder(data: {
           env: data.env,
         },
         duration: data.duration,
-        method: data.method,
+        method: data.method.toLowerCase(),
       }),
     },
   );
