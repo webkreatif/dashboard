@@ -82,8 +82,8 @@ export default function Home() {
                 </TableCell>
                 <TableCell
                   className={
-                    item.status.toLowerCase() === "active"
-                      ? "text-primary"
+                    item.status.toLowerCase() === "paid"
+                      ? "text-green-500"
                       : item.status.toLowerCase() === "pending"
                         ? ""
                         : "text-red-500"
