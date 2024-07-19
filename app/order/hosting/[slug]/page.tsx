@@ -23,40 +23,41 @@ import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Navbar from "@/components/navbar";
 
 export default function Page() {
+  const { slug } = useParams() as { slug: string };
   const router = useRouter();
   const turnstile = useTurnstile();
-  const [data, setData] = useState<any | null>();
+  const user = useContext(FirebaseUserContext);
+
+  const [field, setField] = useState<any | null>();
+  const [data, setData] = useState<{
+    duration: string,
+    paymentMethod: string,
+    env: { name: string; value: string }[];
+    captchaToken?: string;
+  }>({
+    duration: "1",
+    paymentMethod: "Qris",
+    env: [],
+  })
+
   const [paymentMethods, setPaymentMethods] = useState<
     { key: string; label: string }[] | null
   >();
-  const { slug } = useParams() as { slug: string };
-  const user = useContext(FirebaseUserContext);
 
-  const [duration, setDuration] = useState<string | null>("1");
-  const [paymentMethod, setPaymentMethod] = useState<string | null>("Qris");
-  const [envData, setEnvData] = useState<{ name: string; value: string }[]>([]);
+  const [formDisabled, setFormDisabled] = useState<boolean>(true);
+
   const [price, setPrice] = useState<{
     tax: number;
     gross: number;
   }>({ tax: 0, gross: 0 });
 
-  const [formDisabled, setFormDisabled] = useState<boolean>(true);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-  const [captchaDone, setCaptchaDone] = useState<boolean>(false);
-
   useEffect(() => {
-    if (!data) {
+    if (!field) {
       getVariantData(slug).then((res) => {
         if (res.status.toLowerCase() !== "published")
           return router.push("/hosting");
 
-        setData(res);
-        setEnvData(
-          res.env.map((env: any) => ({
-            name: env.name,
-            value: env.default_value,
-          })),
-        );
+        setField(res);
       });
     }
   }, []);
@@ -70,49 +71,20 @@ export default function Page() {
   }, [user]);
 
   useEffect(() => {
-    if (!user || !duration || !paymentMethod || !data) return;
+    if (!user || !data || !field) return;
     user?.getIdToken().then((token) => {
       setFormDisabled(true);
       getGross(
-        data.price_per_day,
-        parseInt(duration!),
-        paymentMethod!.toLowerCase(),
+        field.price_per_day,
+        parseInt(data?.duration!),
+        data?.paymentMethod!.toLowerCase()!,
         token,
       ).then((res) => {
         setPrice({ gross: res.grossAmount, tax: res.tax });
         setFormDisabled(false);
       });
     });
-  }, [user, duration, paymentMethod, data]);
-
-  function handleOrder() {
-    user?.getIdToken().then((token) => {
-      setCaptchaDone(false);
-      createOrder(
-        slug,
-        captchaToken!,
-        token,
-        envData!,
-        paymentMethod!.toLowerCase(),
-        parseInt(duration!),
-      ).then((res) => {
-        if (!res) return captchaInvalid();
-
-        switch (paymentMethod?.toLowerCase()) {
-          case "qris":
-            router.push(res.redirectUrl + "#/other-qris");
-            break;
-
-          default:
-            router.push(
-              res.redirectUrl +
-                `#/bank-transfer/${paymentMethod?.toLowerCase()}-va`,
-            );
-            break;
-        }
-      });
-    });
-  }
+  }, [user, data.duration, data.paymentMethod, field]);
 
   function captchaInvalid() {
     toast.custom(
@@ -126,23 +98,58 @@ export default function Page() {
       },
     );
     turnstile.reset();
-    setCaptchaDone(false);
     setFormDisabled(false);
   }
 
   function updateEnv(name: string, value: string) {
-    const newEnv = [...envData!];
+    const newEnv = [...data?.env!];
     const index = newEnv.findIndex((item) => item.name === name);
 
     newEnv[index] = { name, value };
-    setEnvData(newEnv);
+
+    setData((prev) => {
+      return {
+        ...prev,
+        env: newEnv,
+      };
+    })
   }
 
-  function handlePlaceOrder() {
-    setCaptchaDone(true);
-    setFormDisabled(true);
+  function lockForm(form: FormData) {
+    if (!form.get("cf-turnstile-response") || form.get("cf-turnstile-response") === '') return;
 
+    setData({ ...data, captchaToken: form.get("cf-turnstile-response") as string });
+
+    setFormDisabled(true);
     document.getElementById("order-card")?.scrollIntoView();
+  }
+
+  function makeOrder() {
+    user?.getIdToken().then((token) => {
+      createOrder({
+        slug,
+        captchaToken: data.captchaToken!,
+        userToken: token,
+        env: data.env,
+        method: data.paymentMethod,
+        duration: parseInt(data.duration)
+      }).then((res) => {
+        if (!res) return captchaInvalid();
+
+        switch (data?.paymentMethod?.toLowerCase()) {
+          case "qris":
+            router.push(res.redirectUrl + "#/other-qris");
+            break;
+
+          default:
+            router.push(
+              res.redirectUrl +
+              `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
+            );
+            break;
+        }
+      });
+    });
   }
 
   return (
@@ -152,23 +159,23 @@ export default function Page() {
       <Divider className="my-5" />
 
       <section>
-        {data ? (
+        {field ? (
           <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
             <div className="md:col-span-2">
-              <h1 className="font-semibold text-3xl">{data.title}</h1>
+              <h1 className="font-semibold text-3xl">{field.title}</h1>
 
               <div className="mt-5">
                 <h2 className="font-semibold">Spesifikasi</h2>
                 <ul className="mt-2">
                   <li>
-                    ▪ Cpu <span className="font-semibold">{data.cpu}</span>
+                    ▪ Cpu <span className="font-semibold">{field.cpu}</span>
                   </li>
                   <li>
-                    ▪ Ram <span className="font-semibold">{data.ram} MB</span>
+                    ▪ Ram <span className="font-semibold">{field.ram} MB</span>
                   </li>
                   <li>
                     ▪ Storage{" "}
-                    <span className="font-semibold">{data.storage} GB</span>
+                    <span className="font-semibold">{field.storage} GB</span>
                   </li>
                 </ul>
               </div>
@@ -177,10 +184,7 @@ export default function Page() {
 
               <form
                 className="space-y-5"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handlePlaceOrder();
-                }}
+                action={lockForm}
               >
                 <h1 className="text-2xl font-semibold mb-5">Mulai order</h1>
 
@@ -206,7 +210,7 @@ export default function Page() {
                         isEnabled: false,
                       }}
                       selectionMode="single"
-                      onChange={(item) => setDuration(item.target.value)}
+                      onChange={(item) => setData({ ...data, duration: item.target.value })}
                     >
                       {(day) => (
                         <SelectItem key={day.key} className="text-white">
@@ -220,8 +224,8 @@ export default function Page() {
                     <h2 className="font-semibold text-xl mb-5">
                       2. Masukkan konfigurasi hosting
                     </h2>
-                    {data.env && data.env.length > 0 ? (
-                      data.env.map((env: any) => (
+                    {field.env && field.env.length > 0 ? (
+                      field.env.map((env: any) => (
                         <div key={env.name}>
                           <Input
                             isRequired
@@ -231,7 +235,7 @@ export default function Page() {
                             description={env.description}
                             isDisabled={formDisabled}
                             label={env.name}
-                            name={`env-${env.name}`}
+                            name={"env"}
                             placeholder={env.placeholder}
                             onValueChange={(v) => updateEnv(env.name, v)}
                           />
@@ -258,12 +262,13 @@ export default function Page() {
                         isDisabled={formDisabled}
                         items={paymentMethods}
                         label="Metode pembayaran"
+                        name="paymentMethod"
                         placeholder="Pilih metode pembayaran"
                         scrollShadowProps={{
                           isEnabled: false,
                         }}
                         selectionMode="single"
-                        onChange={(item) => setPaymentMethod(item.target.value)}
+                        onChange={(item) => setData({ ...data, paymentMethod: item.target.value })}
                       >
                         {(day) => (
                           <SelectItem
@@ -284,7 +289,6 @@ export default function Page() {
                   <Turnstile
                     refreshExpired="auto"
                     sitekey="1x00000000000000000000AA"
-                    onVerify={(token) => setCaptchaToken(token)}
                   />
                   <Button
                     className="w-full font-semibold"
@@ -317,13 +321,13 @@ export default function Page() {
               <CardBody>
                 <div className="">
                   <div className="space-y-2">
-                    <p className="font-semibold">Nama Produk: {data.title}</p>
+                    <p className="font-semibold">Nama Produk: {field.title}</p>
                     <span>
                       <p className="font-semibold">Spesifikasi:</p>
                       <ul className="mt-1">
-                        <li>▪ vCpu: {data.cpu}</li>
-                        <li>▪ Ram: {data.ram} MB</li>
-                        <li>▪ Storage: {data.storage} GB</li>
+                        <li>▪ vCpu: {field.cpu}</li>
+                        <li>▪ Ram: {field.ram} MB</li>
+                        <li>▪ Storage: {field.storage} GB</li>
                       </ul>
                     </span>
                   </div>
@@ -334,7 +338,7 @@ export default function Page() {
                       {new Intl.NumberFormat("id-ID", {
                         style: "currency",
                         currency: "IDR",
-                      }).format(data.price_per_day)}{" "}
+                      }).format(field.price_per_day)}{" "}
                       / Hari
                     </p>
                     <p>
@@ -345,7 +349,7 @@ export default function Page() {
                       }).format(price.tax)}
                     </p>
                     <p className="font-semibold">
-                      Durasi hosting: {duration} Hari
+                      Durasi hosting: {data.duration} Hari
                     </p>
                   </div>
                 </div>
@@ -361,8 +365,8 @@ export default function Page() {
                 <Button
                   className="w-full font-semibold"
                   color="primary"
-                  isDisabled={!captchaDone}
-                  onClick={() => handleOrder()}
+                  isDisabled={data.captchaToken ? false : true}
+                  onClick={() => makeOrder()}
                 >
                   Bayar{" "}
                   {new Intl.NumberFormat("id-ID", {

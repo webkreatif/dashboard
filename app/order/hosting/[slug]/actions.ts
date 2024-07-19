@@ -56,34 +56,34 @@ export async function getPaymentMethod(token: string) {
   return result.data;
 }
 
-export async function createOrder(
+export async function createOrder(data: {
   slug: string,
   captchaToken: string,
   userToken: string,
   env: { name: string; value: string }[],
   method: string,
   duration: number,
-): Promise<{
+}): Promise<{
   checkoutId: string;
   redirectUrl: string;
   method: string;
 } | null> {
   const res = await fetch(
-    process.env.BASE_API_URL + `/checkout/hosting/create/${slug}`,
+    process.env.BASE_API_URL + `/checkout/hosting/create/${data.slug}`,
     {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "X-Api-Key": process.env.API_KEY!,
-        Authorization: userToken,
-        "X-Captcha-Token": captchaToken,
+        Authorization: data.userToken,
+        "X-Captcha-Token": data.captchaToken,
       },
       body: JSON.stringify({
         data: {
-          env,
+          env: data.env,
         },
-        duration,
-        method,
+        duration: data.duration,
+        method: data.method,
       }),
     },
   );
