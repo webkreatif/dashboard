@@ -51,7 +51,7 @@
 		"intl-messageformat": "^10.5.0",
 		"next": "14.2.3",
 		"next-themes": "^0.2.1",
-		"postcss": "8.4.38",
+		"postcss": "8.4.39",
 		"react": "18.3.1",
 		"react-dom": "18.3.1",
 		"react-hot-toast": "^2.4.1",
