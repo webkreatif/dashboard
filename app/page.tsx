@@ -185,7 +185,7 @@ export default function Home() {
                       <TableCell>-</TableCell>
                     )}
                     <TableCell className="flex justify-end items-center">
-                      <Link href={`/detail/${item.key}`}>
+                      <Link href={`/detail/${item.type.toLowerCase()}/${item.key}`}>
                         <Button color="primary">Detail</Button>
                       </Link>
                     </TableCell>
