@@ -12,100 +12,176 @@ import {
 import { Divider } from "@nextui-org/divider";
 import { Button } from "@nextui-org/button";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-
-import { UserDataContext } from "@/stores/UserDataStore";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure } from "@nextui-org/modal";
 import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
-import { getHostingDetail } from "./actions";
+import { getContainerStats, getHostingDetail } from "./actions";
 import { useParams } from "next/navigation";
 import { Tabs, Tab } from "@nextui-org/tabs";
 import { Card, CardBody } from "@nextui-org/card";
+import { Input } from "@nextui-org/input";
+import Link from "next/link";
+import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 
 function PortTab({ data }: { data: any }) {
-  return (
-    <Card>
-      <CardBody>
-        <Table>
-          <TableHeader>
-            <TableColumn width={70} key="type">Type</TableColumn>
-            <TableColumn key="private">Private Ports</TableColumn>
-            <TableColumn key="public">Public Ports</TableColumn>
-            <TableColumn className="flex justify-end items-center" key="action">Action</TableColumn>
-          </TableHeader>
-          <TableBody
-            items={data.ports.filter((p: { iP: string }) => p.iP === "0.0.0.0").map((ip: any) => ({
-              private: ip.privatePort,
-              public: ip.publicPort,
-              type: ip.type
-            }))}
-          >
-            {(row: { private: string, public: string, type: string }) => (
-              <TableRow key={row.public}>
-                <TableCell>{row.type}</TableCell>
-                <TableCell>{row.private}</TableCell>
-                <TableCell>{row.public}</TableCell>
-                <TableCell className="flex justify-end items-center">
-                  <Button color="danger" variant="flat">Delete</Button>
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
-        <Button color="primary" variant="flat" className="w-fit ml-auto mt-5 font-semibold">
-          Add Port
-        </Button>
-      </CardBody>
-    </Card>
+  function handleSubmit(form: FormData) {
+    console.log(form.get("private"));
+    console.log(form.get("public"));
+  }
+
+  return (
+    <>
+      <Card>
+        <CardBody>
+          <Table>
+            <TableHeader>
+              <TableColumn width={70} key="type">Type</TableColumn>
+              <TableColumn key="private">Port Private</TableColumn>
+              <TableColumn key="public">Port Publik</TableColumn>
+              <TableColumn className="flex justify-end items-center" key="action">Aksi</TableColumn>
+            </TableHeader>
+            <TableBody
+              items={data.ports.filter((p: { iP: string }) => p.iP === "0.0.0.0").map((ip: any) => ({
+                private: ip.privatePort,
+                public: ip.publicPort,
+                type: ip.type
+              }))}
+            >
+              {(row: { private: string, public: string, type: string }) => (
+                <TableRow key={row.public}>
+                  <TableCell>{row.type}</TableCell>
+                  <TableCell>{row.private}</TableCell>
+                  <TableCell>{row.public}</TableCell>
+                  <TableCell className="flex justify-end items-center">
+                    <Button color="danger" variant="flat">Hapus</Button>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+
+          <Button onPress={onOpen} color="primary" variant="flat" className="w-fit ml-auto mt-5 font-semibold">
+            Tambah Port
+          </Button>
+        </CardBody>
+      </Card>
+
+      <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="blur">
+        <ModalContent>
+          {(onClose) => (
+            <>
+              <ModalHeader className="flex flex-col gap-1">Menambahkan Port Publik</ModalHeader>
+              <form action={handleSubmit}>
+                <ModalBody>
+                  <Input label="Port Private" placeholder="Port Private" type="number" name="private" />
+                  <Input label="Port Publik" placeholder="Port Publik" type="number" name="public" />
+                  <p className="text-xs text-danger">Dengan menambahkan port, <strong>hosting anda akan reboot</strong></p>
+                </ModalBody>
+                <ModalFooter>
+                  <Button color="danger" variant="light" onPress={onClose}>
+                    Close
+                  </Button>
+                  <Button type="submit" color="primary" onPress={onClose}>
+                    Tambah
+                  </Button>
+                </ModalFooter>
+              </form>
+            </>
+          )}
+        </ModalContent>
+      </Modal>
+    </>
   )
 }
 
-function GraphicTab() {
-  const dataChart = [
-    {
-      name: 'Page A',
-      uv: 4000,
-      pv: 2400,
-      amt: 2400,
+interface Stats {
+  cpuUsagePercent: number;
+  memoryUsageMB: number;
+  ioUsage: {
+    read: number;
+    write: number;
+  };
+  networkUsage: {
+    rxBytes: number;
+    txBytes: number;
+  };
+}
+
+
+function extractStats(data: any): Stats {
+  const cpuDelta = data.cpuStats.cpuUsage.totalUsage - data.precpuStats.cpuUsage.totalUsage;
+  const systemCpuDelta = data.cpuStats.systemCpuUsage - data.precpuStats.systemCpuUsage;
+  const cpuUsagePercent = systemCpuDelta > 0 ? (cpuDelta / systemCpuDelta) * 100 : 0;
+
+  const memoryUsageMB = data.memoryStats.usage / (1024 * 1024);
+
+  const ioUsage = data.blkioStats.ioServiceBytesRecursive.reduce(
+    (total: { read: number; write: number }, io: { op: string; value: number }) => {
+      if (io.op === 'Read') {
+        total.read += io.value;
+      } else if (io.op === 'Write') {
+        total.write += io.value;
+      }
+      return total;
     },
-    {
-      name: 'Page B',
-      uv: 3000,
-      pv: 1398,
-      amt: 2210,
-    },
-    {
-      name: 'Page B',
-      uv: 2000,
-      pv: 9800,
-      amt: 2290,
-    },
-    {
-      name: 'Page D',
-      uv: 2780,
-      pv: 3908,
-      amt: 2000,
-    },
-    {
-      name: 'Page E',
-      uv: 1890,
-      pv: 4800,
-      amt: 2181,
-    },
-    {
-      name: 'Page F',
-      uv: 2390,
-      pv: 3800,
-      amt: 2500,
-    },
-    {
-      name: 'Page G',
-      uv: 3490,
-      pv: 4300,
-      amt: 2100,
-    },
-  ];
+    { read: 0, write: 0 }
+  );
+
+  const networkUsage = {
+    rxBytes: data.networks.eth0.rxBytes,
+    txBytes: data.networks.eth0.txBytes
+  };
+
+  return {
+    cpuUsagePercent: Math.round(cpuUsagePercent),
+    memoryUsageMB,
+    ioUsage,
+    networkUsage
+  };
+}
+
+function GraphicTab({ id, containerId }: { id: string, containerId: string }) {
+  const [data, setData] = useState<{ stats: Stats, time: string }[]>([]);
+  const user = useContext(FirebaseUserContext);
+
+  useEffect(() => {
+    user?.getIdToken().then(token => {
+      getContainerStats(id, containerId, token).then(res => {
+        setData((prev) => [...prev, {
+          stats: extractStats(res),
+          time: new Date().toLocaleTimeString("id-ID", {
+            hour: "numeric",
+            minute: "numeric",
+            second: "numeric",
+          })
+        }].slice(-10))
+      })
+    })
+
+    const interval = setInterval(() => {
+      user?.getIdToken().then(token => {
+        getContainerStats(id, containerId, token).then(res => {
+          setData((prev) => [...prev, {
+            stats: extractStats(res),
+            time: new Date().toLocaleTimeString("id-ID", {
+              hour: "numeric",
+              minute: "numeric",
+              second: "numeric",
+            })
+          }].slice(-10))
+        })
+      })
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [user])
+
+  if (!data.length) {
+    return <Loading fullScreen={false} />
+  }
 
   return (
     <section className="grid lg:grid-cols-2 gap-5">
@@ -117,14 +193,14 @@ function GraphicTab() {
             <AreaChart
               width={400}
               height={200}
-              data={dataChart}
+              data={data}
               className="w-full aspect-square"
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="time" />
               <YAxis />
               <Tooltip />
-              <Area type="monotone" dataKey="uv" stroke="#c9b64b" fill="#c9b64b" />
+              <Area type="monotone" dataKey="stats.cpuUsagePercent" stroke="#c9b64b" fill="#c9b64b" name="Cpu Usage" />
             </AreaChart>
           </div>
         </CardBody>
@@ -138,13 +214,13 @@ function GraphicTab() {
             <AreaChart
               width={400}
               height={200}
-              data={dataChart}
+              data={data}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="time" />
               <YAxis />
               <Tooltip />
-              <Area type="monotone" dataKey="uv" stroke="#4b5cc9" fill="#4b5cc9" />
+              <Area type="monotone" dataKey="stats.memoryUsageMB" stroke="#4b5cc9" fill="#4b5cc9" name="Memory Usage" />
             </AreaChart>
           </div>
         </CardBody>
@@ -158,13 +234,14 @@ function GraphicTab() {
             <AreaChart
               width={400}
               height={200}
-              data={dataChart}
+              data={data}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="time" />
               <YAxis />
               <Tooltip />
-              <Area type="monotone" dataKey="uv" stroke="#c94d4b" fill="#c94d4b" />
+              <Area type="monotone" dataKey="stats.networkUsage.rxBytes" stroke="#c94d4b" fill="#c94d4b" name="rxBytes" />
+              <Area type="monotone" dataKey="stats.networkUsage.txBytes" stroke="#4bc3c9" fill="#4bc3c9" name="txBytes" />
             </AreaChart>
           </div>
         </CardBody>
@@ -178,13 +255,14 @@ function GraphicTab() {
             <AreaChart
               width={400}
               height={200}
-              data={dataChart}
+              data={data}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="time" />
               <YAxis />
               <Tooltip />
-              <Area type="monotone" dataKey="uv" stroke="#4bc96c" fill="#4bc96c" />
+              <Area type="monotone" dataKey="stats.ioUsage.read" stroke="#4bc96c" fill="#4bc96c" name="Read" />
+              <Area type="monotone" dataKey="stats.ioUsage.write" stroke="#c94b66" fill="#c94b66" name="Write" />
             </AreaChart>
           </div>
         </CardBody>
@@ -193,19 +271,55 @@ function GraphicTab() {
   )
 }
 
-export default function Home() {
+function InformationTab({ data }: { data: any }) {
+  return (
+    <section className="grid md:grid-cols-3 gap-5 relative">
+      <Card className="md:col-span-2">
+        <CardBody className="*:font-semibold">
+          <p>IP: </p>
+          <p>VNC Link: </p>
+          <p>Filebrowser Link: </p>
+          <Divider className="my-5" />
+          <p>SSH: </p>
+          <p>User: </p>
+          <p>Port: </p>
+        </CardBody>
+      </Card>
+      <Card className="sticky top-10 order-first md:order-last h-fit">
+        <CardBody>
+          <div className="*:font-semibold">
+            <p className={`${data.status.toUpperCase() === "EXPIRED" ? "text-danger" : "text-success"}`}>Status: {data.status}</p>
+            <p>{data.status.toUpperCase() === "EXPIRED" ? "Akan dihapus pada" : "Tenggat pada"}: {new Date(data.expiredAt).toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              hour: "numeric",
+              minute: "numeric",
+            })}</p>
+          </div>
+        </CardBody>
+      </Card>
+    </section>
+  )
+}
+
+export default function Page() {
   const { id } = useParams() as { id: string };
   const [data, setData] = useState<any>(null);
   const [portainerData, setPortainerData] = useState<any>(null);
-
+  const [disabled, setDisabled] = useState(false);
+  const user = useContext(FirebaseUserContext);
 
   useEffect(() => {
-    getHostingDetail(id).then(res => {
-      setData(res.data);
-      setPortainerData(res.portainer);
-      console.log(res)
+    user?.getIdToken().then(token => {
+      getHostingDetail(id, token).then(res => {
+        setData(res.data);
+        setPortainerData(res.portainer);
+
+        setDisabled(res.data.status.toUpperCase() === "EXPIRED");
+      })
     })
-  }, [])
+  }, [user])
 
   return (
     <main className="py-10 text-foreground">
@@ -213,15 +327,22 @@ export default function Home() {
 
       <Divider className="my-5" />
 
-      <Breadcrumb />
-
-      <section className="mt-5">
+      <section className="">
         {
           data ? (
             <>
-              <div>
-                <h1 className="text-2xl font-semibold">{data.name}</h1>
-                <p className="text-xs mt-2">{data.variant}</p>
+              <div className="flex flex-wrap justify-between gap-5">
+                <div>
+                  <h1 className="text-2xl font-semibold">{data.name}</h1>
+                  <p className="text-xs mt-2">{data.variant}</p>
+                </div>
+                <div>
+                  <Link href={`/renew/${data.id}`}>
+                    <Button variant="flat" color="success" className="font-semibold">
+                      Perpanjang Hosting
+                    </Button>
+                  </Link>
+                </div>
               </div>
 
               <Divider className="my-5" />
@@ -232,18 +353,21 @@ export default function Home() {
               </div>
 
               <div className="mt-5 flex gap-3 *:font-semibold flex-wrap">
-                <Button color="success" variant="flat">Start</Button>
-                <Button color="danger" variant="flat">Stop</Button>
-                <Button color="default" variant="flat">Reboot</Button>
-                <Button color="default" variant="flat">Reinstall</Button>
+                <Button color="success" variant="flat" isDisabled={disabled}>Start</Button>
+                <Button color="danger" variant="flat" isDisabled={disabled}>Stop</Button>
+                <Button color="default" variant="flat" isDisabled={disabled}>Reboot</Button>
+                <Button color="default" variant="flat" isDisabled={disabled}>Reinstall</Button>
               </div>
 
               <Tabs className="mt-10 *:font-semibold" size="lg">
+                <Tab key={"Information"} title="Informasi">
+                  <InformationTab data={data} />
+                </Tab>
                 <Tab key={"Ports"} title="Ports">
                   <PortTab data={portainerData} />
                 </Tab>
-                <Tab key={"Graphics"} title="Graphics">
-                  <GraphicTab />
+                <Tab key={"Graphics"} title="Grafik">
+                  <GraphicTab id={id} containerId={portainerData.id} />
                 </Tab>
               </Tabs>
             </>
