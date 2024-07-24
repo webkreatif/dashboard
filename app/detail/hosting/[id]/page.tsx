@@ -16,7 +16,7 @@ import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure
 import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
-import { getContainerStats, getHostingDetail } from "./actions";
+import { checkPortAvailable, getContainerStats, getHostingDetail } from "./actions";
 import { useParams } from "next/navigation";
 import { Tabs, Tab } from "@nextui-org/tabs";
 import { Card, CardBody } from "@nextui-org/card";
@@ -25,11 +25,20 @@ import Link from "next/link";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 
 function PortTab({ data }: { data: any }) {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
+  const [error, setError] = useState("");
 
   function handleSubmit(form: FormData) {
-    console.log(form.get("private"));
-    console.log(form.get("public"));
+    setError("");
+    checkPortAvailable(form.get("public") as string).then(res => {
+      if (res) {
+        console.log("Port available")
+        onClose();
+      } else {
+        console.log("Port not available")
+        setError("Port tidak bisa digunakan")
+      }
+    })
   }
 
   return (
@@ -73,18 +82,21 @@ function PortTab({ data }: { data: any }) {
         <ModalContent>
           {(onClose) => (
             <>
-              <ModalHeader className="flex flex-col gap-1">Menambahkan Port Publik</ModalHeader>
+              <ModalHeader className="flex flex-col gap-1">
+                <h1>Menambahkan Port Publik</h1>
+                <p className="text-xs">Port yang bisa digunakan adalah antara <span className="text-success">30000 - 60000</span></p>
+              </ModalHeader>
               <form action={handleSubmit}>
                 <ModalBody>
-                  <Input label="Port Private" placeholder="Port Private" type="number" name="private" />
-                  <Input label="Port Publik" placeholder="Port Publik" type="number" name="public" />
+                  <Input isRequired required label="Port Private" placeholder="Port Private" type="number" name="private" />
+                  <Input errorMessage={error} isInvalid={!!error} isRequired required label="Port Publik" placeholder="Port Publik" type="number" name="public" />
                   <p className="text-xs text-danger">Dengan menambahkan port, <strong>hosting anda akan reboot</strong></p>
                 </ModalBody>
                 <ModalFooter>
                   <Button color="danger" variant="light" onPress={onClose}>
-                    Close
+                    Tutup
                   </Button>
-                  <Button type="submit" color="primary" onPress={onClose}>
+                  <Button type="submit" color="primary">
                     Tambah
                   </Button>
                 </ModalFooter>
