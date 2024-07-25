@@ -30,13 +30,17 @@ export async function getContainerStats(id: string, containerId: string, token: 
     return result.data;
 }
 
-export async function checkPortAvailable(port: string) {
-    const res = await fetch(process.env.BASE_API_URL + "/internal/port-available/" + port, {
-        method: "GET",
+export async function addPort(id: string, port: string, token: string) {
+    const res = await fetch(process.env.BASE_API_URL + `/detail/hosting/${id}/addport`, {
+        method: "POST",
         headers: {
             "Content-Type": "application/json",
             "X-Api-Key": process.env.API_KEY!,
+            Authorization: token
         },
+        body: JSON.stringify({
+            port
+        })
     });
 
     const result = await res.json();
