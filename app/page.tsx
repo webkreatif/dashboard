@@ -164,8 +164,6 @@ export default function Home() {
                 {(item) => (
                   <TableRow
                     key={item.key}
-                    className="cursor-pointer"
-                    href={`/detail/${item.key}`}
                   >
                     <TableCell>{item.type}</TableCell>
                     <TableCell>{item.name}</TableCell>
