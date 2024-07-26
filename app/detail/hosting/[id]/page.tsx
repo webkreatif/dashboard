@@ -5,7 +5,7 @@ import { Divider } from "@nextui-org/divider";
 import { Button, ButtonGroup } from "@nextui-org/button";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
-import { getHostingDetail } from "./actions";
+import { getHostingDetail, StackAction, stackActions } from "./actions";
 import { useParams } from "next/navigation";
 import { Tabs, Tab } from "@nextui-org/tabs";
 import Link from "next/link";
@@ -21,7 +21,7 @@ export default function Page() {
   const [disabled, setDisabled] = useState(false);
   const user = useContext(FirebaseUserContext);
 
-  useEffect(() => {
+  function getData() {
     user?.getIdToken().then(token => {
       getHostingDetail(id, token).then(res => {
         setData(res.data);
@@ -30,7 +30,29 @@ export default function Page() {
         setDisabled(res.data.status.toUpperCase() === "EXPIRED");
       })
     })
+  }
+
+  useEffect(() => {
+    if (!user) return;
+
+    const interval = setInterval(() => {
+      getData();
+    }, 5000);
+
+    getData();
+
+    return () => clearInterval(interval);
   }, [user])
+
+  function action(action: StackAction) {
+    user?.getIdToken().then(token => {
+      stackActions(id, token, action).then(res => {
+        if (res) {
+          getData();
+        }
+      })
+    })
+  }
 
   return (
     <main className="py-10 text-foreground">
@@ -59,31 +81,38 @@ export default function Page() {
               <Divider className="my-5" />
 
               <div>
-                <p className="font-semibold">State: <span className="underline">{portainerData.state}</span></p>
-                <p className="font-semibold">Status: <span className="underline">{portainerData.status}</span></p>
+                <p className="font-semibold ">State: <span className="underline uppercase">{portainerData ? portainerData.state : "STOP"}</span></p>
+                <p className="font-semibold">Status: <span className="underline">{portainerData ? portainerData.status : "STOP"}</span></p>
               </div>
 
               <ButtonGroup variant="flat" isDisabled={disabled} className="mt-10 justify-start flex gap-3 *:font-semibold flex-wrap">
-                <Button color="success">Start</Button>
-                <Button color="danger">Stop</Button>
-                <Button color="default">Reboot</Button>
-                <Button color="default">Reinstall</Button>
+                <Button onClick={() => action("start")} color="success">Start</Button>
+                <Button onClick={() => action("stop")} color="danger">Stop</Button>
+                <Button onClick={() => action("reboot")} color="default">Reboot</Button>
+                <Button onClick={() => action("reinstall")} color="default">Reinstall</Button>
               </ButtonGroup>
 
-              <Tabs className="mt-10 *:font-semibold flex flex-wrap" size="lg">
+              <Tabs isDisabled={disabled} className="mt-10 *:font-semibold flex flex-wrap" size="lg">
                 <Tab key={"Information"} title="Informasi">
                   <InformationTab data={data} />
                 </Tab>
-                <Tab key={"Ports"} title="Ports">
-                  <PortTab portainerData={portainerData} data={data} />
-                </Tab>
-                <Tab key={"Graphics"} title="Grafik">
-                  <GraphicTab id={id} containerId={portainerData.id} />
-                </Tab>
-                <Tab key={"Console"} title="Konsol">
-                  <GraphicTab id={id} containerId={portainerData.id} />
-                </Tab>
+                {portainerData && (
+                  <Tab key={"Ports"} title="Ports">
+                    <PortTab portainerData={portainerData} data={data} />
+                  </Tab>
+                )}
+                {portainerData && (
+                  <Tab key={"Graphics"} title="Grafik">
+                    <GraphicTab id={id} containerId={portainerData.id} />
+                  </Tab>
+                )}
+                {portainerData && (
+                  <Tab key={"Console"} title="Konsol">
+                    <GraphicTab id={id} containerId={portainerData.id} />
+                  </Tab>
+                )}
               </Tabs>
+
             </>
           ) : (
             <Loading fullScreen={false} />

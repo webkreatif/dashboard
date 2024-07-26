@@ -13,24 +13,49 @@ import { Button } from "@nextui-org/button";
 import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure } from "@nextui-org/modal";
 import { Card, CardBody } from "@nextui-org/card";
 import { Input } from "@nextui-org/input";
-import { addPort } from "@/app/detail/hosting/[id]/actions";
+import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import toast from "react-hot-toast";
 
 export default function PortTab({ portainerData, data }: { portainerData: any, data: any }) {
     const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
     const [error, setError] = useState("");
     const user = useContext(FirebaseUserContext);
+    const [loading, setLoading] = useState(false);
 
     function handleSubmit(form: FormData) {
         setError("");
         user?.getIdToken().then(token => {
-            addPort(data.id, form.get("public") as string, token).then(res => {
+            addPort(data.id, {
+                privatePort: form.get("private") as string,
+                publicPort: form.get("public") as string
+            }, token).then(res => {
                 if (res) {
-                    console.log("Port available")
                     onClose();
                 } else {
-                    console.log("Port not available")
                     setError("Port tidak bisa digunakan")
+                }
+            })
+        })
+    }
+
+    function handleRemovePort(port: string) {
+        if (loading) return;
+        user?.getIdToken().then(token => {
+            setLoading(true)
+            removePort(data.id, port, token).then(res => {
+                if (res) {
+                    setLoading(false)
+                    toast.custom(
+                        () => (
+                            <Card className="border-success border">
+                                <CardBody className="font-semibold">✅ Port telah dihapus</CardBody>
+                            </Card>
+                        ),
+                        {
+                            position: "bottom-right",
+                        },
+                    );
                 }
             })
         })
@@ -60,7 +85,7 @@ export default function PortTab({ portainerData, data }: { portainerData: any, d
                                     <TableCell>{row.private}</TableCell>
                                     <TableCell>{row.public}</TableCell>
                                     <TableCell className="flex justify-end items-center">
-                                        <Button isDisabled={data.hosting.ports.some((port: string) => port !== row.public.toString())} color="danger" variant="flat">Hapus</Button>
+                                        <Button onClick={() => handleRemovePort(row.public.toString())} isDisabled={!data.hosting.ports.includes(row.public.toString())} color="danger" variant="flat">Hapus</Button>
                                     </TableCell>
                                 </TableRow>
                             )}
@@ -79,11 +104,12 @@ export default function PortTab({ portainerData, data }: { portainerData: any, d
                         <>
                             <ModalHeader className="flex flex-col gap-1">
                                 <h1>Menambahkan Port Publik</h1>
-                                <p className="text-xs">Port yang bisa digunakan adalah antara <span className="text-success">30000 - 60000</span></p>
                             </ModalHeader>
                             <form action={handleSubmit}>
                                 <ModalBody>
-                                    <Input isRequired required label="Port Private" placeholder="Port Private" type="number" name="private" />
+                                    <p className="text-xs">Port Private yang bisa digunakan adalah antara <span className="text-success">0 - 60000</span></p>
+                                    <Input isRequired required max={60000} label="Port Private" placeholder="Port Private" type="number" name="private" />
+                                    <p className="text-xs">Port Public yang bisa digunakan adalah antara <span className="text-success">30000 - 60000</span></p>
                                     <Input errorMessage={error} isInvalid={!!error} isRequired required label="Port Publik" placeholder="Port Publik" type="number" name="public" />
                                     <p className="text-xs text-danger">Dengan menambahkan port, <strong>hosting anda akan reboot</strong></p>
                                 </ModalBody>

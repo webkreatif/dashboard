@@ -78,7 +78,7 @@ export default function GraphicTab({ id, containerId }: { id: string, containerI
     const [data, setData] = useState<{ stats: Stats, time: string }[]>([]);
     const user = useContext(FirebaseUserContext);
 
-    useEffect(() => {
+    function getData() {
         user?.getIdToken().then(token => {
             getContainerStats(id, containerId, token).then(res => {
                 setData((prev) => [...prev, {
@@ -91,21 +91,14 @@ export default function GraphicTab({ id, containerId }: { id: string, containerI
                 }].slice(-10))
             })
         })
+    }
 
+    useEffect(() => {
         const interval = setInterval(() => {
-            user?.getIdToken().then(token => {
-                getContainerStats(id, containerId, token).then(res => {
-                    setData((prev) => [...prev, {
-                        stats: extractStats(res),
-                        time: new Date().toLocaleTimeString("id-ID", {
-                            hour: "numeric",
-                            minute: "numeric",
-                            second: "numeric",
-                        })
-                    }].slice(-10))
-                })
-            })
+            getData();
         }, 5000);
+
+        getData();
 
         return () => clearInterval(interval);
     }, [user])

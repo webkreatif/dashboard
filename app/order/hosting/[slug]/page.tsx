@@ -94,7 +94,7 @@ export default function Page() {
         </Card>
       ),
       {
-        position: "top-right",
+        position: "bottom-right",
       },
     );
     turnstile.reset();
