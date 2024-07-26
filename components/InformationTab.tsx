@@ -1,0 +1,42 @@
+"use client";
+;
+import { Divider } from "@nextui-org/divider";
+import { Card, CardBody } from "@nextui-org/card";
+import { Code } from "@nextui-org/code";
+import Loading from "./loading";
+
+export default function InformationTab({ data, endpointData, portainerData }: { data: any, endpointData: any, portainerData: any }) {
+    return (
+        <section className="grid md:grid-cols-3 gap-5 relative">
+            <Card className="md:col-span-2">
+                <CardBody className="*:font-semibold space-y-5">
+                    {
+                        portainerData ? (
+                            <>
+                                <p>IP: <Code className="font-semibold">{endpointData.publicURL}</Code></p>
+                                <Divider className="my-5" />
+                                <p>SSH:  <Code className="font-semibold">ssh user@{endpointData.publicURL} -p {portainerData.ports.filter((p: { privatePort: number }) => p.privatePort === 22)[0].publicPort}</Code></p>
+                                <p>User: <Code className="font-semibold">user</Code></p>
+                                <p>Port: <Code className="font-semibold">{portainerData.ports.filter((p: { privatePort: number }) => p.privatePort === 22)[0].publicPort}</Code></p>
+                            </>
+                        ) : <Loading fullScreen={false} />
+                    }
+                </CardBody>
+            </Card>
+            <Card className="sticky top-10 order-first md:order-last h-fit">
+                <CardBody>
+                    <div className="*:font-semibold">
+                        <p className={`${data.status.toUpperCase() === "EXPIRED" ? "text-danger" : "text-success"}`}>Status: {data.status}</p>
+                        <p>{data.status.toUpperCase() === "EXPIRED" ? "Akan dihapus pada" : "Tenggat pada"}: {new Date(data.expiredAt).toLocaleDateString("id-ID", {
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric",
+                            hour: "numeric",
+                            minute: "numeric",
+                        })}</p>
+                    </div>
+                </CardBody>
+            </Card>
+        </section>
+    )
+}

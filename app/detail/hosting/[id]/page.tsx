@@ -11,13 +11,14 @@ import { Tabs, Tab } from "@nextui-org/tabs";
 import Link from "next/link";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import PortTab from "@/components/PortTab";
-import InformationTab from "@/components/FunctionTab";
+import InformationTab from "@/components/InformationTab";
 import GraphicTab from "@/components/GraphicTab";
 
 export default function Page() {
   const { id } = useParams() as { id: string };
   const [data, setData] = useState<any>(null);
   const [portainerData, setPortainerData] = useState<any>(null);
+  const [endpointData, setEndpointData] = useState<any>(null);
   const [disabled, setDisabled] = useState(false);
   const user = useContext(FirebaseUserContext);
 
@@ -26,6 +27,7 @@ export default function Page() {
       getHostingDetail(id, token).then(res => {
         setData(res.data);
         setPortainerData(res.portainer);
+        setEndpointData(res.endpoint);
 
         setDisabled(res.data.status.toUpperCase() === "EXPIRED");
       })
@@ -89,12 +91,11 @@ export default function Page() {
                 <Button onClick={() => action("start")} isDisabled={portainerData ? portainerData.state === "running" : false} color="success">Start</Button>
                 <Button onClick={() => action("stop")} isDisabled={portainerData ? portainerData.state !== "running" : true} color="danger">Stop</Button>
                 <Button onClick={() => action("reboot")} isDisabled={portainerData ? portainerData.state !== "running" : true} color="default">Reboot</Button>
-                <Button onClick={() => action("reinstall")} color="default">Reinstall</Button>
               </ButtonGroup>
 
               <Tabs isDisabled={disabled} className="mt-10 *:font-semibold flex flex-wrap" size="lg">
                 <Tab key={"Information"} title="Informasi">
-                  <InformationTab data={data} />
+                  <InformationTab data={data} endpointData={endpointData} portainerData={portainerData} />
                 </Tab>
                 {portainerData && (
                   <Tab key={"Ports"} title="Ports">
