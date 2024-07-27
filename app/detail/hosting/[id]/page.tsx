@@ -107,11 +107,6 @@ export default function Page() {
                     <GraphicTab id={id} containerId={portainerData.id} />
                   </Tab>
                 )}
-                {portainerData && (
-                  <Tab key={"Console"} title="Konsol">
-                    <GraphicTab id={id} containerId={portainerData.id} />
-                  </Tab>
-                )}
               </Tabs>
 
             </>

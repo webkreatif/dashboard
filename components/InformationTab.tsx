@@ -4,6 +4,7 @@ import { Divider } from "@nextui-org/divider";
 import { Card, CardBody } from "@nextui-org/card";
 import { Code } from "@nextui-org/code";
 import Loading from "./loading";
+import Link from "next/link";
 
 export default function InformationTab({ data, endpointData, portainerData }: { data: any, endpointData: any, portainerData: any }) {
     return (
@@ -13,7 +14,8 @@ export default function InformationTab({ data, endpointData, portainerData }: { 
                     {
                         portainerData ? (
                             <>
-                                <p>IP: <Code className="font-semibold">{endpointData.publicURL}</Code></p>
+                                <p>IP Publik: <Code className="font-semibold">{endpointData.publicURL}</Code></p>
+                                <p>Console Url: <Link target="_blank" className="text-blue-500" href={`http://${endpointData.publicURL}:${portainerData.ports.filter((p: { privatePort: number }) => p.privatePort === 6080)[0].publicPort}`}>Click here</Link></p>
                                 <Divider className="my-5" />
                                 <p>SSH:  <Code className="font-semibold">ssh user@{endpointData.publicURL} -p {portainerData.ports.filter((p: { privatePort: number }) => p.privatePort === 22)[0].publicPort}</Code></p>
                                 <p>User: <Code className="font-semibold">user</Code></p>
