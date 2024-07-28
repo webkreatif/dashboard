@@ -319,40 +319,39 @@ export default function Page() {
                 </h1>
               </CardHeader>
               <CardBody>
-                <div className="">
-                  <div className="space-y-2">
-                    <p className="font-semibold">Nama Produk: {field.title}</p>
-                    <span>
-                      <p className="font-semibold">Spesifikasi:</p>
-                      <ul className="mt-1">
-                        <li>▪ vCpu: {field.cpu}</li>
-                        <li>▪ Ram: {field.ram} MB</li>
-                        <li>▪ Storage: {field.storage} GB</li>
-                      </ul>
-                    </span>
-                  </div>
-                  <Divider className="my-5" />
-                  <div className="space-y-2">
-                    <p>
-                      Harga:{" "}
-                      {new Intl.NumberFormat("id-ID", {
-                        style: "currency",
-                        currency: "IDR",
-                      }).format(field.price_per_day)}{" "}
-                      / Hari
-                    </p>
-                    <p>
-                      Pajak:{" "}
-                      {new Intl.NumberFormat("id-ID", {
-                        style: "currency",
-                        currency: "IDR",
-                      }).format(price.tax)}
-                    </p>
-                    <p className="font-semibold">
-                      Durasi hosting: {data.duration} Hari
-                    </p>
-                  </div>
+                <div className="space-y-2">
+                  <p className="font-semibold">Nama Produk: {field.title}</p>
+                  <span>
+                    <p className="font-semibold">Spesifikasi:</p>
+                    <ul className="mt-1">
+                      <li>▪ vCpu: {field.cpu}</li>
+                      <li>▪ Ram: {field.ram} MB</li>
+                      <li>▪ Storage: {field.storage} GB</li>
+                    </ul>
+                  </span>
                 </div>
+                <Divider className="my-5" />
+                <div className="space-y-2">
+                  <p>
+                    Harga:{" "}
+                    {new Intl.NumberFormat("id-ID", {
+                      style: "currency",
+                      currency: "IDR",
+                    }).format(field.price_per_day)}{" "}
+                    / Hari
+                  </p>
+                  <p>
+                    Pajak:{" "}
+                    {new Intl.NumberFormat("id-ID", {
+                      style: "currency",
+                      currency: "IDR",
+                    }).format(price.tax)}
+                  </p>
+                  <p className="font-semibold">
+                    Durasi hosting: {data.duration} Hari
+                  </p>
+                </div>
+
                 <p className="font-semibold mt-5 text-xl">
                   Total:{" "}
                   {new Intl.NumberFormat("id-ID", {
