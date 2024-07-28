@@ -88,9 +88,9 @@ export default function Page() {
               </div>
 
               <ButtonGroup variant="flat" isDisabled={disabled} className="mt-10 justify-start flex gap-3 *:font-semibold flex-wrap">
-                <Button onClick={() => action("start")} isDisabled={portainerData ? portainerData.state === "running" : false} color="success">Start</Button>
-                <Button onClick={() => action("stop")} isDisabled={portainerData ? portainerData.state !== "running" : true} color="danger">Stop</Button>
-                <Button onClick={() => action("reboot")} isDisabled={portainerData ? portainerData.state !== "running" : true} color="default">Reboot</Button>
+                <Button onClick={() => action("start")} isDisabled={portainerData ? (portainerData.state.toLowerCase() === "running") : disabled} color="success">Start</Button>
+                <Button onClick={() => action("stop")} isDisabled={portainerData ? (portainerData.state.toLowerCase() !== "running") : true} color="danger">Stop</Button>
+                <Button onClick={() => action("reboot")} isDisabled={portainerData ? (portainerData.state.toLowerCase() !== "running") : true} color="default">Reboot</Button>
               </ButtonGroup>
 
               <Tabs isDisabled={disabled} className="mt-10 *:font-semibold flex flex-wrap" size="lg">
