@@ -29,6 +29,11 @@ export default function InformationTab({ data, endpointData, portainerData }: { 
                 <CardBody>
                     <div className="*:font-semibold">
                         <p className={`${data.status.toUpperCase() === "EXPIRED" ? "text-danger" : "text-success"}`}>Status: {data.status}</p>
+                        {
+                            data.status.toUpperCase() === "EXPIRED" ? (
+                                <p className="text-danger">Segera perpanjang hosting anda</p>
+                            ) : null
+                        }
                         <p>{data.status.toUpperCase() === "EXPIRED" ? "Akan dihapus pada" : "Tenggat pada"}: {new Date(data.expiredAt).toLocaleDateString("id-ID", {
                             day: "numeric",
                             month: "long",
