@@ -12,7 +12,7 @@ export default function InformationTab({ data, endpointData, portainerData }: { 
             <Card className="md:col-span-2">
                 <CardBody className="*:font-semibold space-y-5">
                     {
-                        portainerData ? (
+                        portainerData && endpointData && portainerData.state !== "exited" ? (
                             <>
                                 <p>IP Publik: <Code className="font-semibold">{endpointData.publicURL}</Code></p>
                                 <p>Console Url: <Link target="_blank" className="text-blue-500" href={`http://${endpointData.publicURL}:${portainerData.ports.filter((p: { privatePort: number }) => p.privatePort === 6080)[0].publicPort}`}>Click here</Link></p>
