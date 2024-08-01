@@ -115,10 +115,10 @@ export default function Home() {
           href="/checkouts"
           number={
             userData.checkouts.filter(
-              (v: any) => v.status.toLowerCase() === "active",
+              (v: any) => v.status.toLowerCase() === "paid",
             ).length
           }
-          title="Diproses"
+          title="Sudah dibayar"
         />
         <HomeCard
           href="/checkouts"
@@ -168,7 +168,7 @@ export default function Home() {
                     <TableCell>{item.type}</TableCell>
                     <TableCell>{item.name}</TableCell>
                     <TableCell>{item.variant}</TableCell>
-                    <TableCell>{item.status}</TableCell>
+                    <TableCell className={`${item.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}>{item.status}</TableCell>
                     {item.date ? (
                       <TableCell>
                         {new Date(item.date).toLocaleDateString("id-ID", {
