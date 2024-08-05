@@ -288,7 +288,7 @@ export default function Page() {
                 <div className="space-y-5 pt-10">
                   <Turnstile
                     refreshExpired="auto"
-                    sitekey="1x00000000000000000000AA"
+                    sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY!}
                   />
                   <Button
                     className="w-full font-semibold"

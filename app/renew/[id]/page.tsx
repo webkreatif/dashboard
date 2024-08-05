@@ -184,7 +184,7 @@ export default function Page() {
                             <Turnstile
                                 className="mt-10"
                                 refreshExpired="auto"
-                                sitekey="1x00000000000000000000AA"
+                                sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY!}
                                 onVerify={(token) => setExntendData({ ...extendData, captchaToken: token })}
                             />
                         </div>
