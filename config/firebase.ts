@@ -1,11 +1,13 @@
 import "dotenv/config";
 
+const dev = process.env.NODE_ENV !== "production";
+
 export const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+  apiKey: dev ? "AIzaSyD53csm8nZ9iM57nJWo7SgkiqQ-hrTprfs" : "AIzaSyClkiIZKLJ-K6jivn4TkyfKMxpSVpcm4l8",
+  authDomain: dev ? "webkreatif-id.firebaseapp.com" : "webkreatif-id-prod.firebaseapp.com",
+  projectId: dev ? "webkreatif-id" : "webkreatif-id-prod",
+  storageBucket: dev ? "webkreatif-id.appspot.com" : "webkreatif-id-prod.appspot.com",
+  messagingSenderId: dev ? "845655497617" : "885891747919",
+  appId: dev ? "1:845655497617:web:efbafea51373c2f15c1830" : "1:885891747919:web:66bd66bc0ba5ed78845a3a",
+  measurementId: dev ? "G-XF4Z421DD8" : "G-WXC9HTFJMM",
 };

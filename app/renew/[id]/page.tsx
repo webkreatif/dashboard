@@ -13,6 +13,7 @@ import { Card, CardBody, CardHeader } from "@nextui-org/card";
 import Turnstile, { useTurnstile } from "react-turnstile";
 import { Button } from "@nextui-org/button";
 import toast from "react-hot-toast";
+import { turnstileSiteKey } from "@/config/turnstile";
 
 export default function Page() {
     const turnstile = useTurnstile();
@@ -184,7 +185,7 @@ export default function Page() {
                             <Turnstile
                                 className="mt-10"
                                 refreshExpired="auto"
-                                sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY!}
+                                sitekey={turnstileSiteKey}
                                 onVerify={(token) => setExntendData({ ...extendData, captchaToken: token })}
                             />
                         </div>

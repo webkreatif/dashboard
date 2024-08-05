@@ -21,6 +21,7 @@ import {
 import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Navbar from "@/components/navbar";
+import { turnstileSiteKey } from "@/config/turnstile";
 
 export default function Page() {
   const { slug } = useParams() as { slug: string };
@@ -288,7 +289,7 @@ export default function Page() {
                 <div className="space-y-5 pt-10">
                   <Turnstile
                     refreshExpired="auto"
-                    sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY!}
+                    sitekey={turnstileSiteKey}
                   />
                   <Button
                     className="w-full font-semibold"
