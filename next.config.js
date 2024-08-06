@@ -5,6 +5,10 @@ const nextConfig = {
             {
                 hostname: "test-directus.webkreatif.id",
                 protocol: "https",
+            },
+            {
+                hostname: "directus.webkreatif.id",
+                protocol: "https",
             }
         ]
     }

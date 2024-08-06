@@ -12,6 +12,7 @@ import { getHostings } from "./actions";
 
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
+import { assetsHost } from "@/config/site";
 
 export default function Page() {
   const [data, setData] = useState<any[] | null>([]);
@@ -54,7 +55,7 @@ export default function Page() {
                       alt={item.title}
                       className="object-cover"
                       height={1000}
-                      src={`https://test-directus.webkreatif.id/assets/${item.image}`}
+                      src={`${assetsHost}/${item.image}`}
                       width={1000}
                     />
                   </div>

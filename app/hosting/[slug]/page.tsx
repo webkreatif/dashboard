@@ -15,6 +15,7 @@ import { getHosting } from "./actions";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import Breadcrumb from "@/components/breadCrumb";
+import { assetsHost } from "@/config/site";
 
 export default function Page() {
   const [data, setData] = useState<any | null>(null);
@@ -61,7 +62,7 @@ export default function Page() {
             alt={data.title}
             className="object-cover w-full"
             height={200}
-            src={`https://test-directus.webkreatif.id/assets/${data.image}`}
+            src={`${assetsHost}/${data.image}`}
             width={200}
           />
         </div>
@@ -122,7 +123,7 @@ export default function Page() {
                         href={`/order/hosting/${item.slug}`}
                       >
                         {item.status === "archived" ||
-                        data.status === "archived"
+                          data.status === "archived"
                           ? "Produk Kosong"
                           : "Beli"}
                       </Link>
