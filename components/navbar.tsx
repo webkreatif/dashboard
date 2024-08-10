@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useContext } from "react";
 import Link from "next/link";
 import { UserOutlined } from "@ant-design/icons";
-import { Dropdown, MenuProps } from "antd";
+import { Button, Dropdown, MenuProps } from "antd";
 
 import { popupNavbarLinks } from "@/config/links";
 import { UserDataContext } from "@/stores/UserDataStore";
@@ -42,14 +42,14 @@ export default function Navbar() {
             )
           })) as MenuProps["items"]
         }}>
-          <a onClick={(e) => e.preventDefault()}>
+          <Button type="text">
             <div className="flex items-center gap-x-3 justify-center cursor-pointer">
               <p className="text-sm md:text-xl truncate ...">
                 {userData ? truncateString(userData.username, 10) : "Akun Saya"}
               </p>
               <UserOutlined className="size-5 mt-1" />
             </div>
-          </a>
+          </Button>
         </Dropdown>
       </div>
 
