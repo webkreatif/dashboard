@@ -57,12 +57,12 @@ export async function getPaymentMethod(token: string) {
 }
 
 export async function createOrder(data: {
-  slug: string,
-  captchaToken: string,
-  userToken: string,
-  env: { name: string; value: string }[],
-  method: string,
-  duration: number,
+  slug: string;
+  captchaToken: string;
+  userToken: string;
+  env: { name: string; value: string }[];
+  method: string;
+  duration: number;
 }): Promise<{
   checkoutId: string;
   redirectUrl: string;

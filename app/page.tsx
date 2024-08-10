@@ -161,13 +161,15 @@ export default function Home() {
                 }))}
               >
                 {(item) => (
-                  <TableRow
-                    key={item.key}
-                  >
+                  <TableRow key={item.key}>
                     <TableCell>{item.type}</TableCell>
                     <TableCell>{item.name}</TableCell>
                     <TableCell>{item.variant}</TableCell>
-                    <TableCell className={`${item.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}>{item.status}</TableCell>
+                    <TableCell
+                      className={`${item.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}
+                    >
+                      {item.status}
+                    </TableCell>
                     {item.date ? (
                       <TableCell>
                         {new Date(item.date).toLocaleDateString("id-ID", {
@@ -182,7 +184,9 @@ export default function Home() {
                       <TableCell>-</TableCell>
                     )}
                     <TableCell className="flex justify-end items-center">
-                      <Link href={`/detail/${item.type.toLowerCase()}/${item.key}`}>
+                      <Link
+                        href={`/detail/${item.type.toLowerCase()}/${item.key}`}
+                      >
                         <Button color="primary">Detail</Button>
                       </Link>
                     </TableCell>

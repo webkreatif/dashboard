@@ -29,19 +29,23 @@ export default function Navbar() {
           />
           <h1 className=" font-semibold">WebKreatif</h1>
         </Link>
-        <Dropdown trigger={["click"]} placement="bottomRight" menu={{
-          items: popupNavbarLinks.map((link) => ({
-            label: (
-              <Link
-                key={link.href}
-                className="my-3 block font-semibold text-sm"
-                href={link.href}
-              >
-                {link.title}
-              </Link>
-            )
-          })) as MenuProps["items"]
-        }}>
+        <Dropdown
+          menu={{
+            items: popupNavbarLinks.map((link) => ({
+              label: (
+                <Link
+                  key={link.href}
+                  className="my-3 block font-semibold text-sm"
+                  href={link.href}
+                >
+                  {link.title}
+                </Link>
+              ),
+            })) as MenuProps["items"],
+          }}
+          placement="bottomRight"
+          trigger={["click"]}
+        >
           <Button type="text">
             <div className="flex items-center gap-x-3 justify-center cursor-pointer">
               <p className="text-sm md:text-xl truncate ...">

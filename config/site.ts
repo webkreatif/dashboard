@@ -9,4 +9,6 @@ export const siteConfig = {
   description: "Make beautiful websites regardless of your design experience.",
 };
 
-export const assetsHost = dev ? "https://test-directus.webkreatif.id/assets" : "https://directus.webkreatif.id/assets";
+export const assetsHost = dev
+  ? "https://test-directus.webkreatif.id/assets"
+  : "https://directus.webkreatif.id/assets";

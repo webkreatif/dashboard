@@ -4,23 +4,23 @@ import { ConfigProvider, theme } from "antd";
 import { useEffect, useState } from "react";
 import { FloatButton, Alert } from "antd";
 import { CustomerServiceFilled, WhatsAppOutlined } from "@ant-design/icons";
-import { StyleProvider } from '@ant-design/cssinjs';
+import { StyleProvider } from "@ant-design/cssinjs";
 
 const darkTheme = theme.getDesignToken({
   algorithm: theme.darkAlgorithm,
   token: {
     colorPrimary: "#3A31D8",
     colorTextBase: "#EBE9FC",
-  }
-})
+  },
+});
 
 const lightTheme = theme.getDesignToken({
   algorithm: theme.defaultAlgorithm,
   token: {
     colorPrimary: "#4C44F3",
     colorTextBase: "#050316",
-  }
-})
+  },
+});
 
 export default function Theme({
   children,
@@ -31,7 +31,7 @@ export default function Theme({
 
   useEffect(() => {
     window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+    window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -42,14 +42,25 @@ export default function Theme({
 
   return (
     <StyleProvider layer>
-      <ConfigProvider theme={{
-        token: websiteTheme === "dark" ? darkTheme : lightTheme,
-      }}>
-        <Alert type="info" message="Website masih dalam proses pengembangan, perubahan UI atau design mungkin terjadi. - WebKreatif" closable banner />
-        <FloatButton.Group trigger="click" shape="square" icon={<CustomerServiceFilled />}>
+      <ConfigProvider
+        theme={{
+          token: websiteTheme === "dark" ? darkTheme : lightTheme,
+        }}
+      >
+        <Alert
+          banner
+          closable
+          message="Website masih dalam proses pengembangan, perubahan UI atau design mungkin terjadi. - WebKreatif"
+          type="info"
+        />
+        <FloatButton.Group
+          icon={<CustomerServiceFilled />}
+          shape="square"
+          trigger="click"
+        >
           <FloatButton
-            icon={<WhatsAppOutlined />}
             href="https://wa.me/6285186654526"
+            icon={<WhatsAppOutlined />}
           />
         </FloatButton.Group>
         {children}

@@ -29,15 +29,15 @@ export default function Page() {
 
   const [field, setField] = useState<any | null>();
   const [data, setData] = useState<{
-    duration: string,
-    paymentMethod: string,
+    duration: string;
+    paymentMethod: string;
     env: { name: string; value: string }[];
     captchaToken?: string;
   }>({
     duration: "1",
     paymentMethod: "Qris",
     env: [],
-  })
+  });
 
   const [paymentMethods, setPaymentMethods] = useState<
     { key: string; label: string }[] | null
@@ -111,13 +111,20 @@ export default function Page() {
         ...prev,
         env: newEnv,
       };
-    })
+    });
   }
 
   function lockForm(form: FormData) {
-    if (!form.get("cf-turnstile-response") || form.get("cf-turnstile-response") === '') return;
+    if (
+      !form.get("cf-turnstile-response") ||
+      form.get("cf-turnstile-response") === ""
+    )
+      return;
 
-    setData({ ...data, captchaToken: form.get("cf-turnstile-response") as string });
+    setData({
+      ...data,
+      captchaToken: form.get("cf-turnstile-response") as string,
+    });
 
     setFormDisabled(true);
     document.getElementById("order-card")?.scrollIntoView();
@@ -131,7 +138,7 @@ export default function Page() {
         userToken: token,
         env: data.env,
         method: data.paymentMethod,
-        duration: parseInt(data.duration)
+        duration: parseInt(data.duration),
       }).then((res) => {
         if (!res) return captchaInvalid();
 
@@ -143,7 +150,7 @@ export default function Page() {
           default:
             router.push(
               res.redirectUrl +
-              `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
+                `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
             );
             break;
         }
@@ -181,10 +188,7 @@ export default function Page() {
 
               <Divider className="my-5" />
 
-              <form
-                className="space-y-5"
-                action={lockForm}
-              >
+              <form action={lockForm} className="space-y-5">
                 <h1 className="text-2xl font-semibold mb-5">Mulai order</h1>
 
                 <div className="space-y-10">
@@ -209,7 +213,9 @@ export default function Page() {
                         isEnabled: false,
                       }}
                       selectionMode="single"
-                      onChange={(item) => setData({ ...data, duration: item.target.value })}
+                      onChange={(item) =>
+                        setData({ ...data, duration: item.target.value })
+                      }
                     >
                       {(day) => (
                         <SelectItem key={day.key} className="text-white">
@@ -267,7 +273,9 @@ export default function Page() {
                           isEnabled: false,
                         }}
                         selectionMode="single"
-                        onChange={(item) => setData({ ...data, paymentMethod: item.target.value })}
+                        onChange={(item) =>
+                          setData({ ...data, paymentMethod: item.target.value })
+                        }
                       >
                         {(day) => (
                           <SelectItem
@@ -285,15 +293,12 @@ export default function Page() {
                 </div>
 
                 <div className="space-y-5 pt-10">
-                  <Turnstile
-                    refreshExpired="auto"
-                    sitekey={turnstileSiteKey}
-                  />
+                  <Turnstile refreshExpired="auto" sitekey={turnstileSiteKey} />
                   <Button
                     className="w-full font-semibold"
-                    type="primary"
                     disabled={formDisabled}
                     htmlType="submit"
+                    type="primary"
                   >
                     Order Sekarang
                   </Button>
@@ -311,7 +316,11 @@ export default function Page() {
             <div className="hidden lg:block" />
             <Divider className="my-5 md:hidden" />
 
-            <Card title="Informasi Order" className="w-full h-fit md:sticky md:top-10" id="order-card">
+            <Card
+              className="w-full h-fit md:sticky md:top-10"
+              id="order-card"
+              title="Informasi Order"
+            >
               <div className="space-y-2">
                 <p className="font-semibold">Nama Produk: {field.title}</p>
                 <span>
@@ -355,8 +364,8 @@ export default function Page() {
 
               <Button
                 className="w-full font-semibold mt-5"
-                type="primary"
                 disabled={data.captchaToken ? false : true}
+                type="primary"
                 onClick={() => makeOrder()}
               >
                 Bayar{" "}

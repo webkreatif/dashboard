@@ -1,8 +1,11 @@
 "use client";
 
+import type { DescriptionsProps } from "antd";
+
 import { useContext, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Badge, Descriptions, Watermark, Card, Button, Divider } from 'antd';
+import { Badge, Descriptions, Watermark, Card, Button, Divider } from "antd";
+import html2canvas from "html2canvas";
 
 import { getCheckout } from "./actions";
 
@@ -11,9 +14,6 @@ import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import type { DescriptionsProps } from 'antd';
-
-import html2canvas from 'html2canvas';
 
 export default function Home() {
   const user = useContext(FirebaseUserContext);
@@ -31,21 +31,21 @@ export default function Home() {
     });
   }, [user]);
 
-  let items: DescriptionsProps["items"] = []
+  let items: DescriptionsProps["items"] = [];
 
   if (checkoutData) {
     items = [
       {
         label: "Invoice",
-        children: `#${checkoutData.id}`
+        children: `#${checkoutData.id}`,
       },
       {
         label: "Tipe Pembayaran",
-        children: checkoutData.type
+        children: checkoutData.type,
       },
       {
         label: "Metode Pembayaran",
-        children: checkoutData.paymentMethod
+        children: checkoutData.paymentMethod,
       },
       {
         label: "Tanggal Invoice",
@@ -53,28 +53,36 @@ export default function Home() {
           day: "numeric",
           month: "long",
           year: "numeric",
-        })
+        }),
       },
       {
         label: "Status",
-        children: <Badge status={
-          checkoutData.status.toLowerCase() === "pending" ? "processing" :
-            checkoutData.status.toLowerCase() === "paid" ? "success" : "error"
-        } text={checkoutData.status} />,
-        span: 2
+        children: (
+          <Badge
+            status={
+              checkoutData.status.toLowerCase() === "pending"
+                ? "processing"
+                : checkoutData.status.toLowerCase() === "paid"
+                  ? "success"
+                  : "error"
+            }
+            text={checkoutData.status}
+          />
+        ),
+        span: 2,
       },
       {
         label: "Dibayar kepada",
-        children: "WebKreatif - www.webkreatif.id"
+        children: "WebKreatif - www.webkreatif.id",
       },
       {
         label: "Dibayar oleh",
         children: userData.fullName,
-        span: 2
+        span: 2,
       },
       {
         children: null,
-        span: 3
+        span: 3,
       },
       {
         label: "Subtotal",
@@ -83,19 +91,18 @@ export default function Home() {
           currency: "IDR",
         }).format(
           checkoutData.products.reduce(
-            (acc: number, curr: { price: number }) =>
-              acc + curr.price,
+            (acc: number, curr: { price: number }) => acc + curr.price,
             0,
           ),
         )}`,
-        span: 3
+        span: 3,
       },
       {
         label: "Pajak",
         children: `${new Intl.NumberFormat("id-ID", {
           style: "currency",
           currency: "IDR",
-        }).format(checkoutData.tax)}`
+        }).format(checkoutData.tax)}`,
       },
       {
         label: "Total",
@@ -104,22 +111,24 @@ export default function Home() {
           currency: "IDR",
         }).format(
           checkoutData.products.reduce(
-            (acc: number, curr: { price: number }) =>
-              acc + curr.price,
+            (acc: number, curr: { price: number }) => acc + curr.price,
             0,
           ) + checkoutData.tax,
-        )}`
-      }
-    ]
+        )}`,
+      },
+    ];
   }
 
   function printInvoice() {
-    html2canvas(document.querySelector("#invoice") as HTMLElement).then(canvas => {
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = `invoice-${checkoutData.id}.png`;
-      a.click();
-    });
+    html2canvas(document.querySelector("#invoice") as HTMLElement).then(
+      (canvas) => {
+        const a = document.createElement("a");
+
+        a.href = canvas.toDataURL("image/png");
+        a.download = `invoice-${checkoutData.id}.png`;
+        a.click();
+      },
+    );
   }
 
   return (
@@ -134,12 +143,27 @@ export default function Home() {
 
       {checkoutData ? (
         <section className="grid lg:grid-cols-4 gap-3">
-          <Card id="invoice" className="md:col-span-3 order-last lg:-order-last" title={`Invoice #${checkoutData.id}`}>
-            <Watermark content={["www.webkreatif.id", checkoutData.status.toLowerCase() === "paid" ? checkoutData.status : null]}>
-              <Descriptions layout="vertical" bordered items={items} />
+          <Card
+            className="md:col-span-3 order-last lg:-order-last"
+            id="invoice"
+            title={`Invoice #${checkoutData.id}`}
+          >
+            <Watermark
+              content={[
+                "www.webkreatif.id",
+                checkoutData.status.toLowerCase() === "paid"
+                  ? checkoutData.status
+                  : null,
+              ]}
+            >
+              <Descriptions bordered items={items} layout="vertical" />
             </Watermark>
           </Card>
-          <Button type="primary" onClick={printInvoice} className="font-semibold w-fit mb-2">
+          <Button
+            className="font-semibold w-fit mb-2"
+            type="primary"
+            onClick={printInvoice}
+          >
             Cetak Invoice
           </Button>
         </section>

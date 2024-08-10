@@ -81,10 +81,11 @@ export default function Page() {
               )
               .map((item: any) => (
                 <Link
+                  key={item.slug}
                   className="w-full"
                   href={`/order/hosting/${item.slug}`}
                 >
-                  <Card hoverable key={item.title}>
+                  <Card key={item.title} hoverable>
                     <div className="flex flex-col md:flex-row justify-between">
                       <div>
                         <h2 className="font-semibold">{item.title}</h2>
@@ -112,14 +113,13 @@ export default function Page() {
 
                     <Button
                       className="font-semibold text-lg w-full p-0 mt-5"
-                      type="primary"
                       disabled={
                         item.status === "archived" || data.status === "archived"
                       }
                       style={{ backgroundColor: item.theme_color }}
+                      type="primary"
                     >
-                      {item.status === "archived" ||
-                        data.status === "archived"
+                      {item.status === "archived" || data.status === "archived"
                         ? "Produk Kosong"
                         : "Beli"}
                     </Button>

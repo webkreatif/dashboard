@@ -3,12 +3,14 @@
 import { useContext, useEffect, useState } from "react";
 import { Divider } from "antd";
 import { Button, ButtonGroup } from "@nextui-org/button";
-import Loading from "@/components/loading";
-import Navbar from "@/components/navbar";
-import { getHostingDetail, StackAction, stackActions } from "./actions";
 import { useParams } from "next/navigation";
 import { Tabs, Tab } from "@nextui-org/tabs";
 import Link from "next/link";
+
+import { getHostingDetail, StackAction, stackActions } from "./actions";
+
+import Navbar from "@/components/navbar";
+import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import PortTab from "@/components/PortTab";
 import InformationTab from "@/components/InformationTab";
@@ -23,15 +25,15 @@ export default function Page() {
   const user = useContext(FirebaseUserContext);
 
   function getData() {
-    user?.getIdToken().then(token => {
-      getHostingDetail(id, token).then(res => {
+    user?.getIdToken().then((token) => {
+      getHostingDetail(id, token).then((res) => {
         setData(res.data);
         setPortainerData(res.portainer);
         setEndpointData(res.endpoint);
 
         setDisabled(res.data.status.toUpperCase() === "EXPIRED");
-      })
-    })
+      });
+    });
   }
 
   useEffect(() => {
@@ -44,16 +46,16 @@ export default function Page() {
     getData();
 
     return () => clearInterval(interval);
-  }, [user])
+  }, [user]);
 
   function action(action: StackAction) {
-    user?.getIdToken().then(token => {
-      stackActions(id, token, action).then(res => {
+    user?.getIdToken().then((token) => {
+      stackActions(id, token, action).then((res) => {
         if (res) {
           getData();
         }
-      })
-    })
+      });
+    });
   }
 
   return (
@@ -63,59 +65,111 @@ export default function Page() {
       <Divider className="my-5" />
 
       <section className="">
-        {
-          data ? (
-            <>
-              <div className="flex flex-wrap justify-between gap-5">
-                <div>
-                  <h1 className="text-2xl font-semibold">{data.name}</h1>
-                  <p className="text-xs mt-2">{data.variant}</p>
-                </div>
-                <div>
-                  <Link href={`/renew/${data.id}`}>
-                    <Button variant="flat" color="success" className="font-semibold">
-                      Perpanjang Hosting
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-
-              <Divider className="my-5" />
-
+        {data ? (
+          <>
+            <div className="flex flex-wrap justify-between gap-5">
               <div>
-                <p className="font-semibold ">State: <span className="underline uppercase">{portainerData ? portainerData.state : "STOP"}</span></p>
-                <p className="font-semibold">Status: <span className="underline">{portainerData ? portainerData.status : "STOP"}</span></p>
+                <h1 className="text-2xl font-semibold">{data.name}</h1>
+                <p className="text-xs mt-2">{data.variant}</p>
               </div>
+              <div>
+                <Link href={`/renew/${data.id}`}>
+                  <Button
+                    className="font-semibold"
+                    color="success"
+                    variant="flat"
+                  >
+                    Perpanjang Hosting
+                  </Button>
+                </Link>
+              </div>
+            </div>
 
-              <ButtonGroup variant="flat" isDisabled={disabled} className="mt-10 justify-start flex gap-3 *:font-semibold flex-wrap">
-                <Button onClick={() => action("start")} isDisabled={portainerData ? (portainerData.state.toLowerCase() === "running") : disabled} color="success">Start</Button>
-                <Button onClick={() => action("stop")} isDisabled={portainerData ? (portainerData.state.toLowerCase() !== "running") : true} color="danger">Stop</Button>
-                <Button onClick={() => action("reboot")} isDisabled={portainerData ? (portainerData.state.toLowerCase() !== "running") : true} color="default">Reboot</Button>
-              </ButtonGroup>
+            <Divider className="my-5" />
 
-              <Tabs isDisabled={disabled} className="mt-10 *:font-semibold flex flex-wrap" size="lg">
-                <Tab key={"Information"} title="Informasi">
-                  <InformationTab data={data} endpointData={endpointData} portainerData={portainerData} />
+            <div>
+              <p className="font-semibold ">
+                State:{" "}
+                <span className="underline uppercase">
+                  {portainerData ? portainerData.state : "STOP"}
+                </span>
+              </p>
+              <p className="font-semibold">
+                Status:{" "}
+                <span className="underline">
+                  {portainerData ? portainerData.status : "STOP"}
+                </span>
+              </p>
+            </div>
+
+            <ButtonGroup
+              className="mt-10 justify-start flex gap-3 *:font-semibold flex-wrap"
+              isDisabled={disabled}
+              variant="flat"
+            >
+              <Button
+                color="success"
+                isDisabled={
+                  portainerData
+                    ? portainerData.state.toLowerCase() === "running"
+                    : disabled
+                }
+                onClick={() => action("start")}
+              >
+                Start
+              </Button>
+              <Button
+                color="danger"
+                isDisabled={
+                  portainerData
+                    ? portainerData.state.toLowerCase() !== "running"
+                    : true
+                }
+                onClick={() => action("stop")}
+              >
+                Stop
+              </Button>
+              <Button
+                color="default"
+                isDisabled={
+                  portainerData
+                    ? portainerData.state.toLowerCase() !== "running"
+                    : true
+                }
+                onClick={() => action("reboot")}
+              >
+                Reboot
+              </Button>
+            </ButtonGroup>
+
+            <Tabs
+              className="mt-10 *:font-semibold flex flex-wrap"
+              isDisabled={disabled}
+              size="lg"
+            >
+              <Tab key={"Information"} title="Informasi">
+                <InformationTab
+                  data={data}
+                  endpointData={endpointData}
+                  portainerData={portainerData}
+                />
+              </Tab>
+              {portainerData && (
+                <Tab key={"Ports"} title="Ports">
+                  <PortTab data={data} portainerData={portainerData} />
                 </Tab>
-                {portainerData && (
-                  <Tab key={"Ports"} title="Ports">
-                    <PortTab portainerData={portainerData} data={data} />
-                  </Tab>
-                )}
-                {portainerData && (
-                  <Tab key={"Graphics"} title="Grafik">
-                    <GraphicTab id={id} containerId={portainerData.id} />
-                  </Tab>
-                )}
-              </Tabs>
-
-            </>
-          ) : (
-            <Loading fullScreen={false} />
-          )
-        }
+              )}
+              {portainerData && (
+                <Tab key={"Graphics"} title="Grafik">
+                  <GraphicTab containerId={portainerData.id} id={id} />
+                </Tab>
+              )}
+            </Tabs>
+          </>
+        ) : (
+          <Loading fullScreen={false} />
+        )}
       </section>
-
     </main>
   );
 }
