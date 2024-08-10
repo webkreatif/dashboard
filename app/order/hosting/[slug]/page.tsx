@@ -1,9 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Divider } from "@nextui-org/divider";
-import { Card, CardBody, CardFooter, CardHeader } from "@nextui-org/card";
-import { Button } from "@nextui-org/button";
+import { Divider, Card, Button } from "antd";
 import { Input } from "@nextui-org/input";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -91,7 +89,7 @@ export default function Page() {
     toast.custom(
       () => (
         <Card className="border-red-500 border">
-          <CardBody className="font-semibold">❌ Captcha tidak valid</CardBody>
+          <p className="font-semibold">❌ Captcha tidak valid</p>
         </Card>
       ),
       {
@@ -293,9 +291,9 @@ export default function Page() {
                   />
                   <Button
                     className="w-full font-semibold"
-                    color="primary"
-                    isDisabled={formDisabled}
-                    type="submit"
+                    type="primary"
+                    disabled={formDisabled}
+                    htmlType="submit"
                   >
                     Order Sekarang
                   </Button>
@@ -313,68 +311,60 @@ export default function Page() {
             <div className="hidden lg:block" />
             <Divider className="my-5 md:hidden" />
 
-            <Card className="w-full h-fit md:sticky md:top-10" id="order-card">
-              <CardHeader className="w-full">
-                <h1 className="text-center font-semibold md:text-2xl w-full">
-                  Informasi Order
-                </h1>
-              </CardHeader>
-              <CardBody>
-                <div className="space-y-2">
-                  <p className="font-semibold">Nama Produk: {field.title}</p>
-                  <span>
-                    <p className="font-semibold">Spesifikasi:</p>
-                    <ul className="mt-1">
-                      <li>▪ vCpu: {field.cpu}</li>
-                      <li>▪ Ram: {field.ram} MB</li>
-                      <li>▪ Storage: {field.storage} GB</li>
-                    </ul>
-                  </span>
-                </div>
-                <Divider className="my-5" />
-                <div className="space-y-2">
-                  <p>
-                    Harga:{" "}
-                    {new Intl.NumberFormat("id-ID", {
-                      style: "currency",
-                      currency: "IDR",
-                    }).format(field.price_per_day)}{" "}
-                    / Hari
-                  </p>
-                  <p>
-                    Pajak:{" "}
-                    {new Intl.NumberFormat("id-ID", {
-                      style: "currency",
-                      currency: "IDR",
-                    }).format(price.tax)}
-                  </p>
-                  <p className="font-semibold">
-                    Durasi hosting: {data.duration} Hari
-                  </p>
-                </div>
-
-                <p className="font-semibold mt-5 text-xl">
-                  Total:{" "}
+            <Card title="Informasi Order" className="w-full h-fit md:sticky md:top-10" id="order-card">
+              <div className="space-y-2">
+                <p className="font-semibold">Nama Produk: {field.title}</p>
+                <span>
+                  <p className="font-semibold">Spesifikasi:</p>
+                  <ul className="mt-1">
+                    <li>▪ vCpu: {field.cpu}</li>
+                    <li>▪ Ram: {field.ram} MB</li>
+                    <li>▪ Storage: {field.storage} GB</li>
+                  </ul>
+                </span>
+              </div>
+              <Divider className="my-5" />
+              <div className="space-y-2">
+                <p>
+                  Harga:{" "}
                   {new Intl.NumberFormat("id-ID", {
                     style: "currency",
                     currency: "IDR",
-                  }).format(price.gross)}
+                  }).format(field.price_per_day)}{" "}
+                  / Hari
                 </p>
-              </CardBody>
-              <CardFooter>
-                <Button
-                  className="w-full font-semibold"
-                  color="primary"
-                  isDisabled={data.captchaToken ? false : true}
-                  onClick={() => makeOrder()}
-                >
-                  Bayar{" "}
+                <p>
+                  Pajak:{" "}
                   {new Intl.NumberFormat("id-ID", {
                     style: "currency",
                     currency: "IDR",
-                  }).format(price.gross)}
-                </Button>
-              </CardFooter>
+                  }).format(price.tax)}
+                </p>
+                <p className="font-semibold">
+                  Durasi hosting: {data.duration} Hari
+                </p>
+              </div>
+
+              <p className="font-semibold mt-5 text-xl">
+                Total:{" "}
+                {new Intl.NumberFormat("id-ID", {
+                  style: "currency",
+                  currency: "IDR",
+                }).format(price.gross)}
+              </p>
+
+              <Button
+                className="w-full font-semibold mt-5"
+                type="primary"
+                disabled={data.captchaToken ? false : true}
+                onClick={() => makeOrder()}
+              >
+                Bayar{" "}
+                {new Intl.NumberFormat("id-ID", {
+                  style: "currency",
+                  currency: "IDR",
+                }).format(price.gross)}
+              </Button>
             </Card>
           </div>
         ) : (

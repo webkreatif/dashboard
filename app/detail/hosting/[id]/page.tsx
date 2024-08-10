@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Divider } from "@nextui-org/divider";
+import { Divider } from "antd";
 import { Button, ButtonGroup } from "@nextui-org/button";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";

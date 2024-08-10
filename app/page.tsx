@@ -9,8 +9,7 @@ import {
   TableRow,
   TableCell,
 } from "@nextui-org/table";
-import { Divider } from "@nextui-org/divider";
-import { Button } from "@nextui-org/button";
+import { Button, Divider } from "antd";
 import Link from "next/link";
 
 import { getUserProducts } from "./actions";

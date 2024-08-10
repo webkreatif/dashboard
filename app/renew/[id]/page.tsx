@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Divider } from "@nextui-org/divider";
+import { Divider, Button, Card } from "antd";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
@@ -9,9 +9,7 @@ import { getDetail, renew } from "./actions";
 import { useParams, useRouter } from "next/navigation";
 import { Select, SelectItem } from "@nextui-org/select";
 import { getGross, getPaymentMethod } from "@/app/order/hosting/[slug]/actions";
-import { Card, CardBody, CardHeader } from "@nextui-org/card";
 import Turnstile, { useTurnstile } from "react-turnstile";
-import { Button } from "@nextui-org/button";
 import toast from "react-hot-toast";
 import { turnstileSiteKey } from "@/config/turnstile";
 
@@ -41,7 +39,6 @@ export default function Page() {
         user?.getIdToken().then(token => {
             getDetail(id, token).then(res => {
                 setData(res);
-                console.log(res);
             })
 
             getPaymentMethod(token).then((res) => {
@@ -60,7 +57,6 @@ export default function Page() {
                 token,
             ).then((res) => {
                 setPrice({ gross: res.grossAmount, tax: res.tax });
-                console.log(res);
             });
         });
     }, [user, extendData.duration, extendData.paymentMethod, data]);
@@ -69,7 +65,7 @@ export default function Page() {
         toast.custom(
             () => (
                 <Card className="border-red-500 border">
-                    <CardBody className="font-semibold">❌ Captcha tidak valid</CardBody>
+                    <p className="font-semibold">❌ Captcha tidak valid</p>
                 </Card>
             ),
             {
@@ -195,59 +191,53 @@ export default function Page() {
 
                     </div>
 
-                    <Card className="h-fit">
-                        <CardHeader className="w-full">
-                            <h1 className="text-center font-semibold md:text-2xl w-full">
-                                Informasi Perpanjangan
-                            </h1>
-                        </CardHeader>
-                        <CardBody>
-                            <div className="space-y-2">
-                                <p className="font-semibold">Nama Produk: {data.name}</p>
-                            </div>
-                            <Divider className="my-5" />
-                            <div className="space-y-2">
-                                <p>
-                                    Harga:{" "}
-                                    {new Intl.NumberFormat("id-ID", {
-                                        style: "currency",
-                                        currency: "IDR",
-                                    }).format(data.checkouts.filter((cOut: { productId: string }) => cOut.productId === id)[0].price)}{" "}
-                                    / Hari
-                                </p>
-                                <p>
-                                    Pajak:{" "}
-                                    {new Intl.NumberFormat("id-ID", {
-                                        style: "currency",
-                                        currency: "IDR",
-                                    }).format(price.tax)}
-                                </p>
-                                <p className="font-semibold">
-                                    Durasi perpanjangan: {extendData.duration} Hari
-                                </p>
-                            </div>
+                    <Card title="Informasi Perpanjangan" className="h-fit">
 
-                            <p className="font-semibold mt-5 text-xl">
-                                Total:{" "}
+                        <div className="space-y-2">
+                            <p className="font-semibold">Nama Produk: {data.name}</p>
+                        </div>
+                        <Divider className="my-5" />
+                        <div className="space-y-2">
+                            <p>
+                                Harga:{" "}
                                 {new Intl.NumberFormat("id-ID", {
                                     style: "currency",
                                     currency: "IDR",
-                                }).format(price.gross)}
+                                }).format(data.checkouts.filter((cOut: { productId: string }) => cOut.productId === id)[0].price)}{" "}
+                                / Hari
                             </p>
-
-                            <Button
-                                className="w-full font-semibold mt-10"
-                                color="primary"
-                                isDisabled={!extendData.captchaToken}
-                                onClick={() => makeRenew()}
-                            >
-                                Bayar{" "}
+                            <p>
+                                Pajak:{" "}
                                 {new Intl.NumberFormat("id-ID", {
                                     style: "currency",
                                     currency: "IDR",
-                                }).format(price.gross)}
-                            </Button>
-                        </CardBody>
+                                }).format(price.tax)}
+                            </p>
+                            <p className="font-semibold">
+                                Durasi perpanjangan: {extendData.duration} Hari
+                            </p>
+                        </div>
+
+                        <p className="font-semibold mt-5 text-xl">
+                            Total:{" "}
+                            {new Intl.NumberFormat("id-ID", {
+                                style: "currency",
+                                currency: "IDR",
+                            }).format(price.gross)}
+                        </p>
+
+                        <Button
+                            className="w-full font-semibold mt-10"
+                            type="primary"
+                            disabled={!extendData.captchaToken}
+                            onClick={() => makeRenew()}
+                        >
+                            Bayar{" "}
+                            {new Intl.NumberFormat("id-ID", {
+                                style: "currency",
+                                currency: "IDR",
+                            }).format(price.gross)}
+                        </Button>
                     </Card>
                 </section>
             ) :

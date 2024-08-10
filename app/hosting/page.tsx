@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Divider } from "@nextui-org/divider";
+import { Divider, Card, Button, Input } from "antd";
 import Image from "next/image";
-import { Card, CardBody, CardFooter } from "@nextui-org/card";
-import { Button } from "@nextui-org/button";
-import { Input } from "@nextui-org/input";
 import Link from "next/link";
 
 import { getHostings } from "./actions";
@@ -30,11 +27,7 @@ export default function Page() {
 
       <Divider className="my-5" />
 
-      <Input
-        className="w-full"
-        placeholder="Cari produk"
-        onValueChange={(v) => setSearch(v)}
-      />
+      <Input.Search size="large" placeholder="Cari produk" onChange={(e) => setSearch(e.target.value)} />
 
       <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-5 gap-3">
         {data && data.length > 0 ? (
@@ -43,12 +36,13 @@ export default function Page() {
               v.title.toLowerCase().includes(search.toLowerCase()),
             )
             .map((item) => (
-              <Card
-                key={item.id}
-                className="w-full aspect-auto md:aspect-[3/4] md:px-3 md:py-2 lg:px-4 lg:py-3 border-2 border-primary"
-                style={{ borderColor: item.theme_color }}
-              >
-                <CardBody className="flex flex-col justify-between">
+              <Link className="w-full" href={`/hosting/${item.slug}`}>
+                <Card
+                  hoverable
+                  key={item.id}
+                  className="w-full aspect-auto md:aspect-[3/4] md:px-3 md:py-2 lg:px-4 lg:py-3 border-2 border-primary"
+                  style={{ borderColor: item.theme_color }}
+                >
                   <div className="h-full flex items-center">
                     <Image
                       priority
@@ -67,21 +61,16 @@ export default function Page() {
                       Variasi: {item.variant.length}
                     </p>
                   </div>
-                </CardBody>
 
-                <CardFooter className="w-full">
                   <Button
-                    className="font-semibold text-lg w-full p-0"
-                    color="primary"
-                    isDisabled={item.status === "archived"}
+                    className="font-semibold text-lg w-full p-0 mt-3"
+                    disabled={item.status === "archived"}
                     style={{ backgroundColor: item.theme_color }}
                   >
-                    <Link className="w-full" href={`/hosting/${item.slug}`}>
-                      {item.status === "archived" ? "Produk Kosong" : "Beli"}
-                    </Link>
+                    {item.status === "archived" ? "Produk Kosong" : "Beli"}
                   </Button>
-                </CardFooter>
-              </Card>
+                </Card>
+              </Link>
             ))
         ) : (
           <div className="col-span-10">

@@ -3,7 +3,7 @@
 import { useContext, useEffect, useState } from "react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import Loading from "@/components/loading";
-import { Card, CardBody } from "@nextui-org/card";
+import { Card } from "antd";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { getContainerStats } from "@/app/detail/hosting/[id]/actions";
 
@@ -110,86 +110,78 @@ export default function GraphicTab({ id, containerId }: { id: string, containerI
     return (
         <section className="grid lg:grid-cols-2 gap-5">
             <Card>
-                <CardBody>
-                    <div className="flex flex-col items-center">
-                        <p className="font-semibold text-xl mb-5 text-center">CPU Usage</p>
+                <div className="flex flex-col items-center">
+                    <p className="font-semibold text-xl mb-5 text-center">CPU Usage</p>
 
-                        <AreaChart
-                            width={400}
-                            height={200}
-                            data={data}
-                            className="w-full aspect-square"
-                        >
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="time" />
-                            <YAxis />
-                            <Tooltip />
-                            <Area type="monotone" dataKey="stats.cpuUsagePercent" stroke="#c9b64b" fill="#c9b64b" name="Cpu Usage" />
-                        </AreaChart>
-                    </div>
-                </CardBody>
+                    <AreaChart
+                        width={400}
+                        height={200}
+                        data={data}
+                        className="w-full aspect-square"
+                    >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" />
+                        <YAxis />
+                        <Tooltip />
+                        <Area type="monotone" dataKey="stats.cpuUsagePercent" stroke="#c9b64b" fill="#c9b64b" name="Cpu Usage" />
+                    </AreaChart>
+                </div>
             </Card>
 
             <Card>
-                <CardBody>
-                    <div className="flex flex-col items-center">
-                        <p className="font-semibold text-xl mb-5 text-center">Memory Usage</p>
+                <div className="flex flex-col items-center">
+                    <p className="font-semibold text-xl mb-5 text-center">Memory Usage</p>
 
-                        <AreaChart
-                            width={400}
-                            height={200}
-                            data={data}
-                        >
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="time" />
-                            <YAxis />
-                            <Tooltip />
-                            <Area type="monotone" dataKey="stats.memoryUsage.num" stroke="#4b5cc9" fill="#4b5cc9" name="Memory Usage" unit={" " + data[data.length - 1].stats.memoryUsage.unit} />
-                        </AreaChart>
-                    </div>
-                </CardBody>
+                    <AreaChart
+                        width={400}
+                        height={200}
+                        data={data}
+                    >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" />
+                        <YAxis />
+                        <Tooltip />
+                        <Area type="monotone" dataKey="stats.memoryUsage.num" stroke="#4b5cc9" fill="#4b5cc9" name="Memory Usage" unit={" " + data[data.length - 1].stats.memoryUsage.unit} />
+                    </AreaChart>
+                </div>
             </Card>
 
             <Card>
-                <CardBody>
-                    <div className="flex flex-col items-center">
-                        <p className="font-semibold text-xl mb-5 text-center">Network Usage</p>
+                <div className="flex flex-col items-center">
+                    <p className="font-semibold text-xl mb-5 text-center">Network Usage</p>
 
-                        <AreaChart
-                            width={400}
-                            height={200}
-                            data={data}
-                        >
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="time" />
-                            <YAxis />
-                            <Tooltip />
-                            <Area type="monotone" dataKey="stats.networkUsage.rxBytes.num" stroke="#c94d4b" fill="#c94d4b" name="rxBytes" unit={" " + data[data.length - 1].stats.networkUsage.rxBytes.unit} />
-                            <Area type="monotone" dataKey="stats.networkUsage.txBytes.num" stroke="#4bc3c9" fill="#4bc3c9" name="txBytes" unit={" " + data[data.length - 1].stats.networkUsage.txBytes.unit} />
-                        </AreaChart>
-                    </div>
-                </CardBody>
+                    <AreaChart
+                        width={400}
+                        height={200}
+                        data={data}
+                    >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" />
+                        <YAxis />
+                        <Tooltip />
+                        <Area type="monotone" dataKey="stats.networkUsage.rxBytes.num" stroke="#c94d4b" fill="#c94d4b" name="rxBytes" unit={" " + data[data.length - 1].stats.networkUsage.rxBytes.unit} />
+                        <Area type="monotone" dataKey="stats.networkUsage.txBytes.num" stroke="#4bc3c9" fill="#4bc3c9" name="txBytes" unit={" " + data[data.length - 1].stats.networkUsage.txBytes.unit} />
+                    </AreaChart>
+                </div>
             </Card>
 
             <Card>
-                <CardBody>
-                    <div className="flex flex-col items-center">
-                        <p className="font-semibold text-xl mb-5 text-center">I/O Usage</p>
+                <div className="flex flex-col items-center">
+                    <p className="font-semibold text-xl mb-5 text-center">I/O Usage</p>
 
-                        <AreaChart
-                            width={400}
-                            height={200}
-                            data={data}
-                        >
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="time" />
-                            <YAxis />
-                            <Tooltip />
-                            <Area type="monotone" dataKey="stats.ioUsage.read.num" stroke="#4bc96c" fill="#4bc96c" name="Read" unit={" " + data[data.length - 1].stats.ioUsage.read.unit} />
-                            <Area type="monotone" dataKey="stats.ioUsage.write.num" stroke="#c94b66" fill="#c94b66" name="Write" unit={" " + data[data.length - 1].stats.ioUsage.write.unit} />
-                        </AreaChart>
-                    </div>
-                </CardBody>
+                    <AreaChart
+                        width={400}
+                        height={200}
+                        data={data}
+                    >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="time" />
+                        <YAxis />
+                        <Tooltip />
+                        <Area type="monotone" dataKey="stats.ioUsage.read.num" stroke="#4bc96c" fill="#4bc96c" name="Read" unit={" " + data[data.length - 1].stats.ioUsage.read.unit} />
+                        <Area type="monotone" dataKey="stats.ioUsage.write.num" stroke="#c94b66" fill="#c94b66" name="Write" unit={" " + data[data.length - 1].stats.ioUsage.write.unit} />
+                    </AreaChart>
+                </div>
             </Card>
         </section>
     )

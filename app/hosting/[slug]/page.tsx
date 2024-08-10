@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Divider } from "@nextui-org/divider";
+import { Divider, Card, Button, Input } from "antd";
 import Image from "next/image";
-import { Card, CardBody } from "@nextui-org/card";
-import { Button } from "@nextui-org/button";
-import { Input } from "@nextui-org/input";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Markdown from "react-markdown";
@@ -69,10 +66,10 @@ export default function Page() {
 
         <Divider className="my-5" />
 
-        <Input
-          className="w-full"
+        <Input.Search
           placeholder="Cari produk"
-          onValueChange={(v) => setSearch(v)}
+          size="large"
+          onChange={(e) => setSearch(e.target.value)}
         />
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 mt-5 gap-3">
@@ -83,8 +80,11 @@ export default function Page() {
                 item.title.toLowerCase().includes(search.toLowerCase()),
               )
               .map((item: any) => (
-                <Card key={item.title}>
-                  <CardBody>
+                <Link
+                  className="w-full"
+                  href={`/order/hosting/${item.slug}`}
+                >
+                  <Card hoverable key={item.title}>
                     <div className="flex flex-col md:flex-row justify-between">
                       <div>
                         <h2 className="font-semibold">{item.title}</h2>
@@ -112,24 +112,19 @@ export default function Page() {
 
                     <Button
                       className="font-semibold text-lg w-full p-0 mt-5"
-                      color="primary"
-                      isDisabled={
+                      type="primary"
+                      disabled={
                         item.status === "archived" || data.status === "archived"
                       }
                       style={{ backgroundColor: item.theme_color }}
                     >
-                      <Link
-                        className="w-full"
-                        href={`/order/hosting/${item.slug}`}
-                      >
-                        {item.status === "archived" ||
-                          data.status === "archived"
-                          ? "Produk Kosong"
-                          : "Beli"}
-                      </Link>
+                      {item.status === "archived" ||
+                        data.status === "archived"
+                        ? "Produk Kosong"
+                        : "Beli"}
                     </Button>
-                  </CardBody>
-                </Card>
+                  </Card>
+                </Link>
               ))
           ) : (
             <div className="col-span-10">
