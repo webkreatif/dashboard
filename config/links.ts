@@ -1,11 +1,7 @@
 export const popupNavbarLinks = [
   {
     title: "Detail User",
-    href: "/detail-user",
-  },
-  {
-    title: "Kontak",
-    href: "/kontak",
+    href: "/user-detail",
   },
   {
     title: "Ganti Password",
