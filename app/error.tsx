@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Button, Result } from 'antd';
+import Link from "next/link";
 
 export default function Error({
   error,
@@ -16,16 +18,27 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <h2>Something went wrong!</h2>
-      <button
-        onClick={
-          // Attempt to recover by trying to re-render the segment
-          () => reset()
+    <main className="min-h-screen flex justify-center items-center">
+      <Result
+        status="500"
+        title="500"
+        subTitle="Sorry, something went wrong."
+        extra={
+          (
+            <div className="flex gap-x-3 justify-center">
+              <Button type="primary" onClick={reset}>
+                Try again
+              </Button>
+
+              <Link href="/">
+                <Button>
+                  Back Home
+                </Button>
+              </Link>
+            </div>
+          )
         }
-      >
-        Try again
-      </button>
-    </div>
+      />
+    </main>
   );
 }
