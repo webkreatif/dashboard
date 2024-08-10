@@ -28,7 +28,7 @@ export async function renew(
             "Content-Type": "application/json",
             "X-Api-Key": process.env.API_KEY!,
             Authorization: token,
-            "x-captcha-token": captchaToken
+            "X-Captcha-Token": captchaToken
         },
         body: JSON.stringify({
             method: method.toLowerCase(),
