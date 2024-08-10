@@ -1,24 +1,59 @@
 "use client";
 
+import { ConfigProvider, theme } from "antd";
 import { useEffect, useState } from "react";
+import { FloatButton, Alert } from "antd";
+import { CustomerServiceFilled, WhatsAppOutlined } from "@ant-design/icons";
+import { StyleProvider } from '@ant-design/cssinjs';
+
+const darkTheme = theme.getDesignToken({
+  algorithm: theme.darkAlgorithm,
+  token: {
+    colorPrimary: "#3A31D8",
+    colorTextBase: "#EBE9FC",
+  }
+})
+
+const lightTheme = theme.getDesignToken({
+  algorithm: theme.defaultAlgorithm,
+  token: {
+    colorPrimary: "#4C44F3",
+    colorTextBase: "#050316",
+  }
+})
 
 export default function Theme({
   children,
 }: {
   children: React.ReactNode;
 }): JSX.Element | null {
-  const [theme, setTheme] = useState<"light" | "dark" | null>();
+  const [websiteTheme, setTheme] = useState<"light" | "dark" | null>();
 
   useEffect(() => {
     window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
+      window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
 
-  if (!theme) {
+  if (!websiteTheme) {
     return null;
   }
 
-  return <div>{children}</div>;
+  return (
+    <StyleProvider layer>
+      <ConfigProvider theme={{
+        token: websiteTheme === "dark" ? darkTheme : lightTheme,
+      }}>
+        <Alert type="info" message="Website masih dalam proses pengembangan, perubahan UI atau design mungkin terjadi. - WebKreatif" closable banner />
+        <FloatButton.Group trigger="click" shape="square" icon={<CustomerServiceFilled />}>
+          <FloatButton
+            icon={<WhatsAppOutlined />}
+            href="https://wa.me/6285186654526"
+          />
+        </FloatButton.Group>
+        {children}
+      </ConfigProvider>
+    </StyleProvider>
+  );
 }
