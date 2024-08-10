@@ -9,6 +9,9 @@
 		"lint": "eslint . --ext .ts,.tsx -c .eslintrc.json --fix"
 	},
 	"dependencies": {
+		"@ant-design/cssinjs": "^1.21.0",
+		"@ant-design/icons": "^5.4.0",
+		"@ant-design/nextjs-registry": "^1.0.1",
 		"@internationalized/date": "^3.5.4",
 		"@nextui-org/breadcrumbs": "^2.0.9",
 		"@nextui-org/button": "^2.0.33",
@@ -36,6 +39,7 @@
 		"@types/react-dom": "18.3.0",
 		"@typescript-eslint/eslint-plugin": "^7.10.0",
 		"@typescript-eslint/parser": "^7.10.0",
+		"antd": "^5.20.0",
 		"autoprefixer": "10.4.20",
 		"clsx": "^2.0.0",
 		"dotenv": "^16.4.5",
@@ -51,6 +55,7 @@
 		"eslint-plugin-unused-imports": "^3.2.0",
 		"firebase": "^10.12.2",
 		"framer-motion": "^11.1.1",
+		"html2canvas": "^1.4.1",
 		"intl-messageformat": "^10.5.0",
 		"next": "14.2.5",
 		"next-themes": "^0.2.1",
