@@ -48,7 +48,7 @@ export default function Page() {
                 <Card
                   key={item.id}
                   hoverable
-                  className="w-full aspect-auto md:aspect-[3/4] md:px-3 md:py-2 lg:px-4 lg:py-3 border-2 border-primary"
+                  className="w-full aspect-auto border-primary flex-col justify-center items-center"
                   style={{ borderColor: item.theme_color }}
                 >
                   <div className="h-full flex items-center">
@@ -68,15 +68,15 @@ export default function Page() {
                     <p className="mt-2 text-xs lg:text-sm">
                       Variasi: {item.variant.length}
                     </p>
-                  </div>
 
-                  <Button
-                    className="font-semibold text-lg w-full p-0 mt-3"
-                    disabled={item.status === "archived"}
-                    style={{ backgroundColor: item.theme_color }}
-                  >
-                    {item.status === "archived" ? "Produk Kosong" : "Beli"}
-                  </Button>
+                    <Button
+                      className="font-semibold text-lg w-full mt-3"
+                      disabled={item.status === "archived"}
+                      style={{ backgroundColor: item.theme_color }}
+                    >
+                      {item.status === "archived" ? "Produk Kosong" : "Beli"}
+                    </Button>
+                  </div>
                 </Card>
               </Link>
             ))

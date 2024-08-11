@@ -97,7 +97,7 @@ export default function Page() {
               </p>
             </div>
 
-            <Flex wrap gap={3} justify="start">
+            <Flex wrap gap={3} justify="start" className="mt-5">
               <Button
                 disabled={
                   portainerData

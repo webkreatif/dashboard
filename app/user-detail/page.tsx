@@ -24,7 +24,11 @@ export default function Page() {
     const data = e as unknown as {
       username: string;
       fullName: string;
-      phoneNumber: string;
+      phoneNumber: {
+        countryCode: number;
+        areaCode: string;
+        phoneNumber: string;
+      };
       city: string;
       province: string;
       postalCode: string;
@@ -36,7 +40,7 @@ export default function Page() {
         {
           username: data.username,
           fullName: data.fullName,
-          phoneNumber: data.phoneNumber,
+          phoneNumber: `+${data.phoneNumber.countryCode}${data.phoneNumber.areaCode}${data.phoneNumber.phoneNumber}`,
           address: data.street,
           city: data.city,
           state: data.province,
