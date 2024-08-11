@@ -23,16 +23,16 @@ export default function Error({
         extra={
           <div className="flex gap-x-3 justify-center">
             <Button type="primary" onClick={reset}>
-              Try again
+              Coba Lagi
             </Button>
 
             <Link href="/">
-              <Button>Back Home</Button>
+              <Button>Kembali</Button>
             </Link>
           </div>
         }
         status="500"
-        subTitle="Sorry, something went wrong."
+        subTitle="Terjadi kesalahan saat memuat halaman"
         title="500"
       />
     </main>

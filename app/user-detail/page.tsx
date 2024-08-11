@@ -2,6 +2,7 @@
 
 import { Button, Card, Divider, Form, Input, message } from "antd";
 import { useContext } from "react";
+import PhoneInput from "antd-phone-input";
 
 import { updateAccount } from "./actions";
 
@@ -100,7 +101,7 @@ export default function Page() {
                 { required: true, message: "Nomor handphone harus diisi" },
               ]}
             >
-              <Input type="number" />
+              <PhoneInput preferredCountries={["id", "us"]} enableSearch country="id" searchNotFound="Negara tidak ditemukan" placeholder="Nomor Telepon" />
             </Form.Item>
 
             <Divider>Alamat</Divider>

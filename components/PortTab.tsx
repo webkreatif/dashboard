@@ -9,7 +9,6 @@ import {
   TableRow,
   TableCell,
 } from "@nextui-org/table";
-import { Button } from "@nextui-org/button";
 import {
   Modal,
   ModalContent,
@@ -18,7 +17,7 @@ import {
   ModalFooter,
   useDisclosure,
 } from "@nextui-org/modal";
-import { Card, message } from "antd";
+import { Card, message, Button } from "antd";
 import { Input } from "@nextui-org/input";
 
 import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
@@ -102,11 +101,11 @@ export default function PortTab({
                 <TableCell>{row.public}</TableCell>
                 <TableCell className="flex justify-end items-center">
                   <Button
-                    color="danger"
-                    isDisabled={
+                    type="primary"
+                    danger
+                    disabled={
                       !data.hosting.ports.includes(row.public.toString())
                     }
-                    variant="flat"
                     onClick={() => handleRemovePort(row.public.toString())}
                   >
                     Hapus
@@ -119,9 +118,8 @@ export default function PortTab({
 
         <Button
           className="w-fit ml-auto mt-5 font-semibold"
-          color="primary"
-          variant="flat"
-          onPress={onOpen}
+          type="default"
+          onClick={onOpen}
         >
           Tambah Port
         </Button>
@@ -169,10 +167,10 @@ export default function PortTab({
                   </p>
                 </ModalBody>
                 <ModalFooter>
-                  <Button color="danger" variant="light" onPress={onClose}>
+                  <Button danger type="text" onClick={onClose}>
                     Tutup
                   </Button>
-                  <Button color="primary" type="submit">
+                  <Button type="primary" htmlType="submit">
                     Tambah
                   </Button>
                 </ModalFooter>

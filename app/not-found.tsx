@@ -7,11 +7,11 @@ export default function NotFound() {
       <Result
         extra={
           <Link href="/">
-            <Button type="primary">Back Home</Button>
+            <Button type="primary">Kembali</Button>
           </Link>
         }
         status="404"
-        subTitle="Sorry, the page you visited does not exist."
+        subTitle="Halaman yang Anda cari tidak ditemukan"
         title="404"
       />
     </main>

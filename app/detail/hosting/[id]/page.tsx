@@ -1,10 +1,9 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Divider } from "antd";
-import { Button, ButtonGroup } from "@nextui-org/button";
+import { Divider, Flex } from "antd";
 import { useParams } from "next/navigation";
-import { Tabs, Tab } from "@nextui-org/tabs";
+import { Tabs, Button } from "antd";
 import Link from "next/link";
 
 import { getHostingDetail, StackAction, stackActions } from "./actions";
@@ -76,8 +75,7 @@ export default function Page() {
                 <Link href={`/renew/${data.id}`}>
                   <Button
                     className="font-semibold"
-                    color="success"
-                    variant="flat"
+                    type="primary"
                   >
                     Perpanjang Hosting
                   </Button>
@@ -102,14 +100,10 @@ export default function Page() {
               </p>
             </div>
 
-            <ButtonGroup
-              className="mt-10 justify-start flex gap-3 *:font-semibold flex-wrap"
-              isDisabled={disabled}
-              variant="flat"
-            >
+            <Flex justify="start" gap={3} wrap>
               <Button
-                color="success"
-                isDisabled={
+                type="primary"
+                disabled={
                   portainerData
                     ? portainerData.state.toLowerCase() === "running"
                     : disabled
@@ -119,8 +113,8 @@ export default function Page() {
                 Start
               </Button>
               <Button
-                color="danger"
-                isDisabled={
+                danger
+                disabled={
                   portainerData
                     ? portainerData.state.toLowerCase() !== "running"
                     : true
@@ -130,8 +124,8 @@ export default function Page() {
                 Stop
               </Button>
               <Button
-                color="default"
-                isDisabled={
+                type="default"
+                disabled={
                   portainerData
                     ? portainerData.state.toLowerCase() !== "running"
                     : true
@@ -140,31 +134,31 @@ export default function Page() {
               >
                 Reboot
               </Button>
-            </ButtonGroup>
+            </Flex>
 
             <Tabs
               className="mt-10 *:font-semibold flex flex-wrap"
-              isDisabled={disabled}
-              size="lg"
-            >
-              <Tab key={"Information"} title="Informasi">
-                <InformationTab
-                  data={data}
-                  endpointData={endpointData}
-                  portainerData={portainerData}
-                />
-              </Tab>
-              {portainerData && (
-                <Tab key={"Ports"} title="Ports">
-                  <PortTab data={data} portainerData={portainerData} />
-                </Tab>
-              )}
-              {portainerData && (
-                <Tab key={"Graphics"} title="Grafik">
-                  <GraphicTab containerId={portainerData.id} id={id} />
-                </Tab>
-              )}
-            </Tabs>
+              defaultActiveKey="Information"
+              items={[
+                {
+                  key: "Information",
+                  label: "Informasi",
+                  children: <InformationTab data={data} endpointData={endpointData} portainerData={portainerData} />
+                },
+                {
+                  key: "Ports",
+                  label: "Ports",
+                  children: <PortTab data={data} portainerData={portainerData} />,
+                  disabled
+                },
+                {
+                  key: "Graphics",
+                  label: "Grafik",
+                  children: <GraphicTab containerId={portainerData.id} id={id} />,
+                  disabled
+                }
+              ]}
+            />
           </>
         ) : (
           <Loading fullScreen={false} />

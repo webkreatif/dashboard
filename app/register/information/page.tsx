@@ -1,8 +1,6 @@
 "use client";
 
-import { Card, CardHeader, CardBody, CardFooter } from "@nextui-org/card";
-import { Input } from "@nextui-org/input";
-import { Button } from "@nextui-org/button";
+import { Card, Input, Button, Form, Divider, message } from "antd";
 import Image from "next/image";
 import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,10 +8,11 @@ import { useRouter } from "next/navigation";
 import { registerAccount } from "../actions";
 
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import PhoneInput from "antd-phone-input";
 
 export default function Page() {
   const router = useRouter();
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [messageApi, contextHolder] = message.useMessage();
   const user = useContext(FirebaseUserContext);
 
   useEffect(() => {
@@ -22,43 +21,112 @@ export default function Page() {
     }
   }, [user]);
 
-  function register(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function register(v: FormData) {
+    const values = v as unknown as {
+      username: string;
+      fullName: string;
+      phoneNumber: {
+        countryCode: number;
+        areaCode: string;
+        phoneNumber: string;
+      };
+      address: string;
+      city: string;
+      state: string;
+      zip: string;
+      country: "ID";
+    };
 
-    const username = e.currentTarget.username.value;
-    const fullName = e.currentTarget.fullName.value;
-    const phoneNumber = e.currentTarget.phoneNumber.value;
-    const address = e.currentTarget.address.value;
-    const city = e.currentTarget.city.value;
-    const state = e.currentTarget.state.value;
-    const zip = e.currentTarget.zip.value;
-    const country = "ID";
-
-    setErrorMessage(null);
     registerAccount(
       {
-        username,
-        fullName,
-        phoneNumber,
-        address,
-        city,
-        state,
-        zip,
-        country,
+        username: values.username,
+        fullName: values.fullName,
+        phoneNumber: `+${values.phoneNumber.countryCode}${values.phoneNumber.areaCode}${values.phoneNumber.phoneNumber}`,
+        address: values.address,
+        city: values.city,
+        state: values.state,
+        zip: values.zip,
+        country: values.country
       },
       user?.uid!,
     ).then((success) => {
       if (success) {
         router.push("/");
       } else {
-        setErrorMessage("Terjadi kesalahan saat menambahkan data pengguna");
+        messageApi.error("Terjadi kesalahan saat menyimpan informasi akun Anda");
       }
     });
   }
 
   return (
-    <main className="flex justify-center items-center min-h-screen pt-6">
-      <Card
+    <main className="py-10 md:px-24 lg:px-32">
+      <Card bordered={false}>
+        <Card.Grid hoverable={false} className="bg-primary w-1/2 hidden lg:block" />
+        <Card.Grid hoverable={false} className="w-full lg:w-1/2 px-6 md:px-12 py-5 md:py-10">
+          <Image
+            priority
+            alt="Logo"
+            height={50}
+            src="/logo-transparent.png"
+            width={50}
+          />
+
+          <h1 className="font-semibold text-2xl mt-5">Informasi akun belum lengkap</h1>
+          <p className="text-default-400 text-sm">
+            Ayo lengkapi informasi akun Anda
+          </p>
+
+          <Form onFinish={register} className="mt-10">
+            <Form.Item name="username" rules={[{ required: true, message: "Nama pengguna harus diisi" }]}>
+              <Input
+                placeholder="Nama Pengguna"
+              />
+            </Form.Item>
+            <Form.Item name="fullName" rules={[{ required: true, message: "Nama lengkap harus diisi" }]}>
+              <Input
+                placeholder="Nama Lengkap"
+              />
+            </Form.Item>
+            <Form.Item name="phoneNumber" rules={[{ required: true, message: "Nomor telepon harus diisi" }]}>
+              <PhoneInput preferredCountries={["id", "us"]} enableSearch country="id" searchNotFound="Negara tidak ditemukan" placeholder="Nomor Telepon" />
+            </Form.Item>
+
+            <Divider className="my-10" >
+              Informasi Alamat
+            </Divider>
+
+            <Form.Item name="address" rules={[{ required: true, message: "Alamat harus diisi" }]}>
+              <Input
+                placeholder="Alamat"
+              />
+            </Form.Item>
+            <Form.Item name="city" rules={[{ required: true, message: "Kota harus diisi" }]}>
+              <Input
+                placeholder="Kota"
+              />
+            </Form.Item>
+            <Form.Item name="state" rules={[{ required: true, message: "Provinsi harus diisi" }]}>
+              <Input
+                placeholder="Provinsi"
+              />
+            </Form.Item>
+            <Form.Item name="zip" rules={[{ required: true, message: "Kode pos harus diisi" }]}>
+              <Input
+                placeholder="Kode Pos"
+              />
+            </Form.Item>
+
+            <Button
+              className="w-full"
+              htmlType="submit"
+              type="primary"
+            >
+              Simpan
+            </Button>
+          </Form>
+        </Card.Grid>
+      </Card>
+      {/* <Card
         className="px-6 py-4 rounded-none w-full max-w-screen-sm"
         shadow="md"
       >
@@ -167,7 +235,7 @@ export default function Page() {
             </Button>
           </CardFooter>
         </form>
-      </Card>
+      </Card> */}
     </main>
   );
 }
