@@ -123,6 +123,7 @@ export default function GraphicTab({
   }
 
   useEffect(() => {
+    if (!containerId) return;
     const interval = setInterval(() => {
       getData();
     }, 5000);
@@ -132,7 +133,7 @@ export default function GraphicTab({
     return () => clearInterval(interval);
   }, [user]);
 
-  if (!data.length) {
+  if (!data.length || !containerId) {
     return <Loading fullScreen={false} />;
   }
 
