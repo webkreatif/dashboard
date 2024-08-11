@@ -94,17 +94,17 @@ function extractStats(data: any): Stats {
 
 export default function GraphicTab({
   id,
-  containerId,
+  portainerData,
 }: {
   id: string;
-  containerId: string;
+  portainerData: any;
 }) {
   const [data, setData] = useState<{ stats: Stats; time: string }[]>([]);
   const user = useContext(FirebaseUserContext);
 
   function getData() {
     user?.getIdToken().then((token) => {
-      getContainerStats(id, containerId, token).then((res) => {
+      getContainerStats(id, portainerData.id, token).then((res) => {
         setData((prev) =>
           [
             ...prev,
@@ -123,7 +123,6 @@ export default function GraphicTab({
   }
 
   useEffect(() => {
-    if (!containerId) return;
     const interval = setInterval(() => {
       getData();
     }, 5000);
@@ -133,7 +132,7 @@ export default function GraphicTab({
     return () => clearInterval(interval);
   }, [user]);
 
-  if (!data.length || !containerId) {
+  if (!data.length || !portainerData) {
     return <Loading fullScreen={false} />;
   }
 
