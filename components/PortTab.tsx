@@ -18,9 +18,8 @@ import {
   ModalFooter,
   useDisclosure,
 } from "@nextui-org/modal";
-import { Card } from "antd";
+import { Card, message } from "antd";
 import { Input } from "@nextui-org/input";
-import toast from "react-hot-toast";
 
 import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
@@ -32,6 +31,7 @@ export default function PortTab({
   portainerData: any;
   data: any;
 }) {
+  const [messageApi, contextHolder] = message.useMessage();
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const [error, setError] = useState("");
   const user = useContext(FirebaseUserContext);
@@ -64,16 +64,7 @@ export default function PortTab({
       removePort(data.id, port, token).then((res) => {
         if (res) {
           setLoading(false);
-          toast.custom(
-            () => (
-              <Card className="border-success border">
-                <p className="font-semibold">✅ Port telah dihapus</p>
-              </Card>
-            ),
-            {
-              position: "bottom-right",
-            },
-          );
+          messageApi.success("Port telah dihapus");
         }
       });
     });
@@ -81,6 +72,8 @@ export default function PortTab({
 
   return (
     <>
+      {contextHolder}
+
       <Card>
         <Table>
           <TableHeader>

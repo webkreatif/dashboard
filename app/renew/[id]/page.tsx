@@ -1,12 +1,10 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Divider, Button, Card } from "antd";
+import { Divider, Button, Card, message } from "antd";
 import { useParams, useRouter } from "next/navigation";
 import { Select, SelectItem } from "@nextui-org/select";
 import Turnstile, { useTurnstile } from "react-turnstile";
-import toast from "react-hot-toast";
-
 import { getDetail, renew } from "./actions";
 
 import Loading from "@/components/loading";
@@ -16,6 +14,7 @@ import { getGross, getPaymentMethod } from "@/app/order/hosting/[slug]/actions";
 import { turnstileSiteKey } from "@/config/turnstile";
 
 export default function Page() {
+  const [messageApi, contextHolder] = message.useMessage();
   const turnstile = useTurnstile();
   const router = useRouter();
   const user = useContext(FirebaseUserContext);
@@ -28,10 +27,9 @@ export default function Page() {
     tax: number;
     gross: number;
   }>({ tax: 0, gross: 0 });
-  const [extendData, setExntendData] = useState<{
+  const [extendData, setExtendData] = useState<{
     duration: string;
     paymentMethod: string;
-    captchaToken?: string;
   }>({
     duration: "1",
     paymentMethod: "Qris",
@@ -66,26 +64,23 @@ export default function Page() {
   }, [user, extendData.duration, extendData.paymentMethod, data]);
 
   function captchaInvalid() {
-    toast.custom(
-      () => (
-        <Card className="border-red-500 border">
-          <p className="font-semibold">❌ Captcha tidak valid</p>
-        </Card>
-      ),
-      {
-        position: "bottom-right",
-      },
-    );
+    messageApi.error("Captcha tidak valid");
     turnstile.reset();
   }
 
-  function makeRenew() {
+  function makeRenew(form: FormData) {
+    if (
+      !form.get("cf-turnstile-response") ||
+      form.get("cf-turnstile-response") === ""
+    )
+      return;
+
     user?.getIdToken().then((token) => {
       renew(
         id,
         extendData.paymentMethod,
         parseInt(extendData.duration),
-        turnstile.token,
+        form.get("cf-turnstile-response") as string,
         token,
       ).then((res) => {
         if (!res) return captchaInvalid();
@@ -98,7 +93,7 @@ export default function Page() {
           default:
             router.push(
               res.redirectUrl +
-                `#/bank-transfer/${extendData?.paymentMethod?.toLowerCase()}-va`,
+              `#/bank-transfer/${extendData?.paymentMethod?.toLowerCase()}-va`,
             );
             break;
         }
@@ -108,12 +103,14 @@ export default function Page() {
 
   return (
     <main className="py-10 text-foreground">
+      {contextHolder}
+
       <Navbar />
 
       <Divider className="my-5" />
 
       {data ? (
-        <section className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <form action={makeRenew} className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
           <div className="md:col-span-2">
             <h1 className="text-2xl font-semibold capitalize">
               Perpanjang {data.type.toLowerCase()}
@@ -141,7 +138,7 @@ export default function Page() {
                 }}
                 selectionMode="single"
                 onChange={(item) =>
-                  setExntendData({ ...extendData, duration: item.target.value })
+                  setExtendData({ ...extendData, duration: item.target.value })
                 }
               >
                 {(day) => (
@@ -172,7 +169,7 @@ export default function Page() {
                   }}
                   selectionMode="single"
                   onChange={(item) =>
-                    setExntendData({
+                    setExtendData({
                       ...extendData,
                       paymentMethod: item.target.value,
                     })
@@ -192,9 +189,6 @@ export default function Page() {
                 className="mt-10"
                 refreshExpired="auto"
                 sitekey={turnstileSiteKey}
-                onVerify={(token) =>
-                  setExntendData({ ...extendData, captchaToken: token })
-                }
               />
             </div>
           </div>
@@ -241,9 +235,8 @@ export default function Page() {
 
             <Button
               className="w-full font-semibold mt-10"
-              disabled={!extendData.captchaToken}
               type="primary"
-              onClick={() => makeRenew()}
+              htmlType="submit"
             >
               Bayar{" "}
               {new Intl.NumberFormat("id-ID", {
@@ -252,7 +245,7 @@ export default function Page() {
               }).format(price.gross)}
             </Button>
           </Card>
-        </section>
+        </form>
       ) : (
         <Loading fullScreen={false} />
       )}

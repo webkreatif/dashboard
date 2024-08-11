@@ -1,13 +1,12 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Divider, Card, Button } from "antd";
+import { Divider, Card, Button, message } from "antd";
 import { Input } from "@nextui-org/input";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Select, SelectItem } from "@nextui-org/select";
 import Turnstile, { useTurnstile } from "react-turnstile";
-import toast from "react-hot-toast";
 
 import {
   createOrder,
@@ -22,6 +21,7 @@ import Navbar from "@/components/navbar";
 import { turnstileSiteKey } from "@/config/turnstile";
 
 export default function Page() {
+  const [messageApi, contextHolder] = message.useMessage();
   const { slug } = useParams() as { slug: string };
   const router = useRouter();
   const turnstile = useTurnstile();
@@ -86,16 +86,7 @@ export default function Page() {
   }, [user, data.duration, data.paymentMethod, field]);
 
   function captchaInvalid() {
-    toast.custom(
-      () => (
-        <Card className="border-red-500 border">
-          <p className="font-semibold">❌ Captcha tidak valid</p>
-        </Card>
-      ),
-      {
-        position: "bottom-right",
-      },
-    );
+    messageApi.error("Captcha tidak valid");
     turnstile.reset();
     setFormDisabled(false);
   }
@@ -150,7 +141,7 @@ export default function Page() {
           default:
             router.push(
               res.redirectUrl +
-                `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
+              `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
             );
             break;
         }
@@ -160,6 +151,8 @@ export default function Page() {
 
   return (
     <main className="py-10">
+      {contextHolder}
+
       <Navbar />
 
       <Divider className="my-5" />

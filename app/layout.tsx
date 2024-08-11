@@ -2,7 +2,6 @@ import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import clsx from "clsx";
 import { Rubik } from "next/font/google";
-import { Toaster } from "react-hot-toast";
 
 import { Providers } from "./providers";
 import Context from "./context";
@@ -50,8 +49,6 @@ export default function RootLayout({
           <Theme>
             <Context>
               <main className="container">
-                <Toaster />
-
                 {children}
               </main>
             </Context>
