@@ -22,6 +22,7 @@ import { Input } from "@nextui-org/input";
 
 import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import Loading from "./loading";
 
 export default function PortTab({
   portainerData,
@@ -67,6 +68,10 @@ export default function PortTab({
         }
       });
     });
+  }
+
+  if (!portainerData) {
+    return <Loading fullScreen={false} />;
   }
 
   return (

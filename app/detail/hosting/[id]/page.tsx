@@ -160,7 +160,7 @@ export default function Page() {
                   key: "Graphics",
                   label: "Grafik",
                   children: (
-                    <GraphicTab containerId={portainerData.id} id={id} />
+                    <GraphicTab portainerData={portainerData} id={id} />
                   ),
                   disabled,
                 },
