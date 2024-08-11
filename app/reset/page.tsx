@@ -5,11 +5,10 @@ import Image from "next/image";
 import React, { useContext, useState } from "react";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import { authErrorMessage } from "@/config/errorMessage";
 import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
-import Link from "next/link";
 
 export default function Page() {
   const [messageApi, contextHolder] = message.useMessage();
@@ -28,7 +27,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat mengirim email reset password"
+            "Terjadi kesalahan saat mengirim email reset password",
         );
       });
   }
@@ -55,15 +54,18 @@ export default function Page() {
               reset password.
             </p>
 
-            <Form onFinish={resetPass} className="mt-10 flex flex-col items-center">
-              <Form.Item name={"email"} rules={[{ required: true, message: "Email harus diisi" }]}>
-                <Input
-                  name="email"
-                  placeholder="Email"
-                />
+            <Form
+              className="mt-10 flex flex-col items-center"
+              onFinish={resetPass}
+            >
+              <Form.Item
+                name={"email"}
+                rules={[{ required: true, message: "Email harus diisi" }]}
+              >
+                <Input name="email" placeholder="Email" />
               </Form.Item>
 
-              <Button htmlType="submit" type="primary" className="mt-5">
+              <Button className="mt-5" htmlType="submit" type="primary">
                 Reset Password
               </Button>
             </Form>

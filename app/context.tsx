@@ -4,7 +4,15 @@ import { FirebaseApp } from "firebase/app";
 import { useEffect, useState } from "react";
 import { initializeApp } from "firebase/app";
 import { Analytics, getAnalytics } from "firebase/analytics";
-import { Auth, User, browserLocalPersistence, getAuth, inMemoryPersistence, indexedDBLocalPersistence, initializeAuth, onAuthStateChanged } from "firebase/auth";
+import {
+  Auth,
+  User,
+  browserLocalPersistence,
+  inMemoryPersistence,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  onAuthStateChanged,
+} from "firebase/auth";
 import { usePathname, useRouter } from "next/navigation";
 
 import { fetchUserData } from "./actions";
@@ -45,7 +53,7 @@ export default function Context({ children }: { children: React.ReactNode }) {
     if (firebaseApp && !firebaseAuth) {
       const auth = initializeAuth(firebaseApp, {
         persistence:
-          typeof window === 'undefined'
+          typeof window === "undefined"
             ? inMemoryPersistence
             : [indexedDBLocalPersistence, browserLocalPersistence],
       });

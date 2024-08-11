@@ -5,6 +5,7 @@ import { Divider, Button, Card, message } from "antd";
 import { useParams, useRouter } from "next/navigation";
 import { Select, SelectItem } from "@nextui-org/select";
 import Turnstile, { useTurnstile } from "react-turnstile";
+
 import { getDetail, renew } from "./actions";
 
 import Loading from "@/components/loading";
@@ -93,7 +94,7 @@ export default function Page() {
           default:
             router.push(
               res.redirectUrl +
-              `#/bank-transfer/${extendData?.paymentMethod?.toLowerCase()}-va`,
+                `#/bank-transfer/${extendData?.paymentMethod?.toLowerCase()}-va`,
             );
             break;
         }
@@ -110,7 +111,10 @@ export default function Page() {
       <Divider className="my-5" />
 
       {data ? (
-        <form action={makeRenew} className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <form
+          action={makeRenew}
+          className="grid md:grid-cols-3 lg:grid-cols-4 gap-5"
+        >
           <div className="md:col-span-2">
             <h1 className="text-2xl font-semibold capitalize">
               Perpanjang {data.type.toLowerCase()}
@@ -235,8 +239,8 @@ export default function Page() {
 
             <Button
               className="w-full font-semibold mt-10"
-              type="primary"
               htmlType="submit"
+              type="primary"
             >
               Bayar{" "}
               {new Intl.NumberFormat("id-ID", {

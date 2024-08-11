@@ -2,13 +2,13 @@
 
 import { Card, Input, Button, Form, Divider, message } from "antd";
 import Image from "next/image";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import PhoneInput from "antd-phone-input";
 
 import { registerAccount } from "../actions";
 
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import PhoneInput from "antd-phone-input";
 
 export default function Page() {
   const router = useRouter();
@@ -46,23 +46,32 @@ export default function Page() {
         city: values.city,
         state: values.state,
         zip: values.zip,
-        country: values.country
+        country: values.country,
       },
       user?.uid!,
     ).then((success) => {
       if (success) {
         router.push("/");
       } else {
-        messageApi.error("Terjadi kesalahan saat menyimpan informasi akun Anda");
+        messageApi.error(
+          "Terjadi kesalahan saat menyimpan informasi akun Anda",
+        );
       }
     });
   }
 
   return (
     <main className="py-10 md:px-24 lg:px-32">
+      {contextHolder}
       <Card bordered={false}>
-        <Card.Grid hoverable={false} className="bg-primary w-1/2 hidden lg:block" />
-        <Card.Grid hoverable={false} className="w-full lg:w-1/2 px-6 md:px-12 py-5 md:py-10">
+        <Card.Grid
+          className="bg-primary w-1/2 hidden lg:block"
+          hoverable={false}
+        />
+        <Card.Grid
+          className="w-full lg:w-1/2 px-6 md:px-12 py-5 md:py-10"
+          hoverable={false}
+        >
           <Image
             priority
             alt="Logo"
@@ -71,56 +80,67 @@ export default function Page() {
             width={50}
           />
 
-          <h1 className="font-semibold text-2xl mt-5">Informasi akun belum lengkap</h1>
+          <h1 className="font-semibold text-2xl mt-5">
+            Informasi akun belum lengkap
+          </h1>
           <p className="text-default-400 text-sm">
             Ayo lengkapi informasi akun Anda
           </p>
 
-          <Form onFinish={register} className="mt-10">
-            <Form.Item name="username" rules={[{ required: true, message: "Nama pengguna harus diisi" }]}>
-              <Input
-                placeholder="Nama Pengguna"
-              />
-            </Form.Item>
-            <Form.Item name="fullName" rules={[{ required: true, message: "Nama lengkap harus diisi" }]}>
-              <Input
-                placeholder="Nama Lengkap"
-              />
-            </Form.Item>
-            <Form.Item name="phoneNumber" rules={[{ required: true, message: "Nomor telepon harus diisi" }]}>
-              <PhoneInput preferredCountries={["id", "us"]} enableSearch country="id" searchNotFound="Negara tidak ditemukan" placeholder="Nomor Telepon" />
-            </Form.Item>
-
-            <Divider className="my-10" >
-              Informasi Alamat
-            </Divider>
-
-            <Form.Item name="address" rules={[{ required: true, message: "Alamat harus diisi" }]}>
-              <Input
-                placeholder="Alamat"
-              />
-            </Form.Item>
-            <Form.Item name="city" rules={[{ required: true, message: "Kota harus diisi" }]}>
-              <Input
-                placeholder="Kota"
-              />
-            </Form.Item>
-            <Form.Item name="state" rules={[{ required: true, message: "Provinsi harus diisi" }]}>
-              <Input
-                placeholder="Provinsi"
-              />
-            </Form.Item>
-            <Form.Item name="zip" rules={[{ required: true, message: "Kode pos harus diisi" }]}>
-              <Input
-                placeholder="Kode Pos"
-              />
-            </Form.Item>
-
-            <Button
-              className="w-full"
-              htmlType="submit"
-              type="primary"
+          <Form className="mt-10" onFinish={register}>
+            <Form.Item
+              name="username"
+              rules={[{ required: true, message: "Nama pengguna harus diisi" }]}
             >
+              <Input placeholder="Nama Pengguna" />
+            </Form.Item>
+            <Form.Item
+              name="fullName"
+              rules={[{ required: true, message: "Nama lengkap harus diisi" }]}
+            >
+              <Input placeholder="Nama Lengkap" />
+            </Form.Item>
+            <Form.Item
+              name="phoneNumber"
+              rules={[{ required: true, message: "Nomor telepon harus diisi" }]}
+            >
+              <PhoneInput
+                enableSearch
+                country="id"
+                placeholder="Nomor Telepon"
+                preferredCountries={["id", "us"]}
+                searchNotFound="Negara tidak ditemukan"
+              />
+            </Form.Item>
+
+            <Divider className="my-10">Informasi Alamat</Divider>
+
+            <Form.Item
+              name="address"
+              rules={[{ required: true, message: "Alamat harus diisi" }]}
+            >
+              <Input placeholder="Alamat" />
+            </Form.Item>
+            <Form.Item
+              name="city"
+              rules={[{ required: true, message: "Kota harus diisi" }]}
+            >
+              <Input placeholder="Kota" />
+            </Form.Item>
+            <Form.Item
+              name="state"
+              rules={[{ required: true, message: "Provinsi harus diisi" }]}
+            >
+              <Input placeholder="Provinsi" />
+            </Form.Item>
+            <Form.Item
+              name="zip"
+              rules={[{ required: true, message: "Kode pos harus diisi" }]}
+            >
+              <Input placeholder="Kode Pos" />
+            </Form.Item>
+
+            <Button className="w-full" htmlType="submit" type="primary">
               Simpan
             </Button>
           </Form>

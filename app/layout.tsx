@@ -48,9 +48,7 @@ export default function RootLayout({
         <Providers themeProps={{ attribute: "class" }}>
           <Theme>
             <Context>
-              <main className="container">
-                {children}
-              </main>
+              <main className="container">{children}</main>
             </Context>
           </Theme>
         </Providers>

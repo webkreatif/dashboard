@@ -141,7 +141,7 @@ export default function Page() {
           default:
             router.push(
               res.redirectUrl +
-              `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
+                `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
             );
             break;
         }

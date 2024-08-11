@@ -101,7 +101,13 @@ export default function Page() {
                 { required: true, message: "Nomor handphone harus diisi" },
               ]}
             >
-              <PhoneInput preferredCountries={["id", "us"]} enableSearch country="id" searchNotFound="Negara tidak ditemukan" placeholder="Nomor Telepon" />
+              <PhoneInput
+                enableSearch
+                country="id"
+                placeholder="Nomor Telepon"
+                preferredCountries={["id", "us"]}
+                searchNotFound="Negara tidak ditemukan"
+              />
             </Form.Item>
 
             <Divider>Alamat</Divider>

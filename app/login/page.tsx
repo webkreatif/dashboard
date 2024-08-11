@@ -7,6 +7,7 @@ import React, { useContext } from "react";
 import { signInWithEmailAndPassword, setPersistence } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { useRouter } from "next/navigation";
+
 import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { authErrorMessage } from "@/config/errorMessage";
 
@@ -24,8 +25,8 @@ export default function Page() {
 
     if (!values.remember) {
       setPersistence(auth!, {
-        type: "SESSION"
-      })
+        type: "SESSION",
+      });
     }
 
     signInWithEmailAndPassword(auth!, values.email, values.password)
@@ -33,8 +34,10 @@ export default function Page() {
         router.push("/");
       })
       .catch((err: FirebaseError) => {
-        messageApi.error(authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat masuk ke akun Anda");
+        messageApi.error(
+          authErrorMessage[err.code as keyof typeof authErrorMessage] ||
+            "Terjadi kesalahan saat masuk ke akun Anda",
+        );
       });
   }
 
@@ -42,8 +45,14 @@ export default function Page() {
     <main className="py-10 md:px-24 lg:px-32">
       {contextHolder}
       <Card bordered={false}>
-        <Card.Grid hoverable={false} className="bg-primary w-1/2 hidden lg:block" />
-        <Card.Grid hoverable={false} className="w-full lg:w-1/2 px-6 md:px-12 py-5 md:py-10">
+        <Card.Grid
+          className="bg-primary w-1/2 hidden lg:block"
+          hoverable={false}
+        />
+        <Card.Grid
+          className="w-full lg:w-1/2 px-6 md:px-12 py-5 md:py-10"
+          hoverable={false}
+        >
           <Image
             priority
             alt="Logo"
@@ -53,51 +62,49 @@ export default function Page() {
           />
 
           <h1 className="font-semibold text-2xl mt-5">Selamat datang</h1>
-          <p className="text-default-400 text-sm">
-            Masuk kembali ke akun Anda
-          </p>
+          <p className="text-default-400 text-sm">Masuk kembali ke akun Anda</p>
 
-          <Form initialValues={{
-            remember: true
-          }} onFinish={login} className="mt-10">
-            <Form.Item name="email" rules={[{ required: true, message: "Email harus diisi" }]}>
-              <Input
-                type="email"
-                placeholder="Email"
-              />
+          <Form
+            className="mt-10"
+            initialValues={{
+              remember: true,
+            }}
+            onFinish={login}
+          >
+            <Form.Item
+              name="email"
+              rules={[{ required: true, message: "Email harus diisi" }]}
+            >
+              <Input placeholder="Email" type="email" />
             </Form.Item>
-            <Form.Item name="password" rules={[{ required: true, message: "Password harus diisi" }]}>
-              <Input.Password
-                type="password"
-                placeholder="Password"
-              />
+            <Form.Item
+              name="password"
+              rules={[{ required: true, message: "Password harus diisi" }]}
+            >
+              <Input.Password placeholder="Password" type="password" />
             </Form.Item>
             <div className="flex justify-between items-center">
               <Form.Item name={"remember"} valuePropName="checked">
                 <Checkbox>Ingat saya</Checkbox>
               </Form.Item>
               <Form.Item>
-                <Link href="/reset" className="text-default-400">
+                <Link className="text-default-400" href="/reset">
                   Lupa password?
                 </Link>
               </Form.Item>
             </div>
-            <Button
-              className="w-full"
-              htmlType="submit"
-              type="primary"
-            >
+            <Button className="w-full" htmlType="submit" type="primary">
               Masuk kembali
             </Button>
           </Form>
 
-          <Divider className="my-10" >
-            Atau
-          </Divider>
+          <Divider className="my-10">Atau</Divider>
 
-          <p className="text-center">Belum punya akun?
-            <Link href="/register" className="text-primary">
-              {" "}Daftar sekarang
+          <p className="text-center">
+            Belum punya akun?
+            <Link className="text-primary" href="/register">
+              {" "}
+              Daftar sekarang
             </Link>
           </p>
         </Card.Grid>

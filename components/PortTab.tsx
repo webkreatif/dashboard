@@ -101,11 +101,11 @@ export default function PortTab({
                 <TableCell>{row.public}</TableCell>
                 <TableCell className="flex justify-end items-center">
                   <Button
-                    type="primary"
                     danger
                     disabled={
                       !data.hosting.ports.includes(row.public.toString())
                     }
+                    type="primary"
                     onClick={() => handleRemovePort(row.public.toString())}
                   >
                     Hapus
@@ -170,7 +170,7 @@ export default function PortTab({
                   <Button danger type="text" onClick={onClose}>
                     Tutup
                   </Button>
-                  <Button type="primary" htmlType="submit">
+                  <Button htmlType="submit" type="primary">
                     Tambah
                   </Button>
                 </ModalFooter>

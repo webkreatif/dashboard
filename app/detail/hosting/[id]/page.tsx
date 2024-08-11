@@ -73,10 +73,7 @@ export default function Page() {
               </div>
               <div>
                 <Link href={`/renew/${data.id}`}>
-                  <Button
-                    className="font-semibold"
-                    type="primary"
-                  >
+                  <Button className="font-semibold" type="primary">
                     Perpanjang Hosting
                   </Button>
                 </Link>
@@ -100,14 +97,14 @@ export default function Page() {
               </p>
             </div>
 
-            <Flex justify="start" gap={3} wrap>
+            <Flex wrap gap={3} justify="start">
               <Button
-                type="primary"
                 disabled={
                   portainerData
                     ? portainerData.state.toLowerCase() === "running"
                     : disabled
                 }
+                type="primary"
                 onClick={() => action("start")}
               >
                 Start
@@ -124,12 +121,12 @@ export default function Page() {
                 Stop
               </Button>
               <Button
-                type="default"
                 disabled={
                   portainerData
                     ? portainerData.state.toLowerCase() !== "running"
                     : true
                 }
+                type="default"
                 onClick={() => action("reboot")}
               >
                 Reboot
@@ -143,20 +140,30 @@ export default function Page() {
                 {
                   key: "Information",
                   label: "Informasi",
-                  children: <InformationTab data={data} endpointData={endpointData} portainerData={portainerData} />
+                  children: (
+                    <InformationTab
+                      data={data}
+                      endpointData={endpointData}
+                      portainerData={portainerData}
+                    />
+                  ),
                 },
                 {
                   key: "Ports",
                   label: "Ports",
-                  children: <PortTab data={data} portainerData={portainerData} />,
-                  disabled
+                  children: (
+                    <PortTab data={data} portainerData={portainerData} />
+                  ),
+                  disabled,
                 },
                 {
                   key: "Graphics",
                   label: "Grafik",
-                  children: <GraphicTab containerId={portainerData.id} id={id} />,
-                  disabled
-                }
+                  children: (
+                    <GraphicTab containerId={portainerData.id} id={id} />
+                  ),
+                  disabled,
+                },
               ]}
             />
           </>
