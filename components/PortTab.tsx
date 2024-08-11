@@ -71,7 +71,7 @@ export default function PortTab({
   }
 
   if (!portainerData) {
-    return <Loading />;
+    return <Loading fullScreen={false} />;
   }
 
   return (

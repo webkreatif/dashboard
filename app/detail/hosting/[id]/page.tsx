@@ -136,6 +136,8 @@ export default function Page() {
             <Tabs
               className="mt-10 *:font-semibold flex flex-wrap"
               defaultActiveKey="Information"
+              type="card"
+              destroyInactiveTabPane
               items={[
                 {
                   key: "Information",
