@@ -154,7 +154,7 @@ export default function Page() {
                   children: (
                     <PortTab data={data} portainerData={portainerData} />
                   ),
-                  disabled,
+                  disabled: disabled,
                 },
                 {
                   key: "Graphics",
@@ -162,7 +162,7 @@ export default function Page() {
                   children: (
                     <GraphicTab containerId={portainerData.id} id={id} />
                   ),
-                  disabled,
+                  disabled: disabled,
                 },
               ]}
             />
