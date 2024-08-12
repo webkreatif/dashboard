@@ -34,7 +34,6 @@ export default function Page() {
       city: string;
       state: string;
       zip: string;
-      country: "ID";
     };
 
     registerAccount(
@@ -46,7 +45,7 @@ export default function Page() {
         city: values.city,
         state: values.state,
         zip: values.zip,
-        country: values.country,
+        country: "ID",
       },
       user?.uid!,
     ).then((success) => {

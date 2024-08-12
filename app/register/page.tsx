@@ -55,7 +55,7 @@ export default function Page() {
             city: values.city,
             state: values.state,
             zip: values.zip,
-            country: values.country,
+            country: "ID",
           },
           res.user.uid,
         ).then((success) => {
@@ -71,7 +71,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-            "Terjadi kesalahan saat membuat akun Anda",
+          "Terjadi kesalahan saat membuat akun Anda",
         );
       });
   }
