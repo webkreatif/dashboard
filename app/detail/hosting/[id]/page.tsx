@@ -97,7 +97,7 @@ export default function Page() {
               </p>
             </div>
 
-            <Flex wrap gap={3} justify="start" className="mt-5">
+            <Flex wrap className="mt-5" gap={3} justify="start">
               <Button
                 disabled={
                   portainerData
@@ -134,10 +134,9 @@ export default function Page() {
             </Flex>
 
             <Tabs
+              destroyInactiveTabPane
               className="mt-10 *:font-semibold flex flex-wrap"
               defaultActiveKey="Information"
-              type="card"
-              destroyInactiveTabPane
               items={[
                 {
                   key: "Information",
@@ -162,11 +161,12 @@ export default function Page() {
                   key: "Graphics",
                   label: "Grafik",
                   children: (
-                    <GraphicTab portainerData={portainerData} id={id} />
+                    <GraphicTab id={id} portainerData={portainerData} />
                   ),
                   disabled: disabled,
                 },
               ]}
+              type="card"
             />
           </>
         ) : (

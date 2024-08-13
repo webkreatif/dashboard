@@ -1,40 +1,5 @@
 "use server";
 
-import * as Directus from "@webkreatif/directus-manager";
-
-export async function getVariantData(slug: string) {
-  const directus = new Directus.Configuration({
-    basePath: process.env.DIRECTUS_URL,
-    apiKey: process.env.DIRECTUS_API_KEY
-  });
-
-  const api = new Directus.ItemsApi(directus)
-
-  const result = await api.readItemsHostingVariant(
-    [
-      "price_per_day",
-      "slug",
-      "title",
-      "cpu",
-      "ram",
-      "storage",
-      "env",
-      "status"
-    ],
-    undefined,
-    undefined,
-    undefined,
-    undefined,
-    JSON.stringify({
-      slug: {
-        _eq: slug
-      }
-    })
-  );
-
-  return result.data![0]
-}
-
 export async function getGross(
   amount: number,
   duration: number,

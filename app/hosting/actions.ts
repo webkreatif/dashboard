@@ -1,14 +1,15 @@
-"use server";
+"use client";
 
 import * as Directus from "@webkreatif/directus-manager";
 
+import { directusBaseUrl } from "@/config/site";
+
 export async function getHostings() {
   const directus = new Directus.Configuration({
-    basePath: process.env.DIRECTUS_URL,
-    apiKey: process.env.DIRECTUS_API_KEY
+    basePath: directusBaseUrl,
   });
 
-  const api = new Directus.ItemsApi(directus)
+  const api = new Directus.ItemsApi(directus);
 
   const result = await api.readItemsHosting(
     [
@@ -19,7 +20,7 @@ export async function getHostings() {
       "status",
       "tags",
       "slug",
-      "variant"
+      "variant",
     ],
     undefined,
     undefined,
@@ -27,9 +28,9 @@ export async function getHostings() {
     undefined,
     JSON.stringify({
       status: {
-        _in: ["published", "archived"]
-      }
-    })
+        _in: ["published", "archived"],
+      },
+    }),
   );
 
   return result.data as any[];

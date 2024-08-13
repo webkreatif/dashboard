@@ -20,9 +20,10 @@ import {
 import { Card, message, Button } from "antd";
 import { Input } from "@nextui-org/input";
 
+import Loading from "./loading";
+
 import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import Loading from "./loading";
 
 export default function PortTab({
   portainerData,

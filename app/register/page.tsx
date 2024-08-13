@@ -71,7 +71,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat membuat akun Anda",
+            "Terjadi kesalahan saat membuat akun Anda",
         );
       });
   }

@@ -10,5 +10,9 @@ export const siteConfig = {
 };
 
 export const assetsHost = dev
-  ? "https://test-directus.webkreatif.id/assets"
+  ? "https://directus.webkreatif.id/assets"
   : "https://directus.webkreatif.id/assets";
+
+export const directusBaseUrl = dev
+  ? "https://directus.webkreatif.id"
+  : "https://directus.webkreatif.id";
