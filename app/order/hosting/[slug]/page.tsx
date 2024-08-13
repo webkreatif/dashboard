@@ -7,47 +7,13 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Select, SelectItem } from "@nextui-org/select";
 import Turnstile, { useTurnstile } from "react-turnstile";
-import * as Directus from "@webkreatif/directus-manager";
 
-import { createOrder, getGross, getPaymentMethod } from "./actions";
+import { createOrder, getGross, getPaymentMethod, getVariantData } from "./actions";
 
 import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Navbar from "@/components/navbar";
 import { turnstileSiteKey } from "@/config/turnstile";
-import { directusBaseUrl } from "@/config/site";
-
-async function getVariantData(slug: string) {
-  const directus = new Directus.Configuration({
-    basePath: directusBaseUrl,
-  });
-
-  const api = new Directus.ItemsApi(directus);
-
-  const result = await api.readItemsHostingVariant(
-    [
-      "price_per_day",
-      "slug",
-      "title",
-      "cpu",
-      "ram",
-      "storage",
-      "env",
-      "status",
-    ],
-    undefined,
-    undefined,
-    undefined,
-    undefined,
-    JSON.stringify({
-      slug: {
-        _eq: slug,
-      },
-    }),
-  );
-
-  return result.data![0];
-}
 
 export default function Page() {
   const [messageApi, contextHolder] = message.useMessage();
@@ -170,7 +136,7 @@ export default function Page() {
           default:
             router.push(
               res.redirectUrl +
-                `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
+              `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
             );
             break;
         }
