@@ -3,8 +3,8 @@
 import { useContext, useEffect, useState } from "react";
 import { Divider, Button, Card, message, Form, Select as Sel } from "antd";
 import { useParams, useRouter } from "next/navigation";
-import { Select, SelectItem } from "@nextui-org/select";
 import Turnstile, { useTurnstile } from "react-turnstile";
+import Image from "next/image";
 
 import { getDetail, renew } from "./actions";
 
@@ -13,7 +13,6 @@ import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { getGross, getPaymentMethod } from "@/app/order/hosting/[slug]/actions";
 import { turnstileSiteKey } from "@/config/turnstile";
-import Image from "next/image";
 import { formatCurrency } from "@/lib/formatCurrency";
 
 export default function Page() {
@@ -45,7 +44,11 @@ export default function Page() {
   }, [user]);
 
   function getPrice(value: Map<string, string>, form: FormData) {
-    if (Object.keys(value)[0] !== "duration" && Object.keys(value)[0] !== "paymentMethod") return
+    if (
+      Object.keys(value)[0] !== "duration" &&
+      Object.keys(value)[0] !== "paymentMethod"
+    )
+      return;
 
     if (!user || !data) return;
 
@@ -53,14 +56,13 @@ export default function Page() {
       duration: string;
       paymentMethod: string;
       env: { name: string; value: string }[];
-    }
+    };
 
     if (!values.duration || !values.paymentMethod) return;
 
     setHostingDuration(values.duration);
 
     user?.getIdToken().then((token) => {
-      console.log(data)
       getGross(
         data.checkouts.filter(
           (cOut: { productId: string }) => cOut.productId === id,
@@ -114,9 +116,9 @@ export default function Page() {
 
       {data ? (
         <Form
-          onValuesChange={getPrice}
-          onFinish={makeRenew}
           className="grid md:grid-cols-3 lg:grid-cols-4 gap-5"
+          onFinish={makeRenew}
+          onValuesChange={getPrice}
         >
           <div className="md:col-span-2">
             <h1 className="text-2xl font-semibold capitalize">
@@ -128,60 +130,73 @@ export default function Page() {
               <h2 className="font-semibold text-xl">
                 1. Pilih durasi perpanjangan
               </h2>
-              <Form.Item name="duration" rules={[{
-                required: true,
-                message: "Durasi perpanjangan wajib diisi",
-              }]}>
+              <Form.Item
+                name="duration"
+                rules={[
+                  {
+                    required: true,
+                    message: "Durasi perpanjangan wajib diisi",
+                  },
+                ]}
+              >
                 <Sel
-                  className="mt-5"
                   showSearch
+                  className="mt-5"
                   notFoundContent={null}
-                  placeholder="Pilih durasi perpanjangan"
                   options={Array.from({ length: 30 }, (_, index) => ({
                     value: (index + 1).toString(),
                     label: (index + 1).toString() + " Hari",
-                  }))} />
+                  }))}
+                  placeholder="Pilih durasi perpanjangan"
+                />
               </Form.Item>
 
               <h2 className="font-semibold text-xl">
                 2. Pilih metode pembayaran
               </h2>
-              <Form.Item name={"paymentMethod"} rules={[{
-                required: true,
-                message: "Metode pembayaran wajib diisi"
-              }]}>
-                {
-                  paymentMethods && paymentMethods.length > 0 ? (
-                    <Sel
-                      className="mt-5"
-                      showSearch
-                      labelRender={(label) => label.key}
-                      notFoundContent={null}
-                      placeholder="Pilih durasi hosting"
-                      options={
-                        paymentMethods?.map((method) => ({
-                          value: method.code,
-                          key: method.name,
-                          label: (
-                            <div className="flex items-center gap-x-3">
-                              <Image alt={method.name} src={method.icon_url} width={50} height={50} />
-                              <div>
-                                <p className="font-semibold">
-                                  {method.name}
-                                </p>
-                                <p>
-                                  Fee: {formatCurrency(method.fee_customer.flat)} {method.fee_customer.percent ? `+ ${method.fee_customer.percent}%` : ""}
-                                </p>
-                              </div>
-                            </div>
-                          ),
-                        }))
-                      }
-                    />
-                  ) : (
-                    <p>Metode pembayaran tidak tersedia</p>
-                  )
-                }
+              <Form.Item
+                name={"paymentMethod"}
+                rules={[
+                  {
+                    required: true,
+                    message: "Metode pembayaran wajib diisi",
+                  },
+                ]}
+              >
+                {paymentMethods && paymentMethods.length > 0 ? (
+                  <Sel
+                    showSearch
+                    className="mt-5"
+                    labelRender={(label) => label.key}
+                    notFoundContent={null}
+                    options={paymentMethods?.map((method) => ({
+                      value: method.code,
+                      key: method.name,
+                      label: (
+                        <div className="flex items-center gap-x-3">
+                          <Image
+                            alt={method.name}
+                            height={50}
+                            src={method.icon_url}
+                            width={50}
+                          />
+                          <div>
+                            <p className="font-semibold">{method.name}</p>
+                            <p>
+                              Fee: {formatCurrency(method.fee_customer.flat)}{" "}
+                              {method.fee_customer.percent
+                                ? `+ ${method.fee_customer.percent}%`
+                                : ""}
+                            </p>
+                          </div>
+                        </div>
+                      ),
+                    }))}
+                    placeholder="Pilih durasi hosting"
+                  />
+                ) : (
+                  <p>Metode pembayaran tidak tersedia</p>
+                )}
               </Form.Item>
 
               <Turnstile
@@ -204,23 +219,21 @@ export default function Page() {
             <div className="space-y-2">
               <p>
                 Harga:{" "}
-                {formatCurrency(data.checkouts.filter(
-                  (cOut: { productId: string }) => cOut.productId === id,
-                )[0].price)}{" "}
+                {formatCurrency(
+                  data.checkouts.filter(
+                    (cOut: { productId: string }) => cOut.productId === id,
+                  )[0].price,
+                )}{" "}
                 / Hari
               </p>
-              <p>
-                Pajak:{" "}
-                {formatCurrency(price.tax)}
-              </p>
+              <p>Pajak: {formatCurrency(price.tax)}</p>
               <p className="font-semibold">
                 Durasi perpanjangan: {hostingDuration} Hari
               </p>
             </div>
 
             <p className="font-semibold mt-5 text-xl">
-              Total:{" "}
-              {formatCurrency(price.gross + price.tax)}
+              Total: {formatCurrency(price.gross + price.tax)}
             </p>
 
             <Button
@@ -228,8 +241,7 @@ export default function Page() {
               htmlType="submit"
               type="primary"
             >
-              Bayar{" "}
-              {formatCurrency(price.gross + price.tax)}
+              Bayar {formatCurrency(price.gross + price.tax)}
             </Button>
           </Card>
         </Form>
