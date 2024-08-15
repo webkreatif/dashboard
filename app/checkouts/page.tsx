@@ -1,7 +1,6 @@
 "use client";
 
 import { useContext } from "react";
-
 import { Button, Divider, Table, TableProps } from "antd";
 import Link from "next/link";
 
@@ -14,7 +13,7 @@ interface DataType {
   key: string;
   id: string;
   type: string;
-  status: string
+  status: string;
   createdAt: string;
 }
 
@@ -72,11 +71,15 @@ export default function Home() {
       second: "numeric",
     }),
     status: (
-      <p className={`${item.status.toLowerCase() === "paid"
-        ? "text-success"
-        : item.status.toLowerCase() === "pending"
-          ? ""
-          : "text-danger"}`}>
+      <p
+        className={`${
+          item.status.toLowerCase() === "paid"
+            ? "text-success"
+            : item.status.toLowerCase() === "pending"
+              ? ""
+              : "text-danger"
+        }`}
+      >
         {item.status}
       </p>
     ),
@@ -84,7 +87,7 @@ export default function Home() {
       <Link href={`/checkouts/${item.id}`}>
         <Button type="default">Lihat</Button>
       </Link>
-    )
+    ),
   }));
 
   return (
@@ -95,7 +98,7 @@ export default function Home() {
 
       <Breadcrumb />
 
-      <Table columns={columns} dataSource={tableData} className="mt-5" />
+      <Table className="mt-5" columns={columns} dataSource={tableData} />
     </main>
   );
 }

@@ -4,8 +4,17 @@ import type { DescriptionsProps, TableProps } from "antd";
 
 import { useContext, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Badge, Descriptions, Watermark, Card, Button, Divider, Table } from "antd";
+import {
+  Badge,
+  Descriptions,
+  Watermark,
+  Card,
+  Button,
+  Divider,
+  Table,
+} from "antd";
 import html2canvas from "html2canvas";
+import Link from "next/link";
 
 import { getCheckout } from "./actions";
 
@@ -15,7 +24,6 @@ import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { formatCurrency } from "@/lib/formatCurrency";
-import Link from "next/link";
 
 interface DataType {
   key: string;
@@ -34,7 +42,6 @@ export default function Home() {
 
     user.getIdToken().then((token) => {
       getCheckout(id, token).then((res) => {
-        console.log(res);
         setCheckoutData(res);
       });
     });
@@ -53,17 +60,16 @@ export default function Home() {
       key: "price",
       render: (price) => formatCurrency(price),
     },
-  ]
+  ];
 
   if (checkoutData) {
-    const tableData: DataType[] = checkoutData.transaction.order_items.map((item: {
-      name: string;
-      subtotal: number;
-    }) => ({
-      key: item.name,
-      name: item.name,
-      price: item.subtotal
-    }))
+    const tableData: DataType[] = checkoutData.transaction.order_items.map(
+      (item: { name: string; subtotal: number }) => ({
+        key: item.name,
+        name: item.name,
+        price: item.subtotal,
+      }),
+    );
 
     items = [
       {
@@ -80,11 +86,14 @@ export default function Home() {
       },
       {
         label: "Tanggal Invoice",
-        children: new Date(checkoutData.checkout.createdAt).toLocaleDateString("id-ID", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        }),
+        children: new Date(checkoutData.checkout.createdAt).toLocaleDateString(
+          "id-ID",
+          {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          },
+        ),
       },
       {
         label: "Status",
@@ -158,15 +167,18 @@ export default function Home() {
         <section className="grid lg:grid-cols-4 gap-3">
           <Card
             className="md:col-span-3 order-last lg:-order-last"
-            id="invoice"
-            title={`Invoice #${checkoutData.checkout.id}`}
             extra={
-              <Link target="_blank" href={checkoutData.transaction.checkout_url}>
+              <Link
+                href={checkoutData.transaction.checkout_url}
+                target="_blank"
+              >
                 <Button className="font-semibold w-fit" type="primary">
                   Link Pembayaran
                 </Button>
               </Link>
             }
+            id="invoice"
+            title={`Invoice #${checkoutData.checkout.id}`}
           >
             <Watermark
               content={[

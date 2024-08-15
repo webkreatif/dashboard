@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Breadcrumbs, BreadcrumbItem } from "@nextui-org/breadcrumbs";
 import { Breadcrumb as Bread } from "antd";
 import Link from "next/link";
 
@@ -18,7 +17,7 @@ export default function Breadcrumb() {
           {item.split("-").join(" ")}
         </Link>
       ),
-    })
+    });
   }
 
   return (
@@ -28,7 +27,7 @@ export default function Breadcrumb() {
         {
           title: <Link href="/">Dashboard</Link>,
         },
-        ...paths
+        ...paths,
       ]}
     />
   );

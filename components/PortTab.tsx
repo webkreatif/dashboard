@@ -1,7 +1,17 @@
 "use client";
 
 import { useContext, useState } from "react";
-import { Card, message, Button, Modal, Input, Form, TableProps, Table } from "antd";
+import {
+  Card,
+  message,
+  Button,
+  Modal,
+  Input,
+  Form,
+  TableProps,
+  Table,
+} from "antd";
+
 import Loading from "./loading";
 
 import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
@@ -54,10 +64,8 @@ export default function PortTab({
       private: ip.privatePort,
       public: ip.publicPort,
       type: ip.type,
-    })).map((row: {
-      private: string;
-      public: string;
-    }) => ({
+    }))
+    .map((row: { private: string; public: string }) => ({
       ...row,
       action: (
         <Button
@@ -118,10 +126,7 @@ export default function PortTab({
       {contextHolder}
 
       <Card>
-        <Table
-          columns={columns}
-          dataSource={tableData}
-        />
+        <Table columns={columns} dataSource={tableData} />
 
         <Button
           className="w-fit ml-auto mt-5 font-semibold"
@@ -133,10 +138,10 @@ export default function PortTab({
       </Card>
 
       <Modal
-        title="Menambahkan Port Publik"
         centered
-        open={open}
         footer={null}
+        open={open}
+        title="Menambahkan Port Publik"
         onCancel={() => setOpen(false)}
       >
         <Form onFinish={handleSubmit}>
@@ -145,11 +150,7 @@ export default function PortTab({
             <span className="text-success">0 - 60000</span>
           </p>
           <Form.Item name={"private"}>
-            <Input
-              max={60000}
-              placeholder="Port Private"
-              type="number"
-            />
+            <Input max={60000} placeholder="Port Private" type="number" />
           </Form.Item>
 
           <p className="text-xs">
@@ -157,10 +158,7 @@ export default function PortTab({
             <span className="text-success">30000 - 60000</span>
           </p>
           <Form.Item name="public">
-            <Input
-              placeholder="Port Publik"
-              type="number"
-            />
+            <Input placeholder="Port Publik" type="number" />
           </Form.Item>
 
           <div className="flex gap-x-3 justify-end mt-5">
@@ -174,8 +172,7 @@ export default function PortTab({
         </Form>
 
         <p className="text-xs text-danger">
-          Dengan menambahkan port,{" "}
-          <strong>hosting anda akan reboot</strong>
+          Dengan menambahkan port, <strong>hosting anda akan reboot</strong>
         </p>
       </Modal>
     </>

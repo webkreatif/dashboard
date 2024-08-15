@@ -1,7 +1,6 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-
 import { Button, Divider, Table, TableProps } from "antd";
 import Link from "next/link";
 
@@ -25,7 +24,7 @@ interface DataType {
   action: any;
 }
 
-const columns: TableProps<DataType>['columns'] = [
+const columns: TableProps<DataType>["columns"] = [
   {
     title: "Tipe Produk",
     dataIndex: "type",
@@ -63,32 +62,34 @@ export default function Home() {
   const user = useContext(FirebaseUserContext);
   const [userProducts, setUserProducts] = useState<any>([]);
 
-  const tableData: DataType[] = userProducts.map((pr: {
-    type: string;
-    id: string;
-    name: string;
-    status: string;
-    variant: string;
-    expiredAt: string;
-  }) => ({
-    type: pr.type,
-    key: pr.id,
-    name: pr.name,
-    status: pr.status,
-    variant: pr.variant,
-    date: new Date(pr.expiredAt).toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      hour: "numeric",
-      minute: "numeric",
+  const tableData: DataType[] = userProducts.map(
+    (pr: {
+      type: string;
+      id: string;
+      name: string;
+      status: string;
+      variant: string;
+      expiredAt: string;
+    }) => ({
+      type: pr.type,
+      key: pr.id,
+      name: pr.name,
+      status: pr.status,
+      variant: pr.variant,
+      date: new Date(pr.expiredAt).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "numeric",
+        minute: "numeric",
+      }),
+      action: (
+        <Link href={`/detail/${pr.type.toLowerCase()}/${pr.id}`}>
+          <Button>Detail</Button>
+        </Link>
+      ),
     }),
-    action: (
-      <Link href={`/detail/${pr.type.toLowerCase()}/${pr.id}`}>
-        <Button>Detail</Button>
-      </Link>
-    )
-  }));
+  );
 
   useEffect(() => {
     if (!user) return;
@@ -96,7 +97,6 @@ export default function Home() {
     user.getIdToken().then((token) => {
       getUserProducts(token).then((res) => {
         setUserProducts(res);
-        console.log(res);
       });
     });
   }, [user]);
@@ -164,7 +164,7 @@ export default function Home() {
         <div>
           <section className="mt-10">
             <h2 className="font-semibold text-xl">Orderan/Produk Anda</h2>
-            <Table columns={columns} dataSource={tableData} className="mt-10" />
+            <Table className="mt-10" columns={columns} dataSource={tableData} />
           </section>
         </div>
       </div>
