@@ -1,11 +1,9 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
-import { Divider, Card, Button, message } from "antd";
-import { Input } from "@nextui-org/input";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Divider, Card, Button, message, Form, Input, Select } from "antd";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { Select, SelectItem } from "@nextui-org/select";
 import Turnstile, { useTurnstile } from "react-turnstile";
 
 import { createOrder, getGross, getPaymentMethod, getVariantData } from "./actions";
@@ -14,6 +12,8 @@ import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Navbar from "@/components/navbar";
 import { turnstileSiteKey } from "@/config/turnstile";
+import Image from "next/image";
+import { formatCurrency } from "@/lib/formatCurrency";
 
 export default function Page() {
   const [messageApi, contextHolder] = message.useMessage();
@@ -22,24 +22,12 @@ export default function Page() {
   const turnstile = useTurnstile();
   const user = useContext(FirebaseUserContext);
 
+  const [captchaToken, setCaptchaToken] = useState<string | null>();
   const [field, setField] = useState<any | null>();
-  const [data, setData] = useState<{
-    duration: string;
-    paymentMethod: string;
-    env: { name: string; value: string }[];
-    captchaToken?: string;
-  }>({
-    duration: "1",
-    paymentMethod: "Qris",
-    env: [],
-  });
 
-  const [paymentMethods, setPaymentMethods] = useState<
-    { key: string; label: string }[] | null
-  >();
+  const [paymentMethods, setPaymentMethods] = useState<any[]>();
 
-  const [formDisabled, setFormDisabled] = useState<boolean>(true);
-
+  const [hostingDuration, setHostingDuration] = useState<string>("1");
   const [price, setPrice] = useState<{
     tax: number;
     gross: number;
@@ -59,87 +47,71 @@ export default function Page() {
   useEffect(() => {
     user?.getIdToken().then((token) => {
       getPaymentMethod(token).then((res) => {
-        setPaymentMethods(res.map((item: any) => ({ key: item, label: item })));
+        setPaymentMethods(res);
       });
     });
   }, [user]);
 
-  useEffect(() => {
-    if (!user || !data || !field) return;
+  function getPrice(value: Map<string, string>, form: FormData) {
+    if (Object.keys(value)[0] !== "duration" && Object.keys(value)[0] !== "paymentMethod") return
+
+    if (!user || !field) return;
+
+    const values = form as unknown as {
+      duration: string;
+      paymentMethod: string;
+      env: { name: string; value: string }[];
+    }
+
+    if (!values.duration || !values.paymentMethod) return;
+
+    setHostingDuration(values.duration);
+
     user?.getIdToken().then((token) => {
-      setFormDisabled(true);
       getGross(
         field.price_per_day,
-        parseInt(data?.duration!),
-        data?.paymentMethod!.toLowerCase()!,
+        parseInt(values?.duration!),
+        values.paymentMethod,
         token,
       ).then((res) => {
         setPrice({ gross: res.grossAmount, tax: res.tax });
-        setFormDisabled(false);
       });
     });
-  }, [user, data.duration, data.paymentMethod, field]);
+  }
 
   function captchaInvalid() {
     messageApi.error("Captcha tidak valid");
     turnstile.reset();
-    setFormDisabled(false);
   }
 
-  function updateEnv(name: string, value: string) {
-    const newEnv = [...data?.env!];
-    const index = newEnv.findIndex((item) => item.name === name);
+  function placeOrder(form: FormData) {
+    const values = form as unknown as {
+      duration: string;
+      paymentMethod: string;
+      env: { name: string; value: string }[];
+    }
 
-    newEnv[index] = { name, value };
-
-    setData((prev) => {
+    values.env = Object.keys(values.env).map((key) => {
       return {
-        ...prev,
-        env: newEnv,
+        name: key,
+        // @ts-ignore
+        value: values.env[key],
       };
-    });
-  }
+    })
 
-  function lockForm(form: FormData) {
-    if (
-      !form.get("cf-turnstile-response") ||
-      form.get("cf-turnstile-response") === ""
-    )
-      return;
+    if (!captchaToken) return captchaInvalid();
 
-    setData({
-      ...data,
-      captchaToken: form.get("cf-turnstile-response") as string,
-    });
-
-    setFormDisabled(true);
-    document.getElementById("order-card")?.scrollIntoView();
-  }
-
-  function makeOrder() {
     user?.getIdToken().then((token) => {
       createOrder({
         slug,
-        captchaToken: data.captchaToken!,
         userToken: token,
-        env: data.env,
-        method: data.paymentMethod,
-        duration: parseInt(data.duration),
+        captchaToken: captchaToken!,
+        env: values.env,
+        method: values.paymentMethod,
+        duration: parseInt(values.duration),
       }).then((res) => {
-        if (!res) return captchaInvalid();
-
-        switch (data?.paymentMethod?.toLowerCase()) {
-          case "qris":
-            router.push(res.redirectUrl + "#/other-qris");
-            break;
-
-          default:
-            router.push(
-              res.redirectUrl +
-              `#/bank-transfer/${data?.paymentMethod?.toLowerCase()}-va`,
-            );
-            break;
-        }
+        if (!res) return messageApi.error("Gagal membuat order");
+        router.push(res.redirectUrl);
       });
     });
   }
@@ -154,7 +126,11 @@ export default function Page() {
 
       <section>
         {field ? (
-          <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <Form
+            onValuesChange={getPrice}
+            onFinish={placeOrder}
+            className="grid md:grid-cols-3 lg:grid-cols-4 gap-5"
+          >
             <div className="md:col-span-2">
               <h1 className="font-semibold text-3xl">{field.title}</h1>
 
@@ -176,115 +152,102 @@ export default function Page() {
 
               <Divider className="my-5" />
 
-              <form action={lockForm} className="space-y-5">
+              <div>
                 <h1 className="text-2xl font-semibold mb-5">Mulai order</h1>
 
-                <div className="space-y-10">
-                  <div>
-                    <h2 className="font-semibold text-xl">
-                      1. Masukkan durasi hosting
-                    </h2>
-                    <Select
-                      isRequired
-                      required
-                      className="mt-5 text-white"
-                      defaultSelectedKeys={["1"]}
-                      isDisabled={formDisabled}
-                      items={Array.from({ length: 30 }, (_, index) => ({
-                        key: (index + 1).toString(),
+                <h2 className="font-semibold text-xl">
+                  1. Masukkan durasi hosting
+                </h2>
+                <Form.Item name={"duration"} rules={[{
+                  required: true,
+                  message: "Durasi hosting wajib diisi",
+                }]}>
+                  <Select
+                    className="mt-5"
+                    showSearch
+                    notFoundContent={null}
+                    placeholder="Pilih durasi hosting"
+                    options={
+                      Array.from({ length: 30 }, (_, index) => ({
+                        value: (index + 1).toString(),
                         label: (index + 1).toString() + " Hari",
-                      }))}
-                      label="Durasi hosting"
-                      name="duration"
-                      placeholder="Pilih durasi hosting"
-                      scrollShadowProps={{
-                        isEnabled: false,
-                      }}
-                      selectionMode="single"
-                      onChange={(item) =>
-                        setData({ ...data, duration: item.target.value })
-                      }
-                    >
-                      {(day) => (
-                        <SelectItem key={day.key} className="text-white">
-                          {day.label}
-                        </SelectItem>
-                      )}
-                    </Select>
-                  </div>
+                      }))
+                    }
+                  />
+                </Form.Item>
 
-                  <div>
-                    <h2 className="font-semibold text-xl mb-5">
-                      2. Masukkan konfigurasi hosting
-                    </h2>
-                    {field.env && field.env.length > 0 ? (
-                      field.env.map((env: any) => (
-                        <div key={env.name}>
-                          <Input
-                            isRequired
-                            required
-                            className="mt-5"
-                            defaultValue={env.default_value}
-                            description={env.description}
-                            isDisabled={formDisabled}
-                            label={env.name}
-                            name={"env"}
-                            placeholder={env.placeholder}
-                            onValueChange={(v) => updateEnv(env.name, v)}
-                          />
-                        </div>
-                      ))
-                    ) : (
-                      <p>Tidak ada konfigurasi diperlukan</p>
-                    )}
-                  </div>
+                <h2 className="font-semibold text-xl mb-5">
+                  2. Masukkan konfigurasi hosting
+                </h2>
+                {field.env && field.env.length > 0 ? (
+                  field.env.map((env: any) => (
+                    <Form.Item key={env.name} name={["env", env.name]} rules={[{
+                      required: true,
+                      message: `${env.name} wajib diisi`,
+                    }]}>
+                      <Input
+                        className=""
+                        addonBefore={env.description}
+                        defaultValue={env.default_value}
+                        placeholder={env.name}
+                      />
+                    </Form.Item>
+                  ))
+                ) : (
+                  <p>Tidak ada konfigurasi diperlukan</p>
+                )}
 
-                  <div>
-                    <h2 className="font-semibold text-xl mb-5">
-                      3. Pilih metode pembayaran
-                    </h2>
-                    {paymentMethods && paymentMethods.length > 0 ? (
+                <h2 className="font-semibold text-xl">
+                  3. Pilih metode pembayaran
+                </h2>
+                <Form.Item name={"paymentMethod"} rules={[{
+                  required: true,
+                  message: "Metode pembayaran wajib diisi"
+                }]}>
+                  {
+                    paymentMethods && paymentMethods.length > 0 ? (
                       <Select
-                        isRequired
-                        required
-                        className="mt-5 text-white"
-                        classNames={{
-                          value: "capitalize",
-                        }}
-                        defaultSelectedKeys={["qris"]}
-                        isDisabled={formDisabled}
-                        items={paymentMethods}
-                        label="Metode pembayaran"
-                        name="paymentMethod"
-                        placeholder="Pilih metode pembayaran"
-                        scrollShadowProps={{
-                          isEnabled: false,
-                        }}
-                        selectionMode="single"
-                        onChange={(item) =>
-                          setData({ ...data, paymentMethod: item.target.value })
+                        className="mt-5"
+                        showSearch
+                        labelRender={(label) => label.key}
+                        notFoundContent={null}
+                        placeholder="Pilih durasi hosting"
+                        options={
+                          paymentMethods?.map((method) => ({
+                            value: method.code,
+                            key: method.name,
+                            label: (
+                              <div className="flex items-center gap-x-3">
+                                <Image alt={method.name} src={method.icon_url} width={50} height={50} />
+                                <div>
+                                  <p className="font-semibold">
+                                    {method.name}
+                                  </p>
+                                  <p>
+                                    Fee: {formatCurrency(method.fee_customer.flat)} {method.fee_customer.percent ? `+ ${method.fee_customer.percent}%` : ""}
+                                  </p>
+                                </div>
+                              </div>
+                            ),
+                          }))
                         }
-                      >
-                        {(day) => (
-                          <SelectItem
-                            key={day.key}
-                            className="text-white capitalize"
-                          >
-                            {day.label}
-                          </SelectItem>
-                        )}
-                      </Select>
+                      />
                     ) : (
                       <p>Metode pembayaran tidak tersedia</p>
-                    )}
-                  </div>
-                </div>
+                    )
+                  }
+                </Form.Item>
 
-                <div className="space-y-5 pt-10">
-                  <Turnstile refreshExpired="auto" sitekey={turnstileSiteKey} />
+                <div className="space-y-5">
+                  <Turnstile
+                    onExpire={() => setCaptchaToken(null)}
+                    refreshExpired="auto"
+                    sitekey={turnstileSiteKey}
+                    onVerify={(token) => setCaptchaToken(token)}
+                  />
+
                   <Button
                     className="w-full font-semibold"
-                    disabled={formDisabled}
                     htmlType="submit"
                     type="primary"
                   >
@@ -298,7 +261,7 @@ export default function Page() {
                     yang berlaku*
                   </p>
                 </div>
-              </form>
+              </div>
             </div>
 
             <div className="hidden lg:block" />
@@ -324,46 +287,33 @@ export default function Page() {
               <div className="space-y-2">
                 <p>
                   Harga:{" "}
-                  {new Intl.NumberFormat("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                  }).format(field.price_per_day)}{" "}
+                  {formatCurrency(field.price_per_day)}{" "}
                   / Hari
                 </p>
                 <p>
                   Pajak:{" "}
-                  {new Intl.NumberFormat("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                  }).format(price.tax)}
+                  {formatCurrency(price.tax)}
                 </p>
                 <p className="font-semibold">
-                  Durasi hosting: {data.duration} Hari
+                  Durasi hosting: {hostingDuration} Hari
                 </p>
               </div>
 
               <p className="font-semibold mt-5 text-xl">
                 Total:{" "}
-                {new Intl.NumberFormat("id-ID", {
-                  style: "currency",
-                  currency: "IDR",
-                }).format(price.gross)}
+                {formatCurrency(price.gross + price.tax)}
               </p>
 
               <Button
                 className="w-full font-semibold mt-5"
-                disabled={data.captchaToken ? false : true}
                 type="primary"
-                onClick={() => makeOrder()}
+                htmlType="submit"
               >
                 Bayar{" "}
-                {new Intl.NumberFormat("id-ID", {
-                  style: "currency",
-                  currency: "IDR",
-                }).format(price.gross)}
+                {formatCurrency(price.gross + price.tax)}
               </Button>
             </Card>
-          </div>
+          </Form>
         ) : (
           <Loading fullScreen={false} />
         )}

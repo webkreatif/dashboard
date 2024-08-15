@@ -9,6 +9,10 @@ const nextConfig = {
             {
                 hostname: "directus.webkreatif.id",
                 protocol: "https",
+            },
+            {
+                hostname: "assets.tripay.co.id",
+                protocol: "https",
             }
         ]
     }
