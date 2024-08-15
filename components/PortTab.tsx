@@ -145,7 +145,7 @@ export default function PortTab({
         onCancel={() => setOpen(false)}
       >
         <Form onFinish={handleSubmit}>
-          <p className="text-xs">
+          <p className="text-xs mt-5">
             Port Private yang bisa digunakan adalah antara{" "}
             <span className="text-success">0 - 60000</span>
           </p>
@@ -161,6 +161,10 @@ export default function PortTab({
             <Input placeholder="Port Publik" type="number" />
           </Form.Item>
 
+          <p className="text-xs text-danger">
+            Dengan menambahkan port, <strong>hosting anda akan reboot</strong>
+          </p>
+
           <div className="flex gap-x-3 justify-end mt-5">
             <Button danger type="text" onClick={() => setOpen(false)}>
               Tutup
@@ -170,10 +174,6 @@ export default function PortTab({
             </Button>
           </div>
         </Form>
-
-        <p className="text-xs text-danger">
-          Dengan menambahkan port, <strong>hosting anda akan reboot</strong>
-        </p>
       </Modal>
     </>
   );

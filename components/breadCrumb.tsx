@@ -13,7 +13,7 @@ export default function Breadcrumb() {
     if (item === "") continue;
     paths.push({
       title: (
-        <Link href={`${path.split(item)[0]}${item}`}>
+        <Link href={`${path.split(item)[0]}${item}`} className="capitalize">
           {item.split("-").join(" ")}
         </Link>
       ),
