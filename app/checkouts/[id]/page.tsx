@@ -1,10 +1,10 @@
 "use client";
 
-import type { DescriptionsProps } from "antd";
+import type { DescriptionsProps, TableProps } from "antd";
 
 import { useContext, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Badge, Descriptions, Watermark, Card, Button, Divider } from "antd";
+import { Badge, Descriptions, Watermark, Card, Button, Divider, Table } from "antd";
 import html2canvas from "html2canvas";
 
 import { getCheckout } from "./actions";
@@ -14,6 +14,14 @@ import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import { formatCurrency } from "@/lib/formatCurrency";
+import Link from "next/link";
+
+interface DataType {
+  key: string;
+  name: string;
+  price: number;
+}
 
 export default function Home() {
   const user = useContext(FirebaseUserContext);
@@ -26,30 +34,53 @@ export default function Home() {
 
     user.getIdToken().then((token) => {
       getCheckout(id, token).then((res) => {
+        console.log(res);
         setCheckoutData(res);
       });
     });
   }, [user]);
 
   let items: DescriptionsProps["items"] = [];
+  const columns: TableProps<DataType>["columns"] = [
+    {
+      title: "Nama",
+      dataIndex: "name",
+      key: "name",
+    },
+    {
+      title: "Harga",
+      dataIndex: "price",
+      key: "price",
+      render: (price) => formatCurrency(price),
+    },
+  ]
 
   if (checkoutData) {
+    const tableData: DataType[] = checkoutData.transaction.order_items.map((item: {
+      name: string;
+      subtotal: number;
+    }) => ({
+      key: item.name,
+      name: item.name,
+      price: item.subtotal
+    }))
+
     items = [
       {
         label: "Invoice",
-        children: `#${checkoutData.id}`,
+        children: `#${checkoutData.checkout.id}`,
       },
       {
         label: "Tipe Pembayaran",
-        children: checkoutData.type,
+        children: checkoutData.checkout.type,
       },
       {
         label: "Metode Pembayaran",
-        children: checkoutData.paymentMethod,
+        children: checkoutData.transaction.payment_name,
       },
       {
         label: "Tanggal Invoice",
-        children: new Date(checkoutData.createdAt).toLocaleDateString("id-ID", {
+        children: new Date(checkoutData.checkout.createdAt).toLocaleDateString("id-ID", {
           day: "numeric",
           month: "long",
           year: "numeric",
@@ -60,13 +91,13 @@ export default function Home() {
         children: (
           <Badge
             status={
-              checkoutData.status.toLowerCase() === "pending"
+              checkoutData.checkout.status.toLowerCase() === "pending"
                 ? "processing"
-                : checkoutData.status.toLowerCase() === "paid"
+                : checkoutData.checkout.status.toLowerCase() === "paid"
                   ? "success"
                   : "error"
             }
-            text={checkoutData.status}
+            text={checkoutData.checkout.status}
           />
         ),
         span: 2,
@@ -81,40 +112,22 @@ export default function Home() {
         span: 2,
       },
       {
-        children: null,
+        label: "Produk",
+        children: <Table columns={columns} dataSource={tableData} />,
         span: 3,
       },
       {
         label: "Subtotal",
-        children: `${new Intl.NumberFormat("id-ID", {
-          style: "currency",
-          currency: "IDR",
-        }).format(
-          checkoutData.products.reduce(
-            (acc: number, curr: { price: number }) => acc + curr.price,
-            0,
-          ),
-        )}`,
+        children: `${formatCurrency(checkoutData.transaction.amount_received)}`,
         span: 3,
       },
       {
-        label: "Pajak",
-        children: `${new Intl.NumberFormat("id-ID", {
-          style: "currency",
-          currency: "IDR",
-        }).format(checkoutData.tax)}`,
+        label: "Fee",
+        children: `${formatCurrency(checkoutData.transaction.fee_customer)}`,
       },
       {
         label: "Total",
-        children: `${new Intl.NumberFormat("id-ID", {
-          style: "currency",
-          currency: "IDR",
-        }).format(
-          checkoutData.products.reduce(
-            (acc: number, curr: { price: number }) => acc + curr.price,
-            0,
-          ) + checkoutData.tax,
-        )}`,
+        children: `${formatCurrency(checkoutData.transaction.amount)}`,
       },
     ];
   }
@@ -146,12 +159,19 @@ export default function Home() {
           <Card
             className="md:col-span-3 order-last lg:-order-last"
             id="invoice"
-            title={`Invoice #${checkoutData.id}`}
+            title={`Invoice #${checkoutData.checkout.id}`}
+            extra={
+              <Link target="_blank" href={checkoutData.transaction.checkout_url}>
+                <Button className="font-semibold w-fit" type="primary">
+                  Link Pembayaran
+                </Button>
+              </Link>
+            }
           >
             <Watermark
               content={[
                 "www.webkreatif.id",
-                checkoutData.status.toLowerCase() === "paid"
+                checkoutData.checkout.status.toLowerCase() === "paid"
                   ? checkoutData.status
                   : null,
               ]}
@@ -160,7 +180,7 @@ export default function Home() {
             </Watermark>
           </Card>
           <Button
-            className="font-semibold w-fit mb-2"
+            className="font-semibold w-fit mb-3"
             type="primary"
             onClick={printInvoice}
           >
