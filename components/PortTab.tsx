@@ -1,29 +1,17 @@
 "use client";
 
 import { useContext, useState } from "react";
-import {
-  Table,
-  TableHeader,
-  TableColumn,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@nextui-org/table";
-import {
-  Modal,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  useDisclosure,
-} from "@nextui-org/modal";
-import { Card, message, Button } from "antd";
-import { Input } from "@nextui-org/input";
-
+import { Card, message, Button, Modal, Input, Form, TableProps, Table } from "antd";
 import Loading from "./loading";
 
 import { addPort, removePort } from "@/app/detail/hosting/[id]/actions";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+
+interface DataType {
+  type: string;
+  private: string;
+  public: string;
+}
 
 export default function PortTab({
   portainerData,
@@ -33,26 +21,76 @@ export default function PortTab({
   data: any;
 }) {
   const [messageApi, contextHolder] = message.useMessage();
-  const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
-  const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
   const user = useContext(FirebaseUserContext);
   const [loading, setLoading] = useState(false);
 
+  const columns: TableProps<DataType>["columns"] = [
+    {
+      title: "Tipe",
+      dataIndex: "type",
+      key: "type",
+    },
+    {
+      title: "Port Private",
+      dataIndex: "private",
+      key: "private",
+    },
+    {
+      title: "Port Publik",
+      dataIndex: "public",
+      key: "public",
+    },
+    {
+      title: "Aksi",
+      dataIndex: "action",
+      key: "action",
+    },
+  ];
+
+  const tableData: DataType[] = portainerData.ports
+    .filter((p: { iP: string }) => p.iP === "0.0.0.0")
+    .map((ip: any) => ({
+      private: ip.privatePort,
+      public: ip.publicPort,
+      type: ip.type,
+    })).map((row: {
+      private: string;
+      public: string;
+    }) => ({
+      ...row,
+      action: (
+        <Button
+          danger
+          disabled={!data.hosting.ports.includes(row.public.toString())}
+          type="primary"
+          onClick={() => handleRemovePort(row.public.toString())}
+        >
+          Hapus
+        </Button>
+      ),
+    }));
+
   function handleSubmit(form: FormData) {
-    setError("");
+    const values = form as unknown as {
+      private: string;
+      public: string;
+    };
+
     user?.getIdToken().then((token) => {
       addPort(
         data.id,
         {
-          privatePort: form.get("private") as string,
-          publicPort: form.get("public") as string,
+          privatePort: values.private,
+          publicPort: values.public,
         },
         token,
       ).then((res) => {
         if (res) {
-          onClose();
+          messageApi.success("Port telah ditambahkan");
+          setOpen(false);
         } else {
-          setError("Port tidak bisa digunakan");
+          messageApi.error("Gagal menambahkan port");
         }
       });
     });
@@ -80,110 +118,65 @@ export default function PortTab({
       {contextHolder}
 
       <Card>
-        <Table>
-          <TableHeader>
-            <TableColumn key="type" width={70}>
-              Type
-            </TableColumn>
-            <TableColumn key="private">Port Private</TableColumn>
-            <TableColumn key="public">Port Publik</TableColumn>
-            <TableColumn key="action" className="flex justify-end items-center">
-              Aksi
-            </TableColumn>
-          </TableHeader>
-          <TableBody
-            items={portainerData.ports
-              .filter((p: { iP: string }) => p.iP === "0.0.0.0")
-              .map((ip: any) => ({
-                private: ip.privatePort,
-                public: ip.publicPort,
-                type: ip.type,
-              }))}
-          >
-            {(row: { private: string; public: string; type: string }) => (
-              <TableRow key={row.public}>
-                <TableCell>{row.type}</TableCell>
-                <TableCell>{row.private}</TableCell>
-                <TableCell>{row.public}</TableCell>
-                <TableCell className="flex justify-end items-center">
-                  <Button
-                    danger
-                    disabled={
-                      !data.hosting.ports.includes(row.public.toString())
-                    }
-                    type="primary"
-                    onClick={() => handleRemovePort(row.public.toString())}
-                  >
-                    Hapus
-                  </Button>
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
+        <Table
+          columns={columns}
+          dataSource={tableData}
+        />
 
         <Button
           className="w-fit ml-auto mt-5 font-semibold"
           type="default"
-          onClick={onOpen}
+          onClick={() => setOpen(true)}
         >
           Tambah Port
         </Button>
       </Card>
 
-      <Modal backdrop="blur" isOpen={isOpen} onOpenChange={onOpenChange}>
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader className="flex flex-col gap-1">
-                <h1>Menambahkan Port Publik</h1>
-              </ModalHeader>
-              <form action={handleSubmit}>
-                <ModalBody>
-                  <p className="text-xs">
-                    Port Private yang bisa digunakan adalah antara{" "}
-                    <span className="text-success">0 - 60000</span>
-                  </p>
-                  <Input
-                    isRequired
-                    required
-                    label="Port Private"
-                    max={60000}
-                    name="private"
-                    placeholder="Port Private"
-                    type="number"
-                  />
-                  <p className="text-xs">
-                    Port Public yang bisa digunakan adalah antara{" "}
-                    <span className="text-success">30000 - 60000</span>
-                  </p>
-                  <Input
-                    isRequired
-                    required
-                    errorMessage={error}
-                    isInvalid={!!error}
-                    label="Port Publik"
-                    name="public"
-                    placeholder="Port Publik"
-                    type="number"
-                  />
-                  <p className="text-xs text-danger">
-                    Dengan menambahkan port,{" "}
-                    <strong>hosting anda akan reboot</strong>
-                  </p>
-                </ModalBody>
-                <ModalFooter>
-                  <Button danger type="text" onClick={onClose}>
-                    Tutup
-                  </Button>
-                  <Button htmlType="submit" type="primary">
-                    Tambah
-                  </Button>
-                </ModalFooter>
-              </form>
-            </>
-          )}
-        </ModalContent>
+      <Modal
+        title="Menambahkan Port Publik"
+        centered
+        open={open}
+        footer={null}
+        onCancel={() => setOpen(false)}
+      >
+        <Form onFinish={handleSubmit}>
+          <p className="text-xs">
+            Port Private yang bisa digunakan adalah antara{" "}
+            <span className="text-success">0 - 60000</span>
+          </p>
+          <Form.Item name={"private"}>
+            <Input
+              max={60000}
+              placeholder="Port Private"
+              type="number"
+            />
+          </Form.Item>
+
+          <p className="text-xs">
+            Port Public yang bisa digunakan adalah antara{" "}
+            <span className="text-success">30000 - 60000</span>
+          </p>
+          <Form.Item name="public">
+            <Input
+              placeholder="Port Publik"
+              type="number"
+            />
+          </Form.Item>
+
+          <div className="flex gap-x-3 justify-end mt-5">
+            <Button danger type="text" onClick={() => setOpen(false)}>
+              Tutup
+            </Button>
+            <Button htmlType="submit" type="primary">
+              Tambah
+            </Button>
+          </div>
+        </Form>
+
+        <p className="text-xs text-danger">
+          Dengan menambahkan port,{" "}
+          <strong>hosting anda akan reboot</strong>
+        </p>
       </Modal>
     </>
   );

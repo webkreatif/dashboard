@@ -1,7 +1,6 @@
 "use client";
 
-import { Divider, Card } from "antd";
-import { Code } from "@nextui-org/code";
+import { Divider, Card, Tag } from "antd";
 import Link from "next/link";
 
 import Loading from "./loading";
@@ -22,7 +21,7 @@ export default function InformationTab({
           <>
             <p>
               IP Publik:{" "}
-              <Code className="font-semibold">{endpointData.publicURL}</Code>
+              <Tag className="font-semibold">{endpointData.publicURL}</Tag>
             </p>
             <p>
               Console Url:{" "}
@@ -37,27 +36,27 @@ export default function InformationTab({
             <Divider className="my-5" />
             <p>
               SSH:{" "}
-              <Code className="font-semibold">
+              <Tag className="font-semibold">
                 ssh user@{endpointData.publicURL} -p{" "}
                 {
                   portainerData.ports.filter(
                     (p: { privatePort: number }) => p.privatePort === 22,
                   )[0].publicPort
                 }
-              </Code>
+              </Tag>
             </p>
             <p>
-              User: <Code className="font-semibold">user</Code>
+              User: <Tag className="font-semibold">user</Tag>
             </p>
             <p>
               Port:{" "}
-              <Code className="font-semibold">
+              <Tag className="font-semibold">
                 {
                   portainerData.ports.filter(
                     (p: { privatePort: number }) => p.privatePort === 22,
                   )[0].publicPort
                 }
-              </Code>
+              </Tag>
             </p>
           </>
         ) : (

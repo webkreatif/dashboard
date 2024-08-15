@@ -1,15 +1,8 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import {
-  Table,
-  TableHeader,
-  TableColumn,
-  TableBody,
-  TableRow,
-  TableCell,
-} from "@nextui-org/table";
-import { Button, Divider } from "antd";
+
+import { Button, Divider, Table, TableProps } from "antd";
 import Link from "next/link";
 
 import { getUserProducts } from "./actions";
@@ -21,47 +14,81 @@ import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { truncateString } from "@/lib/truncateString";
+import { formatCurrency } from "@/lib/formatCurrency";
 
-const columns = [
+interface DataType {
+  key: string;
+  name: string;
+  variant: string;
+  status: string;
+  date: string;
+  action: any;
+}
+
+const columns: TableProps<DataType>['columns'] = [
   {
+    title: "Tipe Produk",
+    dataIndex: "type",
     key: "type",
-    label: "Tipe Produk",
   },
   {
+    title: "Nama Produk",
+    dataIndex: "name",
     key: "name",
-    label: "Nama Produk",
   },
   {
+    title: "Varian Produk",
+    dataIndex: "variant",
     key: "variant",
-    label: "Produk Varian",
   },
   {
+    title: "Status",
+    dataIndex: "status",
     key: "status",
-    label: "Status Produk",
   },
   {
+    title: "Tenggat Waktu",
+    dataIndex: "date",
     key: "date",
-    label: "Tenggat Waktu",
   },
   {
+    title: "Aksi",
+    dataIndex: "action",
     key: "action",
-    label: null,
   },
 ];
 
 export default function Home() {
   const [userData] = useContext(UserDataContext);
   const user = useContext(FirebaseUserContext);
-  const [userProducts, setUserProducts] = useState<
-    {
-      id: string;
-      type: string;
-      name: string;
-      variant: string;
-      status: string;
-      expiredAt: string;
-    }[]
-  >([]);
+  const [userProducts, setUserProducts] = useState<any>([]);
+
+  const tableData: DataType[] = userProducts.map((pr: {
+    type: string;
+    id: string;
+    name: string;
+    status: string;
+    variant: string;
+    expiredAt: string;
+  }) => ({
+    type: pr.type,
+    key: pr.id,
+    name: pr.name,
+    status: pr.status,
+    variant: pr.variant,
+    date: new Date(pr.expiredAt).toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+    }),
+    action: (
+      <Link href={`/detail/${pr.type.toLowerCase()}/${pr.id}`}>
+        <Button>Detail</Button>
+      </Link>
+    )
+  }));
 
   useEffect(() => {
     if (!user) return;
@@ -69,6 +96,7 @@ export default function Home() {
     user.getIdToken().then((token) => {
       getUserProducts(token).then((res) => {
         setUserProducts(res);
+        console.log(res);
       });
     });
   }, [user]);
@@ -104,10 +132,7 @@ export default function Home() {
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square font-semibold">
         <HomeCard
           href="/checkouts"
-          number={new Intl.NumberFormat("id-ID", {
-            style: "currency",
-            currency: "IDR",
-          }).format(userData.balance)}
+          number={formatCurrency(userData.balance)}
           title="Saldo"
         />
         <HomeCard
@@ -139,61 +164,7 @@ export default function Home() {
         <div>
           <section className="mt-10">
             <h2 className="font-semibold text-xl">Orderan/Produk Anda</h2>
-            <Table
-              aria-label="Ordered Products"
-              className="mt-10"
-              selectionMode="none"
-            >
-              <TableHeader columns={columns}>
-                {(column) => (
-                  <TableColumn key={column.key}>{column.label}</TableColumn>
-                )}
-              </TableHeader>
-              <TableBody
-                emptyContent={"Tidak ada produk"}
-                items={userProducts.map((pr) => ({
-                  type: pr.type,
-                  key: pr.id,
-                  name: pr.name,
-                  status: pr.status,
-                  variant: pr.variant,
-                  date: pr.expiredAt,
-                }))}
-              >
-                {(item) => (
-                  <TableRow key={item.key}>
-                    <TableCell>{item.type}</TableCell>
-                    <TableCell>{item.name}</TableCell>
-                    <TableCell>{item.variant}</TableCell>
-                    <TableCell
-                      className={`${item.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}
-                    >
-                      {item.status}
-                    </TableCell>
-                    {item.date ? (
-                      <TableCell>
-                        {new Date(item.date).toLocaleDateString("id-ID", {
-                          day: "numeric",
-                          month: "long",
-                          year: "numeric",
-                          hour: "numeric",
-                          minute: "numeric",
-                        })}
-                      </TableCell>
-                    ) : (
-                      <TableCell>-</TableCell>
-                    )}
-                    <TableCell className="flex justify-end items-center">
-                      <Link
-                        href={`/detail/${item.type.toLowerCase()}/${item.key}`}
-                      >
-                        <Button color="primary">Detail</Button>
-                      </Link>
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
+            <Table columns={columns} dataSource={tableData} className="mt-10" />
           </section>
         </div>
       </div>
