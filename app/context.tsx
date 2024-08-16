@@ -60,6 +60,8 @@ export default function Context({ children }: { children: React.ReactNode }) {
 
       if (auth) {
         onAuthStateChanged(auth, (user) => {
+          if (path.includes("/auth") || path.includes("/hosting")) return;
+
           if (!user && path !== "/login" && path !== "/register") {
             return router.push("/login");
           }

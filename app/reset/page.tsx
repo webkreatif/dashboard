@@ -62,7 +62,7 @@ export default function Page() {
                 name={"email"}
                 rules={[{ required: true, message: "Email harus diisi" }]}
               >
-                <Input name="email" placeholder="Email" />
+                <Input placeholder="Email" />
               </Form.Item>
 
               <Button className="mt-5" htmlType="submit" type="primary">
