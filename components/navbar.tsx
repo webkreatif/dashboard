@@ -27,21 +27,32 @@ export default function Navbar() {
             src="/logo-transparent.png"
             width={200}
           />
-          <h1 className=" font-semibold">WebKreatif</h1>
+          <h1 className="font-semibold">WebKreatif</h1>
         </Link>
         <Dropdown
           menu={{
-            items: popupNavbarLinks.map((link) => ({
-              label: (
-                <Link
-                  key={link.href}
-                  className="my-3 block font-semibold text-sm"
-                  href={link.href}
-                >
-                  {link.title}
-                </Link>
-              ),
-            })) as MenuProps["items"],
+            items: userData ?
+              popupNavbarLinks.map((link) => ({
+                label: (
+                  <Link
+                    key={link.href}
+                    className="my-3 block font-semibold text-sm"
+                    href={link.href}
+                  >
+                    {link.title}
+                  </Link>
+                ),
+              })) as MenuProps["items"] :
+              [{
+                label: (
+                  <Link
+                    className="my-3 block font-semibold text-sm"
+                    href={"/login"}
+                  >
+                    Masuk
+                  </Link>
+                ),
+              }] as MenuProps["items"],
           }}
           placement="bottomRight"
           trigger={["click"]}

@@ -81,7 +81,7 @@ export default function Context({ children }: { children: React.ReactNode }) {
 
       setFirebaseAuth(auth);
     }
-  }, [firebaseApp, firebaseAnalytics, firebaseAuth]);
+  }, [firebaseApp, firebaseAnalytics, firebaseAuth, path]);
 
   return (
     <FirebaseAppContext.Provider value={firebaseApp}>
