@@ -74,7 +74,11 @@ export default function Home() {
       type: pr.type,
       key: pr.id,
       name: pr.name,
-      status: pr.status,
+      status: (
+        <p className={`${pr.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}>
+          {pr.status}
+        </p>
+      ),
       variant: pr.variant,
       date: new Date(pr.expiredAt).toLocaleDateString("id-ID", {
         day: "numeric",
