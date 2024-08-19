@@ -97,7 +97,7 @@ export async function createOrder(data: {
       redirectUrl: "",
       method: "",
       message: "Captcha tidak valid",
-    }
+    };
   }
 
   const result = await res.json();
@@ -109,7 +109,7 @@ export async function createOrder(data: {
       redirectUrl: "",
       method: "",
       message: result.error,
-    }
+    };
   }
 
   return {
@@ -117,5 +117,5 @@ export async function createOrder(data: {
     checkoutId: result.checkoutId,
     redirectUrl: result.redirectUrl,
     method: result.method,
-  }
+  };
 }

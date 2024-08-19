@@ -195,8 +195,8 @@ export default function Page() {
                   field.env.map((env: any) => (
                     <Form.Item
                       key={env.name}
-                      name={["env", env.name]}
                       initialValue={env.default_value}
+                      name={["env", env.name]}
                       rules={[
                         {
                           required: true,

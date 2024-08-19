@@ -75,7 +75,9 @@ export default function Home() {
       key: pr.id,
       name: pr.name,
       status: (
-        <p className={`${pr.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}>
+        <p
+          className={`${pr.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}
+        >
           {pr.status}
         </p>
       ),
@@ -168,7 +170,11 @@ export default function Home() {
         <div>
           <section className="mt-10">
             <h2 className="font-semibold text-xl">Orderan/Produk Anda</h2>
-            <Table className="mt-10 overflow-x-auto" columns={columns} dataSource={tableData} />
+            <Table
+              className="mt-10 overflow-x-auto"
+              columns={columns}
+              dataSource={tableData}
+            />
           </section>
         </div>
       </div>

@@ -36,6 +36,7 @@ export default function Page() {
       .then(() => {
         if (searchParams.get("redirect")) {
           router.push(searchParams.get("redirect") as string);
+
           return;
         }
         router.push("/");
@@ -43,11 +44,12 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat masuk ke akun Anda",
+            "Terjadi kesalahan saat masuk ke akun Anda",
         );
-      }).finally(() => {
-        setLoading(false);
       })
+      .finally(() => {
+        setLoading(false);
+      });
   }
 
   return (
@@ -102,7 +104,12 @@ export default function Page() {
                 </Link>
               </Form.Item>
             </div>
-            <Button loading={loading} className="w-full" htmlType="submit" type="primary">
+            <Button
+              className="w-full"
+              htmlType="submit"
+              loading={loading}
+              type="primary"
+            >
               Masuk kembali
             </Button>
           </Form>
@@ -111,7 +118,10 @@ export default function Page() {
 
           <p className="text-center">
             Belum punya akun?
-            <Link className="text-primary" href={`/register?redirect=${searchParams.get("redirect")}`}>
+            <Link
+              className="text-primary"
+              href={`/register?redirect=${searchParams.get("redirect")}`}
+            >
               {" "}
               Daftar sekarang
             </Link>

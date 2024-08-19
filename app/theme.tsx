@@ -3,8 +3,13 @@
 import { ConfigProvider, theme } from "antd";
 import { useEffect, useState } from "react";
 import { FloatButton, Alert } from "antd";
-import { CustomerServiceFilled, InstagramOutlined, MailOutlined, TikTokOutlined, WhatsAppOutlined, XOutlined, YoutubeOutlined } from "@ant-design/icons";
+import {
+  CustomerServiceFilled,
+  MailOutlined,
+  WhatsAppOutlined,
+} from "@ant-design/icons";
 import { StyleProvider } from "@ant-design/cssinjs";
+
 import FooterComponent from "@/components/footer";
 
 const darkTheme = theme.getDesignToken({
@@ -32,7 +37,7 @@ export default function Theme({
 
   useEffect(() => {
     window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+    window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -61,18 +66,16 @@ export default function Theme({
         >
           <FloatButton
             href="https://wa.me/6285186654526"
-            target="_blank"
             icon={<WhatsAppOutlined />}
+            target="_blank"
           />
           <FloatButton
             href="mailto:cs@webkreatif.id"
-            target="_blank"
             icon={<MailOutlined />}
+            target="_blank"
           />
         </FloatButton.Group>
-        <section className="min-h-screen">
-          {children}
-        </section>
+        <section className="min-h-screen">{children}</section>
         <FooterComponent />
       </ConfigProvider>
     </StyleProvider>

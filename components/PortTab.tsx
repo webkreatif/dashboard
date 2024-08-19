@@ -126,7 +126,11 @@ export default function PortTab({
       {contextHolder}
 
       <Card>
-        <Table columns={columns} dataSource={tableData} className="overflow-x-auto" />
+        <Table
+          className="overflow-x-auto"
+          columns={columns}
+          dataSource={tableData}
+        />
 
         <Button
           className="w-fit ml-auto mt-5 font-semibold"

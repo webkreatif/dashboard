@@ -1,8 +1,10 @@
 "use client";
 
-import { Button, Card, Divider, Form, Input, Menu, message } from "antd";
+import { Button, Card, Divider, Form, Input, message } from "antd";
 import { useContext } from "react";
 import PhoneInput from "antd-phone-input";
+import { sendPasswordResetEmail, updateEmail } from "firebase/auth";
+import { FirebaseError } from "firebase/app";
 
 import { updateAccount } from "./actions";
 
@@ -10,9 +12,7 @@ import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { UserDataContext } from "@/stores/UserDataStore";
-import { sendPasswordResetEmail, signInWithEmailAndPassword, updateEmail } from "firebase/auth";
 import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
-import { FirebaseError } from "firebase/app";
 import { authErrorMessage } from "@/config/errorMessage";
 
 export default function Page() {
@@ -74,14 +74,16 @@ export default function Page() {
       email: string;
     };
 
-    updateEmail(firebaseUser!, data.email).then(() => {
-      messageApi.success("Email telah diubah");
-    }).catch((err: FirebaseError) => {
-      messageApi.error(
-        authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-        "Terjadi kesalahan saat mengubah email",
-      );
-    })
+    updateEmail(firebaseUser!, data.email)
+      .then(() => {
+        messageApi.success("Email telah diubah");
+      })
+      .catch((err: FirebaseError) => {
+        messageApi.error(
+          authErrorMessage[err.code as keyof typeof authErrorMessage] ||
+            "Terjadi kesalahan saat mengubah email",
+        );
+      });
   }
 
   return (
@@ -185,9 +187,12 @@ export default function Page() {
           </Form>
         </Card>
         <Card className="h-fit order-first lg:-order-first">
-          <Form initialValues={{
-            email: firebaseUser?.email!,
-          }} onFinish={changeEmail}>
+          <Form
+            initialValues={{
+              email: firebaseUser?.email!,
+            }}
+            onFinish={changeEmail}
+          >
             <Form.Item
               name="email"
               rules={[{ required: true, message: "Email harus diisi" }]}
@@ -202,11 +207,19 @@ export default function Page() {
 
           <Divider className="my-5" />
 
-          <Button type="default" className="w-full" onClick={() => {
-            sendPasswordResetEmail(firebaseAuth!, firebaseUser?.email!).then(() => {
-              messageApi.success("Email reset password telah dikirim");
-            })
-          }}>Ganti Password</Button>
+          <Button
+            className="w-full"
+            type="default"
+            onClick={() => {
+              sendPasswordResetEmail(firebaseAuth!, firebaseUser?.email!).then(
+                () => {
+                  messageApi.success("Email reset password telah dikirim");
+                },
+              );
+            }}
+          >
+            Ganti Password
+          </Button>
         </Card>
       </section>
     </main>

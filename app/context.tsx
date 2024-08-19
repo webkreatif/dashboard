@@ -81,7 +81,6 @@ export default function Context({ children }: { children: React.ReactNode }) {
         setFirebaseUser(user);
       });
     }
-
   }, [firebaseApp, firebaseAnalytics, firebaseAuth, path]);
 
   return (

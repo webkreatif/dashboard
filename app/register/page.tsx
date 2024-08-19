@@ -69,6 +69,7 @@ export default function Page() {
           if (success) {
             if (searchParams.get("redirect")) {
               router.push(searchParams.get("redirect") as string);
+
               return;
             }
             router.push("/");
@@ -82,9 +83,10 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat membuat akun Anda",
+            "Terjadi kesalahan saat membuat akun Anda",
         );
-      }).finally(() => {
+      })
+      .finally(() => {
         setLoading(false);
       });
   }
@@ -182,14 +184,22 @@ export default function Page() {
               <Input.Password placeholder="Konfirmasi Password" />
             </Form.Item>
 
-            <Button loading={loading} className="w-full" htmlType="submit" type="primary">
+            <Button
+              className="w-full"
+              htmlType="submit"
+              loading={loading}
+              type="primary"
+            >
               Buat Akun
             </Button>
           </Form>
 
           <p className="text-center mt-10">
             Sudah punya akun?
-            <Link className="text-primary" href={`/login?redirect=${searchParams.get("redirect")}`}>
+            <Link
+              className="text-primary"
+              href={`/login?redirect=${searchParams.get("redirect")}`}
+            >
               {" "}
               Masuk sekarang
             </Link>
