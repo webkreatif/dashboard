@@ -29,12 +29,18 @@ export default function Page() {
         countryCode: number;
         areaCode: string;
         phoneNumber: string;
+        isoCode: string;
+        valid: () => boolean;
       };
       address: string;
       city: string;
       state: string;
       zip: string;
     };
+
+    if (!values.phoneNumber.valid()) {
+      return messageApi.error("Nomor handphone tidak valid");
+    }
 
     registerAccount(
       {
@@ -45,7 +51,7 @@ export default function Page() {
         city: values.city,
         state: values.state,
         zip: values.zip,
-        country: "ID",
+        country: values.phoneNumber.isoCode.toUpperCase(),
       },
       user?.uid!,
     ).then((success) => {

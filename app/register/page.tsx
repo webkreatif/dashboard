@@ -3,10 +3,10 @@
 import { Card, Form, Input, Button, Divider, message } from "antd";
 import Image from "next/image";
 import Link from "next/link";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import PhoneInput from "antd-phone-input";
 
 import { registerAccount } from "./actions";
@@ -17,7 +17,9 @@ import { authErrorMessage } from "@/config/errorMessage";
 export default function Page() {
   const router = useRouter();
   const [messageApi, contextHolder] = message.useMessage();
+  const searchParams = useSearchParams();
   const firebaseAuth = useContext(FirebaseAuthContext);
+  const [loading, setLoading] = useState(false);
 
   function register(v: FormData) {
     const values = v as unknown as {
@@ -27,6 +29,8 @@ export default function Page() {
         countryCode: number;
         areaCode: string;
         phoneNumber: string;
+        isoCode: string;
+        valid: () => boolean;
       };
       address: string;
       city: string;
@@ -38,12 +42,15 @@ export default function Page() {
       confirmPassword: string;
     };
 
-    if (values.password !== values.confirmPassword) {
-      messageApi.error("Konfirmasi password tidak cocok");
-
-      return;
+    if (!values.phoneNumber.valid()) {
+      return messageApi.error("Nomor handphone tidak valid");
     }
 
+    if (values.password !== values.confirmPassword) {
+      return messageApi.error("Konfirmasi password tidak cocok");
+    }
+
+    setLoading(true);
     createUserWithEmailAndPassword(firebaseAuth!, values.email, values.password)
       .then((res) => {
         registerAccount(
@@ -55,11 +62,15 @@ export default function Page() {
             city: values.city,
             state: values.state,
             zip: values.zip,
-            country: "ID",
+            country: values.phoneNumber.isoCode.toUpperCase(),
           },
           res.user.uid,
         ).then((success) => {
           if (success) {
+            if (searchParams.get("redirect")) {
+              router.push(searchParams.get("redirect") as string);
+              return;
+            }
             router.push("/");
           } else {
             messageApi.error(
@@ -71,8 +82,10 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-            "Terjadi kesalahan saat membuat akun Anda",
+          "Terjadi kesalahan saat membuat akun Anda",
         );
+      }).finally(() => {
+        setLoading(false);
       });
   }
 
@@ -169,14 +182,14 @@ export default function Page() {
               <Input.Password placeholder="Konfirmasi Password" />
             </Form.Item>
 
-            <Button className="w-full" htmlType="submit" type="primary">
+            <Button loading={loading} className="w-full" htmlType="submit" type="primary">
               Buat Akun
             </Button>
           </Form>
 
           <p className="text-center mt-10">
             Sudah punya akun?
-            <Link className="text-primary" href="/login">
+            <Link className="text-primary" href={`/login?redirect=${searchParams.get("redirect")}`}>
               {" "}
               Masuk sekarang
             </Link>

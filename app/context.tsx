@@ -58,29 +58,30 @@ export default function Context({ children }: { children: React.ReactNode }) {
             : [indexedDBLocalPersistence, browserLocalPersistence],
       });
 
-      if (auth) {
-        onAuthStateChanged(auth, (user) => {
-          if (path.includes("/auth") || path.includes("/hosting")) return;
-
-          if (!user && path !== "/login" && path !== "/register") {
-            return router.push("/login");
-          }
-
-          user?.getIdToken().then((token) => {
-            fetchUserData(token).then((data) => {
-              if (!data) {
-                return router.push("/register/information");
-              }
-
-              setUserData(data);
-            });
-          });
-          setFirebaseUser(user);
-        });
-      }
-
       setFirebaseAuth(auth);
     }
+
+    if (firebaseAuth) {
+      onAuthStateChanged(firebaseAuth, (user) => {
+        if (path.includes("/auth") || path.split("/")[1] === "hosting") return;
+
+        if (!user && path !== "/login" && path !== "/register") {
+          return router.push(`/login?redirect=${path}`);
+        }
+
+        user?.getIdToken().then((token) => {
+          fetchUserData(token).then((data) => {
+            if (!data) {
+              return router.push("/register/information");
+            }
+
+            setUserData(data);
+          });
+        });
+        setFirebaseUser(user);
+      });
+    }
+
   }, [firebaseApp, firebaseAnalytics, firebaseAuth, path]);
 
   return (

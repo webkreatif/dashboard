@@ -3,18 +3,20 @@
 import { Card, Checkbox, Form, Input, Button, Divider, message } from "antd";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { signInWithEmailAndPassword, setPersistence } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { authErrorMessage } from "@/config/errorMessage";
 
 export default function Page() {
   const [messageApi, contextHolder] = message.useMessage();
+  const searchParams = useSearchParams();
   const router = useRouter();
   const auth = useContext(FirebaseAuthContext);
+  const [loading, setLoading] = useState(false);
 
   function login(v: FormData) {
     const values = v as unknown as {
@@ -29,16 +31,23 @@ export default function Page() {
       });
     }
 
+    setLoading(true);
     signInWithEmailAndPassword(auth!, values.email, values.password)
       .then(() => {
+        if (searchParams.get("redirect")) {
+          router.push(searchParams.get("redirect") as string);
+          return;
+        }
         router.push("/");
       })
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-            "Terjadi kesalahan saat masuk ke akun Anda",
+          "Terjadi kesalahan saat masuk ke akun Anda",
         );
-      });
+      }).finally(() => {
+        setLoading(false);
+      })
   }
 
   return (
@@ -93,7 +102,7 @@ export default function Page() {
                 </Link>
               </Form.Item>
             </div>
-            <Button className="w-full" htmlType="submit" type="primary">
+            <Button loading={loading} className="w-full" htmlType="submit" type="primary">
               Masuk kembali
             </Button>
           </Form>
@@ -102,7 +111,7 @@ export default function Page() {
 
           <p className="text-center">
             Belum punya akun?
-            <Link className="text-primary" href="/register">
+            <Link className="text-primary" href={`/register?redirect=${searchParams.get("redirect")}`}>
               {" "}
               Daftar sekarang
             </Link>
