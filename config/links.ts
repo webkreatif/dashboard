@@ -4,10 +4,6 @@ export const popupNavbarLinks = [
     href: "/user-detail",
   },
   {
-    title: "Ganti Password",
-    href: "/ganti-password",
-  },
-  {
     title: "Logout",
     href: "/logout",
   },
