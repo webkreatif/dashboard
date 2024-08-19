@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, Divider, Form, Input, message } from "antd";
+import { Button, Card, Divider, Form, Input, Menu, message } from "antd";
 import { useContext } from "react";
 import PhoneInput from "antd-phone-input";
 
@@ -10,11 +10,16 @@ import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { UserDataContext } from "@/stores/UserDataStore";
+import { sendPasswordResetEmail, signInWithEmailAndPassword, updateEmail } from "firebase/auth";
+import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
+import { FirebaseError } from "firebase/app";
+import { authErrorMessage } from "@/config/errorMessage";
 
 export default function Page() {
   const [userData] = useContext(UserDataContext);
   const firebaseUser = useContext(FirebaseUserContext);
   const [messageApi, contextHolder] = message.useMessage();
+  const firebaseAuth = useContext(FirebaseAuthContext);
 
   if (!userData) {
     return <Loading />;
@@ -28,12 +33,18 @@ export default function Page() {
         countryCode: number;
         areaCode: string;
         phoneNumber: string;
+        isoCode: string;
+        valid: () => boolean;
       };
       city: string;
       province: string;
       postalCode: string;
       street: string;
     };
+
+    if (!data.phoneNumber.valid()) {
+      return messageApi.error("Nomor handphone tidak valid");
+    }
 
     firebaseUser?.getIdToken().then((token) => {
       updateAccount(
@@ -45,7 +56,7 @@ export default function Page() {
           city: data.city,
           state: data.province,
           zip: data.postalCode,
-          country: "ID",
+          country: data.phoneNumber.isoCode.toUpperCase(),
         },
         token,
       ).then((success) => {
@@ -56,6 +67,21 @@ export default function Page() {
         }
       });
     });
+  }
+
+  function changeEmail(e: FormData) {
+    const data = e as unknown as {
+      email: string;
+    };
+
+    updateEmail(firebaseUser!, data.email).then(() => {
+      messageApi.success("Email telah diubah");
+    }).catch((err: FirebaseError) => {
+      messageApi.error(
+        authErrorMessage[err.code as keyof typeof authErrorMessage] ||
+        "Terjadi kesalahan saat mengubah email",
+      );
+    })
   }
 
   return (
@@ -157,6 +183,30 @@ export default function Page() {
               Simpan
             </Button>
           </Form>
+        </Card>
+        <Card className="h-fit order-first lg:-order-first">
+          <Form initialValues={{
+            email: firebaseUser?.email!,
+          }} onFinish={changeEmail}>
+            <Form.Item
+              name="email"
+              rules={[{ required: true, message: "Email harus diisi" }]}
+            >
+              <Input placeholder="Email" type="email" />
+            </Form.Item>
+
+            <Button className="w-full" htmlType="submit" type="primary">
+              Ubah Email
+            </Button>
+          </Form>
+
+          <Divider className="my-5" />
+
+          <Button type="default" className="w-full" onClick={() => {
+            sendPasswordResetEmail(firebaseAuth!, firebaseUser?.email!).then(() => {
+              messageApi.success("Email reset password telah dikirim");
+            })
+          }}>Ganti Password</Button>
         </Card>
       </section>
     </main>
