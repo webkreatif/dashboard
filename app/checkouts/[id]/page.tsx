@@ -147,7 +147,7 @@ export default function Home() {
         const a = document.createElement("a");
 
         a.href = canvas.toDataURL("image/png");
-        a.download = `invoice-${checkoutData.id}.png`;
+        a.download = `invoice-${checkoutData.checkout.id}.png`;
         a.click();
       },
     );
@@ -166,7 +166,7 @@ export default function Home() {
       {checkoutData ? (
         <section className="grid lg:grid-cols-4 gap-3">
           <Card
-            className="md:col-span-3 order-last lg:-order-last"
+            className="md:col-span-3 order-last lg:-order-last overflow-x-auto"
             extra={
               <Link
                 href={checkoutData.transaction.checkout_url}
