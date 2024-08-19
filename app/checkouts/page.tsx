@@ -72,13 +72,12 @@ export default function Home() {
     }),
     status: (
       <p
-        className={`${
-          item.status.toLowerCase() === "paid"
-            ? "text-success"
-            : item.status.toLowerCase() === "pending"
-              ? ""
-              : "text-danger"
-        }`}
+        className={`${item.status.toLowerCase() === "paid"
+          ? "text-success"
+          : item.status.toLowerCase() === "pending"
+            ? ""
+            : "text-danger"
+          }`}
       >
         {item.status}
       </p>
@@ -98,7 +97,7 @@ export default function Home() {
 
       <Breadcrumb />
 
-      <Table className="mt-5" columns={columns} dataSource={tableData} />
+      <Table className="mt-5 overflow-x-auto" columns={columns} dataSource={tableData} />
     </main>
   );
 }
