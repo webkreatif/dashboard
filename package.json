@@ -19,7 +19,6 @@
 		"@nextui-org/theme": "2.2.9",
 		"@react-aria/ssr": "^3.9.2",
 		"@react-aria/visually-hidden": "^3.8.10",
-		"@webkreatif/directus-manager": "^0.0.5",
 		"antd": "^5.20.0",
 		"antd-phone-input": "^0.3.9",
 		"autoprefixer": "10.4.20",
