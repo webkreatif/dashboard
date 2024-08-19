@@ -3,8 +3,9 @@
 import { ConfigProvider, theme } from "antd";
 import { useEffect, useState } from "react";
 import { FloatButton, Alert } from "antd";
-import { CustomerServiceFilled, MailOutlined, WhatsAppOutlined } from "@ant-design/icons";
+import { CustomerServiceFilled, InstagramOutlined, MailOutlined, TikTokOutlined, WhatsAppOutlined, XOutlined, YoutubeOutlined } from "@ant-design/icons";
 import { StyleProvider } from "@ant-design/cssinjs";
+import FooterComponent from "@/components/footer";
 
 const darkTheme = theme.getDesignToken({
   algorithm: theme.darkAlgorithm,
@@ -69,7 +70,10 @@ export default function Theme({
             icon={<MailOutlined />}
           />
         </FloatButton.Group>
-        {children}
+        <section className="min-h-screen">
+          {children}
+        </section>
+        <FooterComponent />
       </ConfigProvider>
     </StyleProvider>
   );
