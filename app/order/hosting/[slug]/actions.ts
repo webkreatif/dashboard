@@ -64,9 +64,11 @@ export async function createOrder(data: {
   method: string;
   duration: number;
 }): Promise<{
+  success: boolean;
   checkoutId: string;
   redirectUrl: string;
   method: string;
+  message?: string;
 } | null> {
   const res = await fetch(
     process.env.BASE_API_URL + `/checkout/hosting/create/${data.slug}`,
@@ -89,10 +91,31 @@ export async function createOrder(data: {
   );
 
   if (res.status === 403) {
-    return null;
+    return {
+      success: false,
+      checkoutId: "",
+      redirectUrl: "",
+      method: "",
+      message: "Captcha tidak valid",
+    }
   }
 
   const result = await res.json();
 
-  return result.data;
+  if (!res.ok) {
+    return {
+      success: false,
+      checkoutId: "",
+      redirectUrl: "",
+      method: "",
+      message: result.error,
+    }
+  }
+
+  return {
+    success: true,
+    checkoutId: result.checkoutId,
+    redirectUrl: result.redirectUrl,
+    method: result.method,
+  }
 }

@@ -119,7 +119,7 @@ export default function Page() {
         method: values.paymentMethod,
         duration: parseInt(values.duration),
       }).then((res) => {
-        if (!res) return messageApi.error("Gagal membuat order");
+        if (!res?.success) return messageApi.error(res?.message);
         router.push(res.redirectUrl);
       });
     });
@@ -196,6 +196,7 @@ export default function Page() {
                     <Form.Item
                       key={env.name}
                       name={["env", env.name]}
+                      initialValue={env.default_value}
                       rules={[
                         {
                           required: true,
@@ -206,7 +207,6 @@ export default function Page() {
                       <Input
                         addonBefore={env.description}
                         className=""
-                        defaultValue={env.default_value}
                         placeholder={env.name}
                       />
                     </Form.Item>
