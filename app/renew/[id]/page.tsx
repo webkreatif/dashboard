@@ -11,7 +11,7 @@ import { getDetail, renew } from "./actions";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import { getGross, getPaymentMethod } from "@/app/order/hosting/[slug]/actions";
+import { getGross, getPaymentMethod, getVariantData } from "@/app/order/hosting/[slug]/actions";
 import { turnstileSiteKey } from "@/config/turnstile";
 import { formatCurrency } from "@/lib/formatCurrency";
 
@@ -23,6 +23,7 @@ export default function Page() {
   const { id } = useParams() as { id: string };
   const [data, setData] = useState<any>(null);
   const [paymentMethods, setPaymentMethods] = useState<any[]>();
+  const [variantData, setVariantData] = useState<any>();
 
   const [price, setPrice] = useState<{
     tax: number;
@@ -35,6 +36,10 @@ export default function Page() {
     user?.getIdToken().then((token) => {
       getDetail(id, token).then((res) => {
         setData(res);
+        getVariantData(res.variant).then((variantRes) => {
+          console.log(variantRes);
+          setVariantData(variantRes);
+        })
       });
 
       getPaymentMethod(token).then((res) => {
@@ -64,9 +69,7 @@ export default function Page() {
 
     user?.getIdToken().then((token) => {
       getGross(
-        data.checkouts.filter(
-          (cOut: { productId: string }) => cOut.productId === id,
-        )[0].price,
+        variantData.price_per_day,
         parseInt(values?.duration!),
         values.paymentMethod,
         token,
@@ -114,7 +117,7 @@ export default function Page() {
 
       <Divider className="my-5" />
 
-      {data ? (
+      {data && variantData ? (
         <Form
           className="grid md:grid-cols-3 lg:grid-cols-4 gap-5"
           onFinish={makeRenew}
@@ -219,11 +222,7 @@ export default function Page() {
             <div className="space-y-2">
               <p>
                 Harga:{" "}
-                {formatCurrency(
-                  data.checkouts.filter(
-                    (cOut: { productId: string }) => cOut.productId === id,
-                  )[0].price,
-                )}{" "}
+                {formatCurrency(variantData.price_per_day)}{" "}
                 / Hari
               </p>
               <p>Pajak: {formatCurrency(price.tax)}</p>
