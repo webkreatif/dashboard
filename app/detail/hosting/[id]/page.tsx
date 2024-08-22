@@ -131,6 +131,13 @@ export default function Page() {
               >
                 Reboot
               </Button>
+              <Button
+                danger
+                disabled={disabled}
+                onClick={() => action("reinstall")}
+              >
+                Reinstall
+              </Button>
             </Flex>
 
             <Tabs
