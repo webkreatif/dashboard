@@ -80,11 +80,11 @@ export default function FooterComponent() {
           items: [
             {
               title: "Kebijakan Privasi",
-              url: "/privacy-policy",
+              url: "https://www.webkreatif.id/privacy-policy",
             },
             {
               title: "Syarat dan Ketentuan",
-              url: "/tos",
+              url: "https://www.webkreatif.id/tos",
             },
           ],
         },
