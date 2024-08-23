@@ -36,11 +36,6 @@ const columns: TableProps<DataType>["columns"] = [
     key: "name",
   },
   {
-    title: "Varian Produk",
-    dataIndex: "variant",
-    key: "variant",
-  },
-  {
     title: "Status",
     dataIndex: "status",
     key: "status",
@@ -68,7 +63,6 @@ export default function Home() {
       id: string;
       name: string;
       status: string;
-      variant: string;
       expiredAt: string;
     }) => ({
       type: pr.type,
@@ -81,7 +75,6 @@ export default function Home() {
           {pr.status}
         </p>
       ),
-      variant: pr.variant,
       date: new Date(pr.expiredAt).toLocaleDateString("id-ID", {
         day: "numeric",
         month: "long",

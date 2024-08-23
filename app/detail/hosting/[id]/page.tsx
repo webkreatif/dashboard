@@ -69,7 +69,6 @@ export default function Page() {
             <div className="flex flex-wrap justify-between gap-5">
               <div>
                 <h1 className="text-2xl font-semibold">{data.name}</h1>
-                <p className="text-xs mt-2">{data.variant}</p>
               </div>
               <div>
                 <Link href={`/renew/${data.id}`}>

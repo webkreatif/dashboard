@@ -37,7 +37,6 @@ export default function Page() {
       getDetail(id, token).then((res) => {
         setData(res);
         getVariantData(res.variant).then((variantRes) => {
-          console.log(variantRes);
           setVariantData(variantRes);
         })
       });
