@@ -6,7 +6,8 @@ export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
   name: "WebKreatif - Dashboard",
-  description: "Hosting Nodejs, Hosting Python, Hosting Murah Indonesia, Hosting mulai dari seribu rupiah",
+  description:
+    "Hosting Nodejs, Hosting Python, Hosting Murah Indonesia, Hosting mulai dari seribu rupiah",
 };
 
 export const assetsHost = dev

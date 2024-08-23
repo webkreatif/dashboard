@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-  keywords: ["webkreatif", "dashboard", "hosting", "nodejs", "python"]
+  keywords: ["webkreatif", "dashboard", "hosting", "nodejs", "python"],
 };
 
 export const viewport: Viewport = {

@@ -11,7 +11,11 @@ import { getDetail, renew } from "./actions";
 import Loading from "@/components/loading";
 import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import { getGross, getPaymentMethod, getVariantData } from "@/app/order/hosting/[slug]/actions";
+import {
+  getGross,
+  getPaymentMethod,
+  getVariantData,
+} from "@/app/order/hosting/[slug]/actions";
 import { turnstileSiteKey } from "@/config/turnstile";
 import { formatCurrency } from "@/lib/formatCurrency";
 
@@ -38,7 +42,7 @@ export default function Page() {
         setData(res);
         getVariantData(res.variant).then((variantRes) => {
           setVariantData(variantRes);
-        })
+        });
       });
 
       getPaymentMethod(token).then((res) => {
@@ -219,11 +223,7 @@ export default function Page() {
             </div>
             <Divider className="my-5" />
             <div className="space-y-2">
-              <p>
-                Harga:{" "}
-                {formatCurrency(variantData.price_per_day)}{" "}
-                / Hari
-              </p>
+              <p>Harga: {formatCurrency(variantData.price_per_day)} / Hari</p>
               <p>Pajak: {formatCurrency(price.tax)}</p>
               <p className="font-semibold">
                 Durasi perpanjangan: {hostingDuration} Hari

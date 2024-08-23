@@ -280,7 +280,10 @@ export default function Page() {
                   </Button>
                   <p className="text-xs">
                     Dengan mengorder anda menyetujui{" "}
-                    <Link className="text-blue-500" href="https://www.webkreatif.id/tos">
+                    <Link
+                      className="text-blue-500"
+                      href="https://www.webkreatif.id/tos"
+                    >
                       Syarat dan Ketentuan
                     </Link>{" "}
                     yang berlaku*
