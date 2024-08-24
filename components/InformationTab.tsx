@@ -1,29 +1,34 @@
 "use client";
 
-import { Divider, Card, Tag } from "antd";
-import Link from "next/link";
+import { Card } from "antd";
 import Markdown from "react-markdown";
-
-import Loading from "./loading";
 import { useEffect, useState } from "react";
-import { getDetail } from "@/app/detail/hosting/[id]/actions";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 
+import Loading from "./loading";
+
+import { getDetail } from "@/app/detail/hosting/[id]/actions";
+
 function getNestedValue(obj: any, path: string) {
-  return path.split('.').reduce((acc, key) => {
+  return path.split(".").reduce((acc, key) => {
     const filterMatch = key.match(/^(\w+)\[(\d+)\]$/);
+
     if (filterMatch) {
       const arrayKey = filterMatch[1]; // e.g., 'disc'
       const filterValue = parseInt(filterMatch[2], 10); // e.g., '500'
+
       if (Array.isArray(acc[arrayKey])) {
-        const found = acc[arrayKey].find(item => Number(item.privatePort) === Number(filterValue));
-        return found ? found.publicPort : '';
+        const found = acc[arrayKey].find(
+          (item) => Number(item.privatePort) === Number(filterValue),
+        );
+
+        return found ? found.publicPort : "";
       } else {
-        return '';
+        return "";
       }
     } else {
-      return acc && acc[key] !== undefined ? acc[key] : '';
+      return acc && acc[key] !== undefined ? acc[key] : "";
     }
   }, obj);
 }
@@ -39,29 +44,37 @@ export default function InformationTab({
 }) {
   const [content, setContent] = useState<any | null>(null);
 
-  if (!data || !endpointData || !portainerData) {
-    return <Loading fullScreen={true} />;
-  }
-
-  const informationData = portainerData && endpointData && portainerData.state !== "exited" ?
-    {
-      publicURL: endpointData.publicURL,
-      port: portainerData.ports,
-    } : null;
+  const informationData =
+    portainerData && endpointData && portainerData.state !== "exited"
+      ? {
+          publicURL: endpointData.publicURL,
+          port: portainerData.ports,
+        }
+      : null;
 
   useEffect(() => {
+    if (!data) return;
     getDetail(data.variant).then((res) => {
       setContent(res.content);
     });
-  }, [data])
+  }, [data]);
+
+  if (!data || !endpointData || !portainerData) {
+    return <Loading fullScreen={true} />;
+  }
 
   return (
     <section className="grid md:grid-cols-3 gap-5 relative">
       <Card className="md:col-span-2 *:font-semibold space-y-5">
         {informationData && content ? (
           <>
-            <Markdown remarkPlugins={[remarkGfm, remarkHtml]} className="text-balance">
-              {content.replace(/{([^}]+)}/g, (_: any, path: string) => getNestedValue(informationData, path))}
+            <Markdown
+              className="text-balance"
+              remarkPlugins={[remarkGfm, remarkHtml]}
+            >
+              {content.replace(/{([^}]+)}/g, (_: any, path: string) =>
+                getNestedValue(informationData, path),
+              )}
             </Markdown>
             {/* <p>
               IP Publik:{" "}

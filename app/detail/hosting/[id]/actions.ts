@@ -22,10 +22,10 @@ export async function getContainerStats(
 ) {
   const res = await fetch(
     process.env.BASE_API_URL +
-    "/detail/hosting/stats/" +
-    id +
-    "/" +
-    containerId,
+      "/detail/hosting/stats/" +
+      id +
+      "/" +
+      containerId,
     {
       method: "GET",
       headers: {
@@ -116,7 +116,8 @@ export async function stackActions(
 }
 
 export async function getDetail(id: string) {
-  const res = await fetch(process.env.BASE_API_URL + "/products/hosting/variant/id/" + id,
+  const res = await fetch(
+    process.env.BASE_API_URL + "/products/hosting/variant/id/" + id,
     {
       method: "GET",
       headers: {
