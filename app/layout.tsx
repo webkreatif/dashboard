@@ -8,7 +8,6 @@ import Context from "./context";
 import Theme from "./theme";
 
 import { siteConfig } from "@/config/site";
-import Head from "next/head";
 
 const rubik = Rubik({
   weight: "400",
@@ -41,20 +40,6 @@ export default function RootLayout({
 }) {
   return (
     <html suppressHydrationWarning lang="en">
-      <Head>
-        <script async src={"https://www.googletagmanager.com/gtag/js?id=AW-16684088995"} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-
-                gtag('config', 'AW-16684088995');
-              `,
-          }}
-        />
-      </Head>
       <body
         className={clsx(
           "min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-foreground light:selection:text-background",
