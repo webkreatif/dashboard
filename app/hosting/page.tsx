@@ -48,35 +48,33 @@ export default function Page() {
                 <Card
                   key={item.id}
                   hoverable
-                  className="w-full aspect-auto border-primary flex-col justify-center items-center"
+                  className="w-full aspect-auto border-primary flex-col justify-between"
                   style={{ borderColor: item.theme_color }}
+                  cover={
+                    <div className="px-6 pt-6">
+                      <Image
+                        priority
+                        alt={item.title}
+                        className="object-cover"
+                        height={1000}
+                        src={`${assetsHost}/${item.image}`}
+                        width={1000}
+                      />
+                    </div>
+                  }
                 >
-                  <div className="h-full flex items-center">
-                    <Image
-                      priority
-                      alt={item.title}
-                      className="object-cover"
-                      height={1000}
-                      src={`${assetsHost}/${item.image}`}
-                      width={1000}
-                    />
-                  </div>
-                  <div>
-                    <h1 className="font-semibold mt-5 md:text-lg">
-                      {item.title}
-                    </h1>
-                    <p className="mt-2 text-xs lg:text-sm">
+                  <Card.Meta title={item.title} description={
+                    <div className="grid gap-y-4">
                       Variasi: {item.variant.length}
-                    </p>
-
-                    <Button
-                      className="font-semibold text-lg w-full mt-3"
-                      disabled={item.status === "archived"}
-                      style={{ backgroundColor: item.theme_color }}
-                    >
-                      {item.status === "archived" ? "Produk Kosong" : "Beli"}
-                    </Button>
-                  </div>
+                      <Button
+                        className="font-semibold text-lg w-full hover:text-foreground hover:border-foreground"
+                        disabled={item.status === "archived"}
+                        style={{ backgroundColor: item.theme_color }}
+                      >
+                        {item.status === "archived" ? "Produk Kosong" : "Beli"}
+                      </Button>
+                    </div>
+                  } />
                 </Card>
               </Link>
             ))
