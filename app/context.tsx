@@ -16,6 +16,7 @@ import {
 import { usePathname, useRouter } from "next/navigation";
 
 import { fetchUserData } from "./actions";
+import { getApiAvailable } from "./contextAction";
 
 import { firebaseConfig } from "@/config/firebase";
 import { FirebaseAnalyticsContext } from "@/stores/FirebaseAnalyticsStore";
@@ -23,7 +24,6 @@ import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { UserDataContext } from "@/stores/UserDataStore";
 import { FirebaseAppContext } from "@/stores/FirebaseAppStores";
-import { getApiAvailable } from "./contextAction";
 
 export default function Context({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -40,8 +40,8 @@ export default function Context({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     getApiAvailable().then((res) => {
       setAvailable(res);
-      router.push("/maintenance")
-    })
+      router.push("/maintenance");
+    });
 
     if (!firebaseApp) {
       const app = initializeApp(firebaseConfig);

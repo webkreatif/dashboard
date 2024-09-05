@@ -10,22 +10,26 @@ import {
 } from "@ant-design/icons";
 import "rc-footer/assets/index.css";
 import { useEffect, useState } from "react";
+
 import { getStatus } from "./footerAction";
 
 export default function FooterComponent() {
-  const [data, setData] = useState<boolean>()
+  const [data, setData] = useState<boolean>();
 
   useEffect(() => {
     getStatus().then((res) => {
-      setData(res)
-    })
-  }, [])
+      setData(res);
+    });
+  }, []);
 
   return (
     <Footer
       bottom={
         <div>
-          Copyright © ${new Date().getFullYear()} WebKreatif | <span className={`${data ? "text-success" : "text-warning"}`}>Status service {data ? "normal" : "partial outage"}</span>
+          Copyright © ${new Date().getFullYear()} WebKreatif |{" "}
+          <span className={`${data ? "text-success" : "text-warning"}`}>
+            Status service {data ? "normal" : "partial outage"}
+          </span>
         </div>
       }
       className="mt-32"

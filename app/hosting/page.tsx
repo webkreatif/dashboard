@@ -49,7 +49,6 @@ export default function Page() {
                   key={item.id}
                   hoverable
                   className="w-full aspect-auto border-primary flex-col justify-between"
-                  style={{ borderColor: item.theme_color }}
                   cover={
                     <div className="px-6 pt-6">
                       <Image
@@ -62,19 +61,25 @@ export default function Page() {
                       />
                     </div>
                   }
+                  style={{ borderColor: item.theme_color }}
                 >
-                  <Card.Meta title={item.title} description={
-                    <div className="grid gap-y-4">
-                      Variasi: {item.variant.length}
-                      <Button
-                        className="font-semibold text-lg w-full hover:text-foreground hover:border-foreground"
-                        disabled={item.status === "archived"}
-                        style={{ backgroundColor: item.theme_color }}
-                      >
-                        {item.status === "archived" ? "Produk Kosong" : "Beli"}
-                      </Button>
-                    </div>
-                  } />
+                  <Card.Meta
+                    description={
+                      <div className="grid gap-y-4">
+                        Variasi: {item.variant.length}
+                        <Button
+                          className="font-semibold text-lg w-full hover:text-foreground hover:border-foreground"
+                          disabled={item.status === "archived"}
+                          style={{ backgroundColor: item.theme_color }}
+                        >
+                          {item.status === "archived"
+                            ? "Produk Kosong"
+                            : "Beli"}
+                        </Button>
+                      </div>
+                    }
+                    title={item.title}
+                  />
                 </Card>
               </Link>
             ))
