@@ -40,7 +40,7 @@ export default function Context({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     getApiAvailable().then((res) => {
       setAvailable(res);
-      router.push("/maintenance");
+      if (!res) return router.push("/maintenance");
     });
 
     if (!firebaseApp) {
