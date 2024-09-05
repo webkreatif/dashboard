@@ -23,6 +23,7 @@ import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { UserDataContext } from "@/stores/UserDataStore";
 import { FirebaseAppContext } from "@/stores/FirebaseAppStores";
+import { getApiAvailable } from "./contextAction";
 
 export default function Context({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -34,8 +35,14 @@ export default function Context({ children }: { children: React.ReactNode }) {
   const [firebaseAuth, setFirebaseAuth] = useState<Auth | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [userData, setUserData] = useState<Map<string, any> | null>(null);
+  const [available, setAvailable] = useState<boolean>(false);
 
   useEffect(() => {
+    getApiAvailable().then((res) => {
+      setAvailable(res);
+      router.push("/maintenance")
+    })
+
     if (!firebaseApp) {
       const app = initializeApp(firebaseConfig);
 
@@ -44,6 +51,8 @@ export default function Context({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!available) return;
+
     if (firebaseApp && !firebaseAnalytics) {
       const analytics = getAnalytics(firebaseApp);
 
@@ -81,7 +90,7 @@ export default function Context({ children }: { children: React.ReactNode }) {
         setFirebaseUser(user);
       });
     }
-  }, [firebaseApp, firebaseAnalytics, firebaseAuth, path]);
+  }, [firebaseApp, firebaseAnalytics, firebaseAuth, path, available]);
 
   return (
     <FirebaseAppContext.Provider value={firebaseApp}>
