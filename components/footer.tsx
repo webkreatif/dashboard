@@ -26,7 +26,7 @@ export default function FooterComponent() {
     <Footer
       bottom={
         <div>
-          Copyright © ${new Date().getFullYear()} WebKreatif |{" "}
+          Copyright © {new Date().getFullYear()} WebKreatif |{" "}
           <span className={`${data ? "text-success" : "text-warning"}`}>
             Status service {data ? "normal" : "partial outage"}
           </span>
