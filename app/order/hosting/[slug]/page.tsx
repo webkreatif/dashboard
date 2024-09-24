@@ -16,7 +16,6 @@ import {
 
 import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import Navbar from "@/components/navbar";
 import { turnstileSiteKey } from "@/config/turnstile";
 import { formatCurrency } from "@/lib/formatCurrency";
 
@@ -126,12 +125,8 @@ export default function Page() {
   }
 
   return (
-    <main className="py-10">
+    <main className="">
       {contextHolder}
-
-      <Navbar />
-
-      <Divider className="my-5" />
 
       <section>
         {field ? (

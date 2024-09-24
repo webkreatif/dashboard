@@ -113,12 +113,8 @@ export default function Page() {
   }
 
   return (
-    <main className="py-10 text-foreground">
+    <main className="text-foreground">
       {contextHolder}
-
-      <Navbar />
-
-      <Divider className="my-5" />
 
       {data && variantData ? (
         <Form

@@ -22,11 +22,7 @@ export default function Page() {
   }, []);
 
   return (
-    <main className="py-10">
-      <Navbar />
-
-      <Divider className="my-5" />
-
+    <main className="">
       <Input.Search
         placeholder="Cari produk"
         size="large"

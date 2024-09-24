@@ -72,13 +72,12 @@ export default function Home() {
     }),
     status: (
       <p
-        className={`${
-          item.status.toLowerCase() === "paid"
-            ? "text-success"
-            : item.status.toLowerCase() === "pending"
-              ? ""
-              : "text-danger"
-        }`}
+        className={`${item.status.toLowerCase() === "paid"
+          ? "text-success"
+          : item.status.toLowerCase() === "pending"
+            ? ""
+            : "text-danger"
+          }`}
       >
         {item.status}
       </p>
@@ -91,11 +90,7 @@ export default function Home() {
   }));
 
   return (
-    <main className="py-10 text-foreground">
-      <Navbar />
-
-      <Divider className="my-5" />
-
+    <main className="text-foreground">
       <Breadcrumb />
 
       <Table

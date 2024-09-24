@@ -154,11 +154,7 @@ export default function Home() {
   }
 
   return (
-    <main className="py-10 text-foreground">
-      <Navbar />
-
-      <Divider className="my-5" />
-
+    <main className="text-foreground">
       <Breadcrumb />
 
       <br className="my-5" />

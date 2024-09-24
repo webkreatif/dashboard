@@ -27,22 +27,14 @@ export default function Page() {
 
   if (!data) {
     return (
-      <main className="py-10">
-        <Navbar />
-
-        <Divider className="my-5" />
-
+      <main className="">
         <Loading fullScreen={false} />
       </main>
     );
   }
 
   return (
-    <main className="py-10">
-      <Navbar />
-
-      <Divider className="my-5" />
-
+    <main className="">
       <Breadcrumb />
 
       <section className="mt-5">

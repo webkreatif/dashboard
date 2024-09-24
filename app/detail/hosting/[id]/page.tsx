@@ -58,11 +58,7 @@ export default function Page() {
   }
 
   return (
-    <main className="py-10 text-foreground">
-      <Navbar />
-
-      <Divider className="my-5" />
-
+    <main className="text-foreground">
       <section className="">
         {data ? (
           <>

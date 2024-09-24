@@ -81,18 +81,14 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-            "Terjadi kesalahan saat mengubah email",
+          "Terjadi kesalahan saat mengubah email",
         );
       });
   }
 
   return (
-    <main className="py-10 text-foreground">
+    <main className="text-foreground">
       {contextHolder}
-
-      <Navbar />
-
-      <Divider className="my-5" />
 
       <section className="grid md:grid-cols-4 gap-5">
         <Card className="col-span-3" title="Detail User">
