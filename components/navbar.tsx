@@ -15,46 +15,33 @@ export default function Navbar() {
 
   return (
     <nav>
-      <div className="mb-10 flex justify-between items-center">
-        <Link
-          className="flex items-center gap-x-2"
-          href={"https://www.webkreatif.id"}
-        >
-          <Image
-            alt="Logo"
-            className="w-12"
-            height={200}
-            src="/logo-transparent.png"
-            width={200}
-          />
-          <h1 className="font-semibold">WebKreatif</h1>
-        </Link>
+      <div className="flex justify-end items-center">
         <Dropdown
           menu={{
             items: userData
               ? (popupNavbarLinks.map((link) => ({
+                label: (
+                  <Link
+                    key={link.href}
+                    className="my-3 block font-semibold text-sm"
+                    href={link.href}
+                  >
+                    {link.title}
+                  </Link>
+                ),
+              })) as MenuProps["items"])
+              : ([
+                {
                   label: (
                     <Link
-                      key={link.href}
                       className="my-3 block font-semibold text-sm"
-                      href={link.href}
+                      href={"/login"}
                     >
-                      {link.title}
+                      Masuk
                     </Link>
                   ),
-                })) as MenuProps["items"])
-              : ([
-                  {
-                    label: (
-                      <Link
-                        className="my-3 block font-semibold text-sm"
-                        href={"/login"}
-                      >
-                        Masuk
-                      </Link>
-                    ),
-                  },
-                ] as MenuProps["items"]),
+                },
+              ] as MenuProps["items"]),
           }}
           placement="bottomRight"
           trigger={["click"]}
@@ -64,25 +51,11 @@ export default function Navbar() {
               <p className="text-sm md:text-xl truncate ...">
                 {userData ? truncateString(userData.username, 10) : "Akun Saya"}
               </p>
-              <UserOutlined className="size-5 mt-1" />
+              <UserOutlined className="text-xl mt-1" />
             </div>
           </Button>
         </Dropdown>
       </div>
-
-      <ul className="flex gap-x-5 *:text-lg *:md:text-xl items-center overflow-x-auto font-semibold">
-        <li>
-          <Link href={"/"}>Dashboard</Link>
-        </li>
-        {/* <li>Layanan</li>
-        <li>Website</li> */}
-        <li>
-          <Link href={"/checkouts"}>Invoice</Link>
-        </li>
-        <li>
-          <Link href={"/hosting"}>Hosting</Link>
-        </li>
-      </ul>
     </nav>
   );
 }
