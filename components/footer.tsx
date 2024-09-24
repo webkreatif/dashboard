@@ -15,6 +15,14 @@ import { getStatus } from "./footerAction";
 
 export default function FooterComponent() {
   const [data, setData] = useState<boolean>();
+  const [websiteTheme, setTheme] = useState<"light" | "dark">();
+
+  useEffect(() => {
+    window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? setTheme("dark")
+      : setTheme("light");
+  }, []);
 
   useEffect(() => {
     getStatus().then((res) => {
@@ -24,6 +32,7 @@ export default function FooterComponent() {
 
   return (
     <Footer
+      theme={websiteTheme}
       bottom={
         <div>
           Copyright © {new Date().getFullYear()} WebKreatif |{" "}
@@ -32,7 +41,7 @@ export default function FooterComponent() {
           </span>
         </div>
       }
-      className="mt-32"
+      className="mt-32 inset-x-0 mx-0 bg-background"
       columns={[
         {
           title: "Kontak Kami",
