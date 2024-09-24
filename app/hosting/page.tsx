@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Divider, Card, Button, Input } from "antd";
+import { Card, Button, Input } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 
 import { getHostings } from "./actions";
 
 import Loading from "@/components/loading";
-import Navbar from "@/components/navbar";
 import { assetsHost } from "@/config/site";
 
 export default function Page() {

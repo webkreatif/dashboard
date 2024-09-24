@@ -8,7 +8,6 @@ import Link from "next/link";
 
 import { getHostingDetail, StackAction, stackActions } from "./actions";
 
-import Navbar from "@/components/navbar";
 import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import PortTab from "@/components/PortTab";

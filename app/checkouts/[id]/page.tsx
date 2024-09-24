@@ -4,15 +4,7 @@ import type { DescriptionsProps, TableProps } from "antd";
 
 import { useContext, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import {
-  Badge,
-  Descriptions,
-  Watermark,
-  Card,
-  Button,
-  Divider,
-  Table,
-} from "antd";
+import { Badge, Descriptions, Watermark, Card, Button, Table } from "antd";
 import html2canvas from "html2canvas";
 import Link from "next/link";
 
@@ -21,7 +13,6 @@ import { getCheckout } from "./actions";
 import { UserDataContext } from "@/stores/UserDataStore";
 import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
-import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { formatCurrency } from "@/lib/formatCurrency";
 

@@ -19,7 +19,7 @@ export default function FooterComponent() {
 
   useEffect(() => {
     window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+    window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -32,7 +32,6 @@ export default function FooterComponent() {
 
   return (
     <Footer
-      theme={websiteTheme}
       bottom={
         <div>
           Copyright © {new Date().getFullYear()} WebKreatif |{" "}
@@ -116,6 +115,7 @@ export default function FooterComponent() {
           ],
         },
       ]}
+      theme={websiteTheme}
     />
   );
 }

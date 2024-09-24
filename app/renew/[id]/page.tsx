@@ -9,7 +9,6 @@ import Image from "next/image";
 import { getDetail, renew } from "./actions";
 
 import Loading from "@/components/loading";
-import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import {
   getGross,

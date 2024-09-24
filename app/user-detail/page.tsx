@@ -9,7 +9,6 @@ import { FirebaseError } from "firebase/app";
 import { updateAccount } from "./actions";
 
 import Loading from "@/components/loading";
-import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { UserDataContext } from "@/stores/UserDataStore";
 import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
@@ -81,7 +80,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat mengubah email",
+            "Terjadi kesalahan saat mengubah email",
         );
       });
   }

@@ -2,12 +2,11 @@
 
 import { ConfigProvider, Layout, theme } from "antd";
 import { useContext, useEffect, useState } from "react";
-import { FloatButton, Alert } from "antd";
+import { FloatButton } from "antd";
 import {
   AlignLeftOutlined,
   CustomerServiceFilled,
   MailOutlined,
-  MenuOutlined,
   WhatsAppOutlined,
 } from "@ant-design/icons";
 import { StyleProvider } from "@ant-design/cssinjs";
@@ -59,7 +58,7 @@ function Utils() {
         />
       </FloatButton.Group>
     </>
-  )
+  );
 }
 
 export default function Theme({
@@ -68,12 +67,12 @@ export default function Theme({
   children: React.ReactNode;
 }): JSX.Element | null {
   const [websiteTheme, setTheme] = useState<"light" | "dark" | null>();
-  const [userData] = useContext(UserDataContext)
+  const [userData] = useContext(UserDataContext);
   const [collapsed, setCollapsed] = useState<boolean>(false);
 
   useEffect(() => {
     window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+    window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -86,32 +85,37 @@ export default function Theme({
     <StyleProvider layer>
       <ConfigProvider
         theme={{
-          token: websiteTheme === "dark" ? darkTheme : lightTheme
+          token: websiteTheme === "dark" ? darkTheme : lightTheme,
         }}
       >
-
         <Layout hasSider className="bg-background">
-          {
-            userData ?
-              <Layout.Sider trigger={null} breakpoint="lg" onBreakpoint={(broke) => setCollapsed(broke)} collapsedWidth="0" collapsed={collapsed} className="overflow-auto lg:h-screen lg:fixed lg:top-0 lg:bottom-0 bg-background py-10 lg:py-6 z-10 shadow-xl">
-                <div className="px-6">
-                  <Sider />
-                </div>
-              </Layout.Sider>
-              : null
-          }
+          {userData ? (
+            <Layout.Sider
+              breakpoint="lg"
+              className="overflow-auto lg:h-screen lg:fixed lg:top-0 lg:bottom-0 bg-background py-10 lg:py-6 z-10 shadow-xl"
+              collapsed={collapsed}
+              collapsedWidth="0"
+              trigger={null}
+              onBreakpoint={(broke) => setCollapsed(broke)}
+            >
+              <div className="px-6">
+                <Sider />
+              </div>
+            </Layout.Sider>
+          ) : null}
 
           <Layout className={`${userData ? "lg:ml-52" : ""} bg-background`}>
             <Utils />
 
-            {
-              userData ?
-                <Layout.Header className="h-auto bg-background py-10 lg:py-6 px-6 flex items-center justify-between lg:justify-end">
-                  <AlignLeftOutlined onClick={() => setCollapsed(!collapsed)} className="lg:hidden text-3xl h-30" />
-                  <Navbar />
-                </Layout.Header>
-                : null
-            }
+            {userData ? (
+              <Layout.Header className="h-auto bg-background py-10 lg:py-6 px-6 flex items-center justify-between lg:justify-end">
+                <AlignLeftOutlined
+                  className="lg:hidden text-3xl h-30"
+                  onClick={() => setCollapsed(!collapsed)}
+                />
+                <Navbar />
+              </Layout.Header>
+            ) : null}
 
             <Layout.Content className="min-h-screen py-10 lg:py-6 bg-background">
               {children}
@@ -122,7 +126,6 @@ export default function Theme({
             </Layout.Footer>
           </Layout>
         </Layout>
-
       </ConfigProvider>
     </StyleProvider>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useState } from "react";
-import { Button, Divider, Table, TableProps } from "antd";
+import { Button, Table, TableProps } from "antd";
 import Link from "next/link";
 
 import { getUserProducts } from "./actions";
@@ -10,7 +10,6 @@ import { UserDataContext } from "@/stores/UserDataStore";
 import Breadcrumb from "@/components/breadCrumb";
 import HomeCard from "@/components/homeCard";
 import Loading from "@/components/loading";
-import Navbar from "@/components/navbar";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { truncateString } from "@/lib/truncateString";
 import { formatCurrency } from "@/lib/formatCurrency";
