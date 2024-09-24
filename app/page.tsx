@@ -118,12 +118,8 @@ export default function Home() {
   }
 
   return (
-    <main className="py-10 text-foreground">
-      <Navbar />
-
-      <Divider className="my-5" />
-
-      <h1 className="text-3xl font-semibold lg:text-4xl mb-5 mt-10">
+    <main className="text-foreground">
+      <h1 className="text-3xl font-semibold lg:text-4xl mb-5">
         Selamat {greeting}, {truncateString(userData.username, 15)}
       </h1>
       <Breadcrumb />
