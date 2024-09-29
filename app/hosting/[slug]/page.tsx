@@ -34,9 +34,7 @@ export default function Page() {
 
   return (
     <main className="">
-      <Breadcrumb />
-
-      <section className="mt-5">
+      <section>
         <div className="md:grid flex flex-col-reverse md:grid-cols-4 lg:grid-cols-6 gap-5 justify-between">
           <div className="md:col-span-3 lg:col-span-4 mt-5 md:mt-0">
             <h1 className="text-2xl lg:text-4xl font-semibold">{data.title}</h1>
