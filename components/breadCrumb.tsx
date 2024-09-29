@@ -4,7 +4,11 @@ import { usePathname } from "next/navigation";
 import { Breadcrumb as Bread } from "antd";
 import Link from "next/link";
 
-export default function Breadcrumb() {
+export default function Breadcrumb({
+  className
+}: {
+  className?: string;
+}) {
   const path = usePathname();
 
   const paths = [];
@@ -22,7 +26,7 @@ export default function Breadcrumb() {
 
   return (
     <Bread
-      className="text-lg font-semibold"
+      className={`text-lg font-semibold ${className}`}
       items={[
         {
           title: <Link href="/">Dashboard</Link>,
