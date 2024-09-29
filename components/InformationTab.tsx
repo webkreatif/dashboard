@@ -9,6 +9,7 @@ import remarkHtml from "remark-html";
 import Loading from "./loading";
 
 import { getDetail } from "@/app/detail/hosting/[id]/actions";
+import formatDate from "@/lib/formatDate";
 
 function getNestedValue(obj: any, path: string) {
   return path.split(".").reduce((acc, key) => {
@@ -47,9 +48,9 @@ export default function InformationTab({
   const informationData =
     portainerData && endpointData && portainerData.state !== "exited"
       ? {
-          publicURL: endpointData.publicURL,
-          port: portainerData.ports,
-        }
+        publicURL: endpointData.publicURL,
+        port: portainerData.ports,
+      }
       : null;
 
   useEffect(() => {
@@ -135,13 +136,7 @@ export default function InformationTab({
               ? "Akan dihapus pada"
               : "Tenggat pada"}
             :{" "}
-            {new Date(data.expiredAt).toLocaleDateString("id-ID", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              hour: "numeric",
-              minute: "numeric",
-            })}
+            {formatDate(data.expiredAt)}
           </p>
         </div>
       </Card>

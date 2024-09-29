@@ -1,5 +1,7 @@
 "use server";
 
+import { Method } from "@/types";
+
 export async function getVariantData(slug: string) {
   const res = await fetch(
     process.env.BASE_API_URL + `/products/hosting/variant/${slug}`,
@@ -41,7 +43,7 @@ export async function getGross(
   return result.data;
 }
 
-export async function getPaymentMethod(token: string) {
+export async function getPaymentMethod(token: string): Promise<Method[]> {
   const res = await fetch(process.env.BASE_API_URL + "/checkout/method", {
     method: "GET",
     headers: {
