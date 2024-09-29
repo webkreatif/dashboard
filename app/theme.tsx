@@ -15,6 +15,7 @@ import FooterComponent from "@/components/footer";
 import Sider from "@/components/Sider";
 import { UserDataContext } from "@/stores/UserDataStore";
 import Navbar from "@/components/navbar";
+import Breadcrumb from "@/components/breadCrumb";
 
 const darkTheme = theme.getDesignToken({
   algorithm: theme.darkAlgorithm,
@@ -72,7 +73,7 @@ export default function Theme({
 
   useEffect(() => {
     window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
+      window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -108,16 +109,17 @@ export default function Theme({
             <Utils />
 
             {userData ? (
-              <Layout.Header className="h-auto bg-background py-10 lg:py-6 px-6 flex items-center justify-between lg:justify-end">
+              <Layout.Header className="h-auto bg-background py-10 lg:py-6 px-6 flex items-center justify-between lg:mt-1">
                 <AlignLeftOutlined
                   className="lg:hidden text-3xl h-30"
                   onClick={() => setCollapsed(!collapsed)}
                 />
+                <Breadcrumb className="hidden md:block" />
                 <Navbar />
               </Layout.Header>
             ) : null}
 
-            <Layout.Content className="min-h-screen py-10 lg:py-6 bg-background">
+            <Layout.Content className="min-h-screen lg:py-6 bg-background">
               {children}
             </Layout.Content>
 
