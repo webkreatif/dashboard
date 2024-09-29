@@ -3,6 +3,7 @@
 import Footer from "rc-footer";
 import {
   InstagramOutlined,
+  MailOutlined,
   TikTokOutlined,
   WhatsAppOutlined,
   XOutlined,
@@ -19,7 +20,7 @@ export default function FooterComponent() {
 
   useEffect(() => {
     window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
+      window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -53,9 +54,11 @@ export default function FooterComponent() {
               description: "+62 851-8665-4526",
             },
             {
-              title: "cs@webkreatif.id",
+              icon: <MailOutlined />,
+              title: "Email",
               url: "mailto:cs@webkreatif.id",
               openExternal: true,
+              description: "cs@webkreatif.id"
             },
           ],
         },
@@ -96,8 +99,8 @@ export default function FooterComponent() {
           title: "Layanan",
           items: [
             {
-              title: "Hosting",
-              url: "/hosting",
+              title: "WordPress Hosting",
+              url: "/wordpress-hosting",
             },
           ],
         },
