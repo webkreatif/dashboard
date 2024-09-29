@@ -53,51 +53,6 @@ const columns: TableProps<DataType>["columns"] = [
 
 export default function Home() {
   const [userData] = useContext(UserDataContext);
-  const user = useContext(FirebaseUserContext);
-  const [userProducts, setUserProducts] = useState<any>([]);
-
-  const tableData: DataType[] = userProducts.map(
-    (pr: {
-      type: string;
-      id: string;
-      name: string;
-      status: string;
-      expiredAt: string;
-    }) => ({
-      type: pr.type,
-      key: pr.id,
-      name: pr.name,
-      status: (
-        <p
-          className={`${pr.status.toLowerCase() === "expired" ? "text-danger" : "text-success"}`}
-        >
-          {pr.status}
-        </p>
-      ),
-      date: new Date(pr.expiredAt).toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "numeric",
-        minute: "numeric",
-      }),
-      action: (
-        <Link href={`/detail/${pr.type.toLowerCase()}/${pr.id}`}>
-          <Button>Detail</Button>
-        </Link>
-      ),
-    }),
-  );
-
-  useEffect(() => {
-    if (!user) return;
-
-    user.getIdToken().then((token) => {
-      getUserProducts(token).then((res) => {
-        setUserProducts(res);
-      });
-    });
-  }, [user]);
 
   const currentHour = new Date().getHours();
   let greeting = "";
@@ -121,9 +76,8 @@ export default function Home() {
       <h1 className="text-3xl font-semibold lg:text-4xl mb-5">
         Selamat {greeting}, {truncateString(userData.username, 15)}
       </h1>
-      <Breadcrumb />
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 *:w-full *:aspect-square font-semibold">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 *:w-full *:aspect-square font-semibold">
         <HomeCard
           href="/checkouts"
           number={formatCurrency(userData.balance)}
@@ -153,19 +107,6 @@ export default function Home() {
           title="Total Order"
         />
       </section>
-
-      <div className="mt-20 rounded-lg">
-        <div>
-          <section className="mt-10">
-            <h2 className="font-semibold text-xl">Orderan/Produk Anda</h2>
-            <Table
-              className="mt-10 overflow-x-auto"
-              columns={columns}
-              dataSource={tableData}
-            />
-          </section>
-        </div>
-      </div>
     </main>
   );
 }
