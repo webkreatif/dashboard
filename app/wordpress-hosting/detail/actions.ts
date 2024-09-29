@@ -1,0 +1,45 @@
+"use server"
+
+export interface WordpressDetail {
+    id: string;
+    type: string;
+    userId: string;
+    name: string;
+    variant: string;
+    status: string;
+    createdAt: Date;
+    updatedAt: Date;
+    expiredAt: Date;
+    wordpressHosting: WordpressHosting;
+}
+
+export interface WordpressHosting {
+    id: string;
+    productId: string;
+    username: string;
+    password: string;
+    domain: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+export async function getDetail({
+    id,
+    token
+}: {
+    id: string;
+    token: string;
+}): Promise<WordpressDetail> {
+    const res = await fetch(process.env.BASE_API_URL + "/detail/wordpress-hosting/" + id, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Api-Key": process.env.API_KEY!,
+            Authorization: token,
+        },
+    });
+
+    const result = await res.json();
+
+    return result.data;
+}
