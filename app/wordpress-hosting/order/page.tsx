@@ -13,17 +13,23 @@ import {
 } from "antd";
 import { useContext, useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 
 import { getPaymentMethod } from "../../order/hosting/[slug]/actions";
 
-import { checkDomainAvailable, checkUser, createCheckout, getGross, getWordPressProduct } from "./actions";
+import {
+  checkDomainAvailable,
+  checkUser,
+  createCheckout,
+  getGross,
+  getWordPressProduct,
+} from "./actions";
 
 import { formatCurrency } from "@/lib/formatCurrency";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Loading from "@/components/loading";
 import { Method, Pack } from "@/types";
-import { useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
 
 export default function Page() {
   const router = useRouter();
@@ -38,7 +44,7 @@ export default function Page() {
       return getPaymentMethod(token!);
     },
     enabled: !!user,
-  })
+  });
 
   const pckgs = useQuery({
     queryKey: ["wordpress-product"],
@@ -46,7 +52,7 @@ export default function Page() {
       return getWordPressProduct();
     },
     enabled: !!user,
-  })
+  });
 
   const [messageApi, contextHolder] = message.useMessage();
   const [loading, setLoading] = useState(false);
@@ -65,7 +71,8 @@ export default function Page() {
     duration: 1,
   });
 
-  const [selectedDomain, setSelectedDomain] = useState<string>(".webkreatif.id");
+  const [selectedDomain, setSelectedDomain] =
+    useState<string>(".webkreatif.id");
 
   useEffect(() => {
     if (pckgs.isPending || !details.payment || !details.package) return;
@@ -107,20 +114,24 @@ export default function Page() {
     setLoading(true);
 
     user?.getIdToken().then((token) => {
-      createCheckout(token, {
-        data: {
-          domain: details.domain!,
-          password: details.password!,
-          username: details.user!,
+      createCheckout(
+        token,
+        {
+          data: {
+            domain: details.domain!,
+            password: details.password!,
+            username: details.user!,
+          },
+          duration: details.duration,
+          method: details.payment!.code,
         },
-        duration: details.duration,
-        method: details.payment!.code,
-      }, details.package!.id.toString())
+        details.package!.id.toString(),
+      )
         .then((data) => {
-          router.push(data.redirectUrl)
+          router.push(data.redirectUrl);
         })
         .finally(() => setLoading(false));
-    })
+    });
   }
 
   if (!user || methods.isPending || pckgs.isPending) {
@@ -168,8 +179,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-              pckgs.data?.find((pkg) => pkg.id === details.package?.id)?.price!,
-            )
+                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                  ?.price!,
+              )
             : "-",
       },
       {
@@ -348,7 +360,7 @@ export default function Page() {
               validateDebounce={1000}
             >
               <div className="grid lg:grid-cols-5 gap-3 items-center">
-                <Input placeholder="domain" className="col-span-4" />
+                <Input className="col-span-4" placeholder="domain" />
                 <Select
                   defaultValue={selectedDomain}
                   onChange={(value) => setSelectedDomain(value)}
@@ -374,7 +386,6 @@ export default function Page() {
                 required
                 className="mt-2"
                 name={"user"}
-                validateDebounce={1000}
                 rules={[
                   {
                     required: true,
@@ -394,14 +405,18 @@ export default function Page() {
 
                       const token = await user?.getIdToken();
 
-                      const available = await checkUser({ username: value, token: token! });
+                      const available = await checkUser({
+                        username: value,
+                        token: token!,
+                      });
 
                       if (!available) {
                         return Promise.reject("Nama user sudah digunakan");
                       }
-                    }
-                  }
+                    },
+                  },
                 ]}
+                validateDebounce={1000}
               >
                 <Input placeholder="Nama user" />
               </Form.Item>
@@ -475,8 +490,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-              pckgs.data?.find((pkg) => pkg.id === details.package?.id)?.price!,
-            )
+                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                  ?.price!,
+              )
             : "-",
       },
       {
@@ -552,11 +568,7 @@ export default function Page() {
               Kembali
             </Button>
 
-            <Button
-              loading={loading}
-              type="primary"
-              onClick={checkout}
-            >
+            <Button loading={loading} type="primary" onClick={checkout}>
               Bayar Sekarang
             </Button>
           </div>

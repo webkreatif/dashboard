@@ -49,50 +49,60 @@ export async function checkDomainAvailable(domain: string): Promise<boolean> {
 
 export async function checkUser({
   username,
-  token
+  token,
 }: {
-  username: string,
-  token: string
+  username: string;
+  token: string;
 }) {
-  const res = await fetch(process.env.BASE_API_URL + "/checkout/wordpress-hosting/check-user", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Api-Key": process.env.API_KEY!,
-      Authorization: token,
+  const res = await fetch(
+    process.env.BASE_API_URL + "/checkout/wordpress-hosting/check-user",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Api-Key": process.env.API_KEY!,
+        Authorization: token,
+      },
+      body: JSON.stringify({
+        username,
+      }),
     },
-    body: JSON.stringify({
-      username
-    }),
-  });
+  );
 
   const result = await res.json();
 
   return result.data.available;
 }
 
-export async function createCheckout(token: string, data: {
-  method: string,
-  duration: number,
-  data: {
-    username: string,
-    password: string,
-    domain: string
-  }
-}, id: string): Promise<{
-  checkoutId: string,
+export async function createCheckout(
   token: string,
-  redirectUrl: string
+  data: {
+    method: string;
+    duration: number;
+    data: {
+      username: string;
+      password: string;
+      domain: string;
+    };
+  },
+  id: string,
+): Promise<{
+  checkoutId: string;
+  token: string;
+  redirectUrl: string;
 }> {
-  const res = await fetch(process.env.BASE_API_URL + "/checkout/wordpress-hosting/create/" + id, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Api-Key": process.env.API_KEY!,
-      Authorization: token,
+  const res = await fetch(
+    process.env.BASE_API_URL + "/checkout/wordpress-hosting/create/" + id,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Api-Key": process.env.API_KEY!,
+        Authorization: token,
+      },
+      body: JSON.stringify(data),
     },
-    body: JSON.stringify(data),
-  });
+  );
 
   const result = await res.json();
 

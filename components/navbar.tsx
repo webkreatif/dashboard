@@ -19,28 +19,28 @@ export default function Navbar() {
           menu={{
             items: userData
               ? (popupNavbarLinks.map((link) => ({
-                label: (
-                  <Link
-                    key={link.href}
-                    className="my-3 block font-semibold text-sm"
-                    href={link.href}
-                  >
-                    {link.title}
-                  </Link>
-                ),
-              })) as MenuProps["items"])
-              : ([
-                {
                   label: (
                     <Link
+                      key={link.href}
                       className="my-3 block font-semibold text-sm"
-                      href={"/login"}
+                      href={link.href}
                     >
-                      Masuk
+                      {link.title}
                     </Link>
                   ),
-                },
-              ] as MenuProps["items"]),
+                })) as MenuProps["items"])
+              : ([
+                  {
+                    label: (
+                      <Link
+                        className="my-3 block font-semibold text-sm"
+                        href={"/login"}
+                      >
+                        Masuk
+                      </Link>
+                    ),
+                  },
+                ] as MenuProps["items"]),
           }}
           placement="bottomRight"
           trigger={["click"]}

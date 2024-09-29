@@ -20,7 +20,7 @@ export default function FooterComponent() {
 
   useEffect(() => {
     window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
+    window.matchMedia("(prefers-color-scheme: dark)").matches
       ? setTheme("dark")
       : setTheme("light");
   }, []);
@@ -58,7 +58,7 @@ export default function FooterComponent() {
               title: "Email",
               url: "mailto:cs@webkreatif.id",
               openExternal: true,
-              description: "cs@webkreatif.id"
+              description: "cs@webkreatif.id",
             },
           ],
         },

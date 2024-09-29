@@ -10,7 +10,6 @@ import Markdown from "react-markdown";
 import { getHosting } from "./actions";
 
 import Loading from "@/components/loading";
-import Breadcrumb from "@/components/breadCrumb";
 import { assetsHost } from "@/config/site";
 
 export default function Page() {

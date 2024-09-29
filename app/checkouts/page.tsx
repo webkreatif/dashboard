@@ -5,7 +5,6 @@ import { Button, Table, TableProps } from "antd";
 import Link from "next/link";
 
 import { UserDataContext } from "@/stores/UserDataStore";
-import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
 import formatDate from "@/lib/formatDate";
 
@@ -65,12 +64,13 @@ export default function Home() {
     createdAt: formatDate(item.createdAt as unknown as Date),
     status: (
       <p
-        className={`${item.status.toLowerCase() === "paid"
-          ? "text-success"
-          : item.status.toLowerCase() === "pending"
-            ? ""
-            : "text-danger"
-          }`}
+        className={`${
+          item.status.toLowerCase() === "paid"
+            ? "text-success"
+            : item.status.toLowerCase() === "pending"
+              ? ""
+              : "text-danger"
+        }`}
       >
         {item.status}
       </p>

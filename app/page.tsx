@@ -1,55 +1,12 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
-import { Button, Table, TableProps } from "antd";
-import Link from "next/link";
-
-import { getUserProducts } from "./actions";
+import { useContext } from "react";
 
 import { UserDataContext } from "@/stores/UserDataStore";
-import Breadcrumb from "@/components/breadCrumb";
 import HomeCard from "@/components/homeCard";
 import Loading from "@/components/loading";
-import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { truncateString } from "@/lib/truncateString";
 import { formatCurrency } from "@/lib/formatCurrency";
-
-interface DataType {
-  key: string;
-  name: string;
-  variant: string;
-  status: string;
-  date: string;
-  action: any;
-}
-
-const columns: TableProps<DataType>["columns"] = [
-  {
-    title: "Tipe Produk",
-    dataIndex: "type",
-    key: "type",
-  },
-  {
-    title: "Nama Produk",
-    dataIndex: "name",
-    key: "name",
-  },
-  {
-    title: "Status",
-    dataIndex: "status",
-    key: "status",
-  },
-  {
-    title: "Tenggat Waktu",
-    dataIndex: "date",
-    key: "date",
-  },
-  {
-    title: "Aksi",
-    dataIndex: "action",
-    key: "action",
-  },
-];
 
 export default function Home() {
   const [userData] = useContext(UserDataContext);

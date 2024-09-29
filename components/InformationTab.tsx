@@ -48,9 +48,9 @@ export default function InformationTab({
   const informationData =
     portainerData && endpointData && portainerData.state !== "exited"
       ? {
-        publicURL: endpointData.publicURL,
-        port: portainerData.ports,
-      }
+          publicURL: endpointData.publicURL,
+          port: portainerData.ports,
+        }
       : null;
 
   useEffect(() => {
@@ -135,8 +135,7 @@ export default function InformationTab({
             {data.status.toUpperCase() === "EXPIRED"
               ? "Akan dihapus pada"
               : "Tenggat pada"}
-            :{" "}
-            {formatDate(data.expiredAt)}
+            : {formatDate(data.expiredAt)}
           </p>
         </div>
       </Card>

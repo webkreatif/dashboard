@@ -62,8 +62,10 @@ export interface OrderItem {
   image_url: null;
 }
 
-
-export async function getCheckout(id: string, token: string): Promise<CheckoutData> {
+export async function getCheckout(
+  id: string,
+  token: string,
+): Promise<CheckoutData> {
   const res = await fetch(process.env.BASE_API_URL + "/checkout/" + id, {
     method: "GET",
     headers: {

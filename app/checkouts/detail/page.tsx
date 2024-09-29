@@ -2,21 +2,20 @@
 
 import type { DescriptionsProps, TableProps } from "antd";
 
-import { useContext, useEffect, useState } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useContext } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Badge, Descriptions, Watermark, Card, Button, Table } from "antd";
 import html2canvas from "html2canvas";
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 
 import { getCheckout } from "./actions";
 
 import { UserDataContext } from "@/stores/UserDataStore";
-import Breadcrumb from "@/components/breadCrumb";
 import Loading from "@/components/loading";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { formatCurrency } from "@/lib/formatCurrency";
 import formatDate from "@/lib/formatDate";
-import { useQuery } from "@tanstack/react-query";
 
 interface DataType {
   key: string;
@@ -33,6 +32,7 @@ export default function Home() {
     queryKey: ["checkout", searchParams.get("id")],
     queryFn: async () => {
       const token = await user?.getIdToken();
+
       return getCheckout(searchParams.get("id")!, token!);
     },
     enabled: !!user,
@@ -58,13 +58,14 @@ export default function Home() {
   ];
 
   if (checkoutData.data) {
-    const tableData: DataType[] = checkoutData.data?.transaction.order_items.map(
-      (item: { name: string; subtotal: number }) => ({
-        key: item.name,
-        name: item.name,
-        price: item.subtotal,
-      }),
-    );
+    const tableData: DataType[] =
+      checkoutData.data?.transaction.order_items.map(
+        (item: { name: string; subtotal: number }) => ({
+          key: item.name,
+          name: item.name,
+          price: item.subtotal,
+        }),
+      );
 
     items = [
       {
