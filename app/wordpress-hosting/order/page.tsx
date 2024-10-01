@@ -145,8 +145,6 @@ export default function Page() {
       password: string;
     };
 
-    setLoading(true);
-
     setDetails({
       ...details,
       domain: values.domain + selectedDomain,
@@ -179,9 +177,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                  ?.price!,
-              )
+              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                ?.price!,
+            )
             : "-",
       },
       {
@@ -347,7 +345,7 @@ export default function Page() {
                 {
                   transform: (value) => value + selectedDomain,
                   validator: async (_, value) => {
-                    if (!value) return;
+                    if (!value || value === "") return;
 
                     const available = await checkDomainAvailable(value);
 
@@ -490,9 +488,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                  ?.price!,
-              )
+              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                ?.price!,
+            )
             : "-",
       },
       {

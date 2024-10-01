@@ -42,9 +42,13 @@ export async function getGross(
 }
 
 export async function checkDomainAvailable(domain: string): Promise<boolean> {
-  const res = await fetch(`https://${domain}`);
+  try {
+    const res = await fetch(`https://${domain}`);
 
-  return res.status === 525;
+    return res.status === 525;
+  } catch (error) {
+    return false;
+  }
 }
 
 export async function checkUser({
