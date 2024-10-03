@@ -175,7 +175,7 @@ export default function Page() {
           extra={[
             <Link
               key={"email"}
-              href="https://my-mail.webkreatif.id"
+              href="https://mail.webkreatif.id"
               target="_blank"
             >
               Masuk ke email
