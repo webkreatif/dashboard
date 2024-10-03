@@ -45,7 +45,7 @@ export async function checkDomainAvailable(domain: string): Promise<boolean> {
   try {
     const res = await fetch(`https://${domain}`);
 
-    return res.status === 525;
+    return res.status === 204;
   } catch (error) {
     return false;
   }
