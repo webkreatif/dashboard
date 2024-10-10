@@ -72,7 +72,7 @@ export default function Page() {
   });
 
   const [selectedDomain, setSelectedDomain] =
-    useState<string>(".webkreatif.id");
+    useState<string>(".punyaweb.my.id");
 
   useEffect(() => {
     if (pckgs.isPending || !details.payment || !details.package) return;
@@ -363,8 +363,8 @@ export default function Page() {
                   defaultValue={selectedDomain}
                   onChange={(value) => setSelectedDomain(value)}
                 >
-                  <Select.Option value=".webkreatif.id">
-                    .webkreatif.id
+                  <Select.Option value=".punyaweb.my.id">
+                    .punyaweb.my.id
                   </Select.Option>
                 </Select>
               </div>
@@ -400,6 +400,10 @@ export default function Page() {
                   {
                     validator: async (_, value) => {
                       if (!value) return;
+
+                      if (value === selectedDomain.split(".")[1]) {
+                        return Promise.reject("Nama user tidak valid");
+                      }
 
                       const token = await user?.getIdToken();
 

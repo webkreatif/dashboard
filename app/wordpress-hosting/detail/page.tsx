@@ -175,13 +175,13 @@ export default function Page() {
           extra={[
             <Link
               key={"email"}
-              href="https://mail.webkreatif.id"
+              href={`https://${data?.wordpressHosting.domain}`}
               target="_blank"
             >
-              Masuk ke email
+              Masuk ke WordPress
             </Link>,
           ]}
-          title="Login Email"
+          title="Login Admin WordPress"
         >
           <p className="">
             Username:{" "}
