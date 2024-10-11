@@ -401,7 +401,7 @@ export default function Page() {
                     validator: async (_, value) => {
                       if (!value) return;
 
-                      if (value === selectedDomain.split(".")[1]) {
+                      if (value.toLowerCase() === selectedDomain.split(".")[1].toLowerCase()) {
                         return Promise.reject("Nama user tidak valid");
                       }
 
