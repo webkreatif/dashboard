@@ -175,7 +175,7 @@ export default function Page() {
           extra={[
             <Link
               key={"email"}
-              href={`https://${data?.wordpressHosting.domain}`}
+              href={`https://${data?.wordpressHosting.domain}/wp-admin`}
               target="_blank"
             >
               Masuk ke WordPress
