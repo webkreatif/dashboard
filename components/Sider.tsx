@@ -1,4 +1,4 @@
-import { BankOutlined, CloudOutlined, HomeOutlined } from "@ant-design/icons";
+import { BankOutlined, CloudOutlined, HomeOutlined, QuestionCircleOutlined, ShoppingCartOutlined } from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,14 +28,23 @@ export default function Sider() {
         </li>
         <li>
           <h2 className="font-semibold opacity-70 uppercase">Billing</h2>
-          <ul className="mt-5">
+          <ul className="mt-5 space-y-5">
             <li>
               <Link
                 className="text-foreground font-semibold text-md flex gap-x-2 items-center"
                 href={"/checkouts"}
               >
-                <BankOutlined />
+                <ShoppingCartOutlined />
                 Checkouts
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="text-foreground font-semibold text-md flex gap-x-2 items-center"
+                href={"/tickets"}
+              >
+                <QuestionCircleOutlined />
+                Tickets
               </Link>
             </li>
           </ul>
