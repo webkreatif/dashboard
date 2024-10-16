@@ -7,9 +7,23 @@ import HomeCard from "@/components/homeCard";
 import Loading from "@/components/loading";
 import { truncateString } from "@/lib/truncateString";
 import { formatCurrency } from "@/lib/formatCurrency";
+import { Badge, Card } from "antd";
+import { useQuery } from "@tanstack/react-query";
+import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
+import { getTickets } from "./actions";
 
 export default function Home() {
   const [userData] = useContext(UserDataContext);
+  const user = useContext(FirebaseUserContext);
+  const { data, isPending } = useQuery({
+    queryKey: ["user", "tickets"],
+    queryFn: async () => {
+      const token = await user?.getIdToken();
+
+      return getTickets(token!);
+    },
+    enabled: !!user,
+  })
 
   const currentHour = new Date().getHours();
   let greeting = "";
@@ -37,11 +51,6 @@ export default function Home() {
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 *:w-full *:aspect-square font-semibold">
         <HomeCard
           href="/checkouts"
-          number={formatCurrency(userData.balance)}
-          title="Saldo"
-        />
-        <HomeCard
-          href="/checkouts"
           number={
             userData.checkouts.filter(
               (v: any) => v.status.toLowerCase() === "paid",
@@ -56,13 +65,21 @@ export default function Home() {
               (v: any) => v.status.toLowerCase() === "pending",
             ).length
           }
-          title="Belum Dibayar"
+          title="Belum dibayar"
         />
         <HomeCard
           href="/checkouts"
           number={userData.checkouts.length}
           title="Total Order"
         />
+        <Badge.Ribbon text={`${data?.open ?? 0} Tiket terbuka`}>
+          <HomeCard
+            href="/tickets"
+            number={data?.data.length.toString() ?? 0}
+            title="Tiket Support"
+            loading={isPending}
+          />
+        </Badge.Ribbon>
       </section>
     </main>
   );
