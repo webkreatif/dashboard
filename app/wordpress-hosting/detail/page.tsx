@@ -7,7 +7,7 @@ import { Button, Card, Tour, TourProps } from "antd";
 import Link from "next/link";
 import { hasCookie, setCookie } from "cookies-next";
 
-import { getDetail } from "./actions";
+import { getDetail, getGuides } from "./actions";
 
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Loading from "@/components/loading";
@@ -29,6 +29,12 @@ export default function Page() {
     },
     queryKey: ["detail", searchParams.get("id")],
     enabled: !!user,
+  });
+  const { data: guides, isPending: guidePending } = useQuery({
+    queryFn: async () => {
+      return getGuides();
+    },
+    queryKey: ["wordpress-guides"],
   });
   const [tour, setTour] = useState(false);
 
@@ -114,17 +120,15 @@ export default function Page() {
           <p>Dibeli pada: {formatDate(data?.createdAt!)}</p>
         </Card>
 
-        <Card ref={helpRef} title="Panduan">
+        <Card ref={helpRef} title="Panduan" loading={guidePending}>
           <ul>
-            <li>
-              <Link href="#">Cara mengelola website</Link>
-            </li>
-            <li>
-              <Link href="#">Cara mengelola email</Link>
-            </li>
-            <li>
-              <Link href="#">Cara mengelola database</Link>
-            </li>
+            {
+              guides?.data.map((guide) => (
+                <li key={guide.id}>
+                  <Link target="_blank" href={guide.url}>{guide.name}</Link>
+                </li>
+              ))
+            }
           </ul>
         </Card>
         <Card ref={contactRef} title="Bantuan">
