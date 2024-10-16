@@ -67,7 +67,6 @@ export interface Datum {
   custom_fields: any[];
 }
 
-
 export async function getTickets(token: string): Promise<TTicket> {
   const res = await fetch(process.env.BASE_API_URL + "/user/tickets", {
     method: "GET",

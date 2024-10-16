@@ -1,4 +1,9 @@
-import { BankOutlined, CloudOutlined, HomeOutlined, QuestionCircleOutlined, ShoppingCartOutlined } from "@ant-design/icons";
+import {
+  CloudOutlined,
+  HomeOutlined,
+  QuestionCircleOutlined,
+  ShoppingCartOutlined,
+} from "@ant-design/icons";
 import Image from "next/image";
 import Link from "next/link";
 

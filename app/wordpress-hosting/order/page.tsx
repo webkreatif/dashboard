@@ -178,9 +178,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                ?.price!,
-            )
+                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                  ?.price!,
+              )
             : "-",
       },
       {
@@ -210,14 +210,23 @@ export default function Page() {
 
         <div className="grid lg:grid-cols-3 mt-5 gap-3">
           {pckgs.data?.map((pkg) => (
-            <Badge.Ribbon className="font-semibold" text={pkg.name.toLowerCase().includes("rekomendasi") ? "Rekomendasi" : ""}>
+            <Badge.Ribbon
+              key={pkg.id}
+              className="font-semibold"
+              text={
+                pkg.name.toLowerCase().includes("rekomendasi")
+                  ? "Rekomendasi"
+                  : ""
+              }
+            >
               <Card
-                key={pkg.id}
                 actions={[
                   <Button
                     key={pkg.id}
                     className="font-semibold w-3/4"
-                    type={details.package?.id === pkg.id ? "primary" : "default"}
+                    type={
+                      details.package?.id === pkg.id ? "primary" : "default"
+                    }
                     onClick={() => setDetails({ ...details, package: pkg })}
                   >
                     {details.package?.id === pkg.id
@@ -404,7 +413,10 @@ export default function Page() {
                     validator: async (_, value) => {
                       if (!value) return;
 
-                      if (value.toLowerCase() === selectedDomain.split(".")[1].toLowerCase()) {
+                      if (
+                        value.toLowerCase() ===
+                        selectedDomain.split(".")[1].toLowerCase()
+                      ) {
                         return Promise.reject("Nama user tidak valid");
                       }
 
@@ -495,9 +507,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                ?.price!,
-            )
+                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                  ?.price!,
+              )
             : "-",
       },
       {

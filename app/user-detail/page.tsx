@@ -3,7 +3,11 @@
 import { Button, Card, Divider, Form, Input, message } from "antd";
 import { useContext } from "react";
 import PhoneInput from "antd-phone-input";
-import { AuthCredential, reauthenticateWithCredential, sendEmailVerification, sendPasswordResetEmail, signOut, updateEmail, verifyBeforeUpdateEmail } from "firebase/auth";
+import {
+  sendPasswordResetEmail,
+  signOut,
+  verifyBeforeUpdateEmail,
+} from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 
 import { updateAccount } from "./actions";
@@ -73,21 +77,24 @@ export default function Page() {
       email: string;
     };
 
-    verifyBeforeUpdateEmail(firebaseUser!, data.email).then(() => {
-      messageApi.success("Email terkirim, cek email untuk verifikasi email baru");
-    })
+    verifyBeforeUpdateEmail(firebaseUser!, data.email)
+      .then(() => {
+        messageApi.success(
+          "Email terkirim, cek email untuk verifikasi email baru",
+        );
+      })
       .catch((err: FirebaseError) => {
         if (err.code === "auth/requires-recent-login") {
           messageApi.error("Demi keamanan, silahkan login kembali");
 
           signOut(firebaseAuth!).then(() => {
             location.reload();
-          })
+          });
         }
 
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat mengubah email",
+            "Terjadi kesalahan saat mengubah email",
         );
       });
   }

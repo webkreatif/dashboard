@@ -1,7 +1,7 @@
 "use client";
 
 import { FirebaseApp } from "firebase/app";
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { initializeApp } from "firebase/app";
 import { Analytics, getAnalytics } from "firebase/analytics";
 import {
@@ -12,7 +12,6 @@ import {
   indexedDBLocalPersistence,
   initializeAuth,
   onAuthStateChanged,
-  reauthenticateWithCredential,
 } from "firebase/auth";
 import { usePathname, useRouter } from "next/navigation";
 

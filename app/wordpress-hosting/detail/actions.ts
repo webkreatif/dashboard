@@ -59,18 +59,14 @@ export interface Datum {
   url: string;
 }
 
-
 export async function getGuides(): Promise<WordpressGuide> {
-  const res = await fetch(
-    process.env.BASE_API_URL + "/guide/wordpress",
-    {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Api-Key": process.env.API_KEY!,
-      },
+  const res = await fetch(process.env.BASE_API_URL + "/guide/wordpress", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Api-Key": process.env.API_KEY!,
     },
-  );
+  });
 
   const result = await res.json();
 

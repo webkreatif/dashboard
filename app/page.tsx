@@ -1,16 +1,16 @@
 "use client";
 
 import { useContext } from "react";
+import { Badge } from "antd";
+import { useQuery } from "@tanstack/react-query";
+
+import { getTickets } from "./actions";
 
 import { UserDataContext } from "@/stores/UserDataStore";
 import HomeCard from "@/components/homeCard";
 import Loading from "@/components/loading";
 import { truncateString } from "@/lib/truncateString";
-import { formatCurrency } from "@/lib/formatCurrency";
-import { Badge, Card } from "antd";
-import { useQuery } from "@tanstack/react-query";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
-import { getTickets } from "./actions";
 
 export default function Home() {
   const [userData] = useContext(UserDataContext);
@@ -23,7 +23,7 @@ export default function Home() {
       return getTickets(token!);
     },
     enabled: !!user,
-  })
+  });
 
   const currentHour = new Date().getHours();
   let greeting = "";
@@ -75,9 +75,9 @@ export default function Home() {
         <Badge.Ribbon text={`${data?.open ?? 0} Tiket terbuka`}>
           <HomeCard
             href="/tickets"
+            loading={isPending}
             number={data?.data.length.toString() ?? 0}
             title="Tiket Support"
-            loading={isPending}
           />
         </Badge.Ribbon>
       </section>
