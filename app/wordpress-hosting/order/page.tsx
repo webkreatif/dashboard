@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Badge,
   Button,
   Card,
   Descriptions,
@@ -209,39 +210,41 @@ export default function Page() {
 
         <div className="grid lg:grid-cols-3 mt-5 gap-3">
           {pckgs.data?.map((pkg) => (
-            <Card
-              key={pkg.id}
-              actions={[
-                <Button
-                  key={pkg.id}
-                  className="font-semibold w-3/4"
-                  type={details.package?.id === pkg.id ? "primary" : "default"}
-                  onClick={() => setDetails({ ...details, package: pkg })}
-                >
-                  {details.package?.id === pkg.id
-                    ? "Paket ini dipilih"
-                    : "Pilih paket ini"}
-                </Button>,
-              ]}
-              className={
-                pkg.name.toLowerCase().includes("rekomendasi")
-                  ? "border-primary"
-                  : ""
-              }
-              title={pkg.name}
-            >
-              <ul className="*:capitalize space-y-2 *:text-center">
-                {pkg.feature.map((feature) => (
-                  <li key={feature} className="font-semibold">
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+            <Badge.Ribbon className="font-semibold" text={pkg.name.toLowerCase().includes("rekomendasi") ? "Rekomendasi" : ""}>
+              <Card
+                key={pkg.id}
+                actions={[
+                  <Button
+                    key={pkg.id}
+                    className="font-semibold w-3/4"
+                    type={details.package?.id === pkg.id ? "primary" : "default"}
+                    onClick={() => setDetails({ ...details, package: pkg })}
+                  >
+                    {details.package?.id === pkg.id
+                      ? "Paket ini dipilih"
+                      : "Pilih paket ini"}
+                  </Button>,
+                ]}
+                className={
+                  pkg.name.toLowerCase().includes("rekomendasi")
+                    ? "border-primary"
+                    : ""
+                }
+                title={pkg.name}
+              >
+                <ul className="*:capitalize space-y-2 *:text-center">
+                  {pkg.feature.map((feature) => (
+                    <li key={feature} className="font-semibold">
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
 
-              <p className="text-center font-semibold mt-10">
-                Harga/bulan {formatCurrency(pkg.price)}
-              </p>
-            </Card>
+                <p className="text-center font-semibold mt-10">
+                  Harga/bulan {formatCurrency(pkg.price)}
+                </p>
+              </Card>
+            </Badge.Ribbon>
           ))}
         </div>
 

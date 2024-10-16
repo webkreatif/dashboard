@@ -1,7 +1,7 @@
 "use client";
 
 import { FirebaseApp } from "firebase/app";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { initializeApp } from "firebase/app";
 import { Analytics, getAnalytics } from "firebase/analytics";
 import {
@@ -12,6 +12,7 @@ import {
   indexedDBLocalPersistence,
   initializeAuth,
   onAuthStateChanged,
+  reauthenticateWithCredential,
 } from "firebase/auth";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -72,7 +73,7 @@ export default function Context({ children }: { children: React.ReactNode }) {
 
     if (firebaseAuth) {
       onAuthStateChanged(firebaseAuth, (user) => {
-        if (path.includes("/auth") || path.split("/")[1] === "hosting") return;
+        if (path.includes("/auth")) return;
 
         if (!user && path !== "/login" && path !== "/register") {
           return router.push(`/login?redirect=${path}`);
