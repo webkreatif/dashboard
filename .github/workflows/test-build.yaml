@@ -20,7 +20,7 @@ jobs:
                 version: 9.4.0
 
         -   name: Check out code
-            uses: actions/checkout@eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871
+            uses: actions/checkout@163217dfcd28294438ea1c1c149cfaf66eec283e
 
         -   name: Install dependencies
             run: pnpm install
