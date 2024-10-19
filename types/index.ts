@@ -31,3 +31,42 @@ export interface Pack {
   feature: string[];
   price: number;
 }
+
+export interface TUser {
+  id: string;
+  uid: string;
+  fullName: string;
+  phoneNumber: string;
+  username: string;
+  balance: number;
+  createdAt: Date;
+  updatedAt: Date;
+  address: Address;
+  checkouts: Checkout[];
+}
+
+export interface Address {
+  id: string;
+  street: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+  userId: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface Checkout {
+  id: string;
+  type: String;
+  reference: null | string;
+  userId: string;
+  status: String;
+  createdAt: Date;
+  updatedAt: Date;
+  paymentMethod: String;
+  tax: number;
+  rentDuration: number;
+  balance: null;
+}
