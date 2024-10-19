@@ -8,6 +8,7 @@ import Context from "./context";
 import Theme from "./theme";
 
 import { siteConfig } from "@/config/site";
+import Script from "next/script";
 
 const rubik = Rubik({
   weight: "400",
@@ -46,7 +47,7 @@ export default function RootLayout({
           rubik.className,
         )}
       >
-        <Providers themeProps={{ attribute: "class" }}>
+        <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
           <Context>
             <Theme>
               <main className="container">{children}</main>

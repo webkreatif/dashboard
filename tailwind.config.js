@@ -17,18 +17,9 @@ module.exports = {
   plugins: [nextui({
     defaultTheme: 'light',
     themes: {
-      dark: {
-        colors: {
-          background: "#010104",
-          primary: "#3A31D8",
-          secondary: "#020024",
-          foreground: '#EBE9FC',
-          accent: '#0600C2'
-        }
-      },
       light: {
         colors: {
-          background: "#FBFBFE",
+          background: "#F5F5F5FF",
           primary: "#4C44F3",
           secondary: "#DDDBFF",
           foreground: '#050316',
