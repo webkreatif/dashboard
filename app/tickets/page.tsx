@@ -22,6 +22,7 @@ enum Status {
   A = "answered",
   C = "open",
   W = "postponed",
+  L = "resolved",
 }
 
 export default function Page() {
@@ -39,6 +40,8 @@ export default function Page() {
   if (isPending) {
     return <Loading />;
   }
+
+  console.log(data);
 
   interface DataType {
     key: string;
@@ -90,7 +93,7 @@ export default function Page() {
     status: (
       <Badge
         className="capitalize"
-        status={d.status === "R" ? "success" : "processing"}
+        status={d.status === "C" ? "processing" : "success"}
         text={Status[d.status as keyof typeof Status]}
       />
     ),
