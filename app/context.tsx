@@ -24,6 +24,7 @@ import { FirebaseAuthContext } from "@/stores/FirebaseAuthStore";
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import { UserDataContext } from "@/stores/UserDataStore";
 import { FirebaseAppContext } from "@/stores/FirebaseAppStores";
+import { TUser } from "@/types";
 
 export default function Context({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function Context({ children }: { children: React.ReactNode }) {
   );
   const [firebaseAuth, setFirebaseAuth] = useState<Auth | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
-  const [userData, setUserData] = useState<Map<string, any> | null>(null);
+  const [userData, setUserData] = useState<TUser | null>(null);
   const [available, setAvailable] = useState<boolean>(false);
 
   useEffect(() => {
