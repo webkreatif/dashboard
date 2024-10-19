@@ -16,14 +16,6 @@ import { getStatus } from "./footerAction";
 
 export default function FooterComponent() {
   const [data, setData] = useState<boolean>();
-  const [websiteTheme, setTheme] = useState<"light" | "dark">();
-
-  useEffect(() => {
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? setTheme("dark")
-      : setTheme("light");
-  }, []);
 
   useEffect(() => {
     getStatus().then((res) => {
@@ -118,7 +110,7 @@ export default function FooterComponent() {
           ],
         },
       ]}
-      theme={websiteTheme}
+      theme={"light"}
     />
   );
 }
