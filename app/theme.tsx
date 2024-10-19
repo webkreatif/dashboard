@@ -16,14 +16,8 @@ import Sider from "@/components/Sider";
 import { UserDataContext } from "@/stores/UserDataStore";
 import Navbar from "@/components/navbar";
 import Breadcrumb from "@/components/breadCrumb";
-
-const darkTheme = theme.getDesignToken({
-  algorithm: theme.darkAlgorithm,
-  token: {
-    colorPrimary: "#3A31D8",
-    colorTextBase: "#EBE9FC",
-  },
-});
+import Script from "next/script";
+import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 
 const lightTheme = theme.getDesignToken({
   algorithm: theme.defaultAlgorithm,
@@ -67,33 +61,33 @@ export default function Theme({
 }: {
   children: React.ReactNode;
 }): JSX.Element | null {
-  const [websiteTheme, setTheme] = useState<"light" | "dark" | null>();
   const [userData] = useContext(UserDataContext);
+  const user = useContext(FirebaseUserContext)
   const [collapsed, setCollapsed] = useState<boolean>(false);
 
-  useEffect(() => {
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? setTheme("dark")
-      : setTheme("light");
-  }, []);
+  // useEffect(() => {
+  //   window.matchMedia &&
+  //     window.matchMedia("(prefers-color-scheme: dark)").matches
+  //     ? setTheme("dark")
+  //     : setTheme("light");
+  // }, []);
 
-  if (!websiteTheme) {
-    return null;
-  }
+  // if (!websiteTheme) {
+  //   return null;
+  // }
 
   return (
     <StyleProvider layer>
       <ConfigProvider
         theme={{
-          token: websiteTheme === "dark" ? darkTheme : lightTheme,
+          token: lightTheme,
         }}
       >
         <Layout hasSider className="bg-background">
-          {userData ? (
+          {userData && (
             <Layout.Sider
               breakpoint="lg"
-              className="overflow-auto lg:h-screen lg:fixed lg:top-0 lg:bottom-0 bg-background py-10 lg:py-6 z-10 shadow-xl"
+              className="overflow-auto lg:h-screen lg:fixed lg:top-0 lg:bottom-0 bg-background py-10 lg:py-6 z-10"
               collapsed={collapsed}
               collapsedWidth="0"
               trigger={null}
@@ -103,12 +97,10 @@ export default function Theme({
                 <Sider />
               </div>
             </Layout.Sider>
-          ) : null}
+          )}
 
           <Layout className={`${userData ? "lg:ml-52" : ""} bg-background`}>
-            <Utils />
-
-            {userData ? (
+            {userData && (
               <Layout.Header className="h-auto bg-background py-10 lg:py-6 px-6 flex items-center justify-between lg:mt-1">
                 <AlignLeftOutlined
                   className="lg:hidden text-3xl h-30"
@@ -117,10 +109,27 @@ export default function Theme({
                 <Breadcrumb className="hidden md:block" />
                 <Navbar />
               </Layout.Header>
-            ) : null}
+            )}
 
             <Layout.Content className="min-h-screen lg:py-6 bg-background">
               {children}
+
+              {
+                userData && (<Script
+                  type="text/javascript"
+                  id="liveagent"
+                  dangerouslySetInnerHTML={{
+                    __html: `(function(d, src, c) { var t=d.scripts[d.scripts.length - 1],s=d.createElement('script');s.id='la_x2s6df8d';s.defer=true;s.src=src;s.onload=s.onreadystatechange=function(){var rs=this.readyState;if(rs&&(rs!='complete')&&(rs!='loaded')){return;}c(this);};t.parentElement.insertBefore(s,t.nextSibling);})(document,
+                  'https://support.webkreatif.id/scripts/track.js',
+                  function(e){ 
+                    LiveAgent.clearAllUserDetails();
+                    LiveAgent.setUserDetails('${user?.email}', '${userData.fullName}');
+                    LiveAgent.createButton('90t7x4sj', e);
+                  });
+                  `
+                  }}
+                />)
+              }
             </Layout.Content>
 
             <Layout.Footer className="bg-background">
