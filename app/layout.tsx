@@ -8,7 +8,6 @@ import Context from "./context";
 import Theme from "./theme";
 
 import { siteConfig } from "@/config/site";
-import Script from "next/script";
 
 const rubik = Rubik({
   weight: "400",

@@ -212,12 +212,12 @@ export default function Page() {
           {pckgs.data?.map((pkg) => (
             <Badge.Ribbon
               key={pkg.id}
-              className="font-semibold"
-              text={
+              className={
                 pkg.name.toLowerCase().includes("rekomendasi")
-                  ? "Rekomendasi"
-                  : ""
+                  ? "font-semibold"
+                  : "hidden"
               }
+              text={"Rekomendasi"}
             >
               <Card
                 actions={[

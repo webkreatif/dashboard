@@ -41,8 +41,6 @@ export default function Page() {
     return <Loading />;
   }
 
-  console.log(data);
-
   interface DataType {
     key: string;
     subject: string;
