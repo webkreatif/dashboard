@@ -50,7 +50,7 @@ export default function Page() {
             <List.Item.Meta
               avatar={
                 data?.users.find((user) => user.id === item.userid)?.role ===
-                  "visitor" ? (
+                "visitor" ? (
                   <UserOutlined />
                 ) : (
                   <CustomerServiceOutlined />
@@ -59,7 +59,7 @@ export default function Page() {
               description={item.message}
               title={
                 (data?.users.find((user) => user.id === item.userid)?.role ===
-                  "visitor"
+                "visitor"
                   ? "Anda"
                   : data?.users.find((user) => user.id === item.userid)?.name) +
                 ` - ${formatDate(item.datecreated)}`

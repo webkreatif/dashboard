@@ -51,20 +51,16 @@ export default function Home() {
       <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 *:w-full *:aspect-square font-semibold">
         <HomeCard
           href="/checkouts"
-          number={
-            userData.checkouts.filter(
-              (v: any) => v.status.toLowerCase() === "paid",
-            ).length.toString()
-          }
+          number={userData.checkouts
+            .filter((v: any) => v.status.toLowerCase() === "paid")
+            .length.toString()}
           title="Sudah dibayar"
         />
         <HomeCard
           href="/checkouts"
-          number={
-            userData.checkouts.filter(
-              (v: any) => v.status.toLowerCase() === "pending",
-            ).length.toString()
-          }
+          number={userData.checkouts
+            .filter((v: any) => v.status.toLowerCase() === "pending")
+            .length.toString()}
           title="Belum dibayar"
         />
         <HomeCard

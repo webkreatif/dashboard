@@ -47,7 +47,7 @@ export default function Page() {
     },
     queryKey: ["panel-login", searchParams.get("id")],
     enabled: !!user && !!data,
-  })
+  });
 
   const [tour, setTour] = useState(false);
 
@@ -115,8 +115,6 @@ export default function Page() {
     return <Loading />;
   }
 
-  console.log(panelLogin);
-
   return (
     <main className="grid md:grid-cols-3 gap-5">
       <Tour
@@ -164,18 +162,16 @@ export default function Page() {
         title={data?.name}
       >
         <Card
-
           ref={panelRef}
           extra={[
-            <Button loading={panelLoginPending} type="link">
+            <Button key={"panel"} loading={panelLoginPending} type="link">
               <Link
-                key={"panel"}
                 href={panelLogin || "https://panel.webkreatif.id"}
                 target="_blank"
               >
                 Masuk ke panel
               </Link>
-            </Button>
+            </Button>,
           ]}
           title="Login Panel"
         >
@@ -195,15 +191,14 @@ export default function Page() {
           ref={emailRef}
           className="mt-5"
           extra={[
-            <Button type="link">
+            <Button key={"wordpress"} type="link">
               <Link
-                key={"wordpress"}
                 href={`https://${data?.wordpressHosting.domain}/wp-admin`}
                 target="_blank"
               >
                 Masuk ke WordPress
               </Link>
-            </Button>
+            </Button>,
           ]}
           title="Login Admin WordPress"
         >
