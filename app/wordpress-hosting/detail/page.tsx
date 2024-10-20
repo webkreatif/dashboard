@@ -7,7 +7,7 @@ import { Button, Card, Tour, TourProps } from "antd";
 import Link from "next/link";
 import { hasCookie, setCookie } from "cookies-next";
 
-import { getDetail, getGuides } from "./actions";
+import { getDetail, getGuides, getLoginPanelUrl } from "./actions";
 
 import { FirebaseUserContext } from "@/stores/FirebaseUserStore";
 import Loading from "@/components/loading";
@@ -18,7 +18,7 @@ export default function Page() {
   const searchParams = useSearchParams();
   const user = useContext(FirebaseUserContext);
   const router = useRouter();
-  const { data, isPending } = useQuery({
+  const { data, isPending, isError } = useQuery({
     queryFn: async () => {
       const token = await user?.getIdToken();
 
@@ -36,6 +36,19 @@ export default function Page() {
     },
     queryKey: ["wordpress-guides"],
   });
+  const { data: panelLogin, isPending: panelLoginPending } = useQuery({
+    queryFn: async () => {
+      const token = await user?.getIdToken();
+
+      return getLoginPanelUrl({
+        id: searchParams.get("id")!,
+        token: token!,
+      });
+    },
+    queryKey: ["panel-login", searchParams.get("id")],
+    enabled: !!user && !!data,
+  })
+
   const [tour, setTour] = useState(false);
 
   useEffect(() => {
@@ -94,13 +107,15 @@ export default function Page() {
     },
   ];
 
-  if (!searchParams.get("id")) {
+  if (!searchParams.get("id") || isError) {
     return router.push("/wordpress-hosting");
   }
 
   if (isPending) {
     return <Loading />;
   }
+
+  console.log(panelLogin);
 
   return (
     <main className="grid md:grid-cols-3 gap-5">
@@ -149,15 +164,18 @@ export default function Page() {
         title={data?.name}
       >
         <Card
+
           ref={panelRef}
           extra={[
-            <Link
-              key={"panel"}
-              href="https://panel.webkreatif.id"
-              target="_blank"
-            >
-              Masuk ke panel
-            </Link>,
+            <Button loading={panelLoginPending} type="link">
+              <Link
+                key={"panel"}
+                href={panelLogin || "https://panel.webkreatif.id"}
+                target="_blank"
+              >
+                Masuk ke panel
+              </Link>
+            </Button>
           ]}
           title="Login Panel"
         >
@@ -177,13 +195,15 @@ export default function Page() {
           ref={emailRef}
           className="mt-5"
           extra={[
-            <Link
-              key={"email"}
-              href={`https://${data?.wordpressHosting.domain}/wp-admin`}
-              target="_blank"
-            >
-              Masuk ke WordPress
-            </Link>,
+            <Button type="link">
+              <Link
+                key={"wordpress"}
+                href={`https://${data?.wordpressHosting.domain}/wp-admin`}
+                target="_blank"
+              >
+                Masuk ke WordPress
+              </Link>
+            </Button>
           ]}
           title="Login Admin WordPress"
         >

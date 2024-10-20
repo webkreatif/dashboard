@@ -42,6 +42,10 @@ export async function getDetail({
     },
   );
 
+  if (!res.ok) {
+    throw new Error("Failed to fetch data");
+  }
+
   const result = await res.json();
 
   return result.data;
@@ -71,4 +75,32 @@ export async function getGuides(): Promise<WordpressGuide> {
   const result = await res.json();
 
   return result;
+}
+
+export async function getLoginPanelUrl({
+  id,
+  token,
+}: {
+  id: string;
+  token: string;
+}): Promise<string> {
+  const res = await fetch(
+    process.env.BASE_API_URL + "/detail/wordpress-hosting/" + id + "/panel",
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Api-Key": process.env.API_KEY!,
+        Authorization: token,
+      },
+    },
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch data");
+  }
+
+  const result = await res.json();
+
+  return result.data;
 }
