@@ -58,19 +58,20 @@ export default function Home() {
     return <Loading />;
   }
 
+  // @ts-ignore
   const tableData: DataType[] = userData.checkouts.map((item: Checkout) => ({
+    key: item.id,
     id: item.id,
     type: item.type,
     createdAt: formatDate(item.createdAt as unknown as Date),
     status: (
       <p
-        className={`${
-          item.status.toLowerCase() === "paid"
-            ? "text-success"
-            : item.status.toLowerCase() === "pending"
-              ? ""
-              : "text-danger"
-        }`}
+        className={`${item.status.toLowerCase() === "paid"
+          ? "text-success"
+          : item.status.toLowerCase() === "pending"
+            ? ""
+            : "text-danger"
+          }`}
       >
         {item.status}
       </p>
