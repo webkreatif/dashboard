@@ -106,7 +106,7 @@ export default function Home() {
       },
       {
         label: "Dibayar oleh",
-        children: userData.fullName,
+        children: userData?.fullName,
         span: 2,
       },
       {
