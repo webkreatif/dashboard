@@ -56,11 +56,7 @@ export async function getTicketDetail(
     },
   });
 
-  if (res.ok) {
-    const data = await res.json();
+  const data = await res.json();
 
-    return data.data as Data;
-  }
-
-  return null;
+  return data.data as Data;
 }

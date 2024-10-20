@@ -16,7 +16,7 @@ export default function Page() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const user = useContext(FirebaseUserContext);
-  const { data, isPending } = useQuery({
+  const { data, isPending, isError } = useQuery({
     queryKey: ["user", "tickets", searchParams.get("id")],
     queryFn: async () => {
       const token = await user?.getIdToken();
@@ -26,12 +26,12 @@ export default function Page() {
     enabled: !!user && !!searchParams.get("id"),
   });
 
-  if (!searchParams.get("id")) {
+  if (!searchParams.get("id") || isError) {
     return router.push("/tickets");
   }
 
   if (isPending) {
-    return <Loading />;
+    return <Loading fullScreen={false} />;
   }
 
   return (
@@ -50,7 +50,7 @@ export default function Page() {
             <List.Item.Meta
               avatar={
                 data?.users.find((user) => user.id === item.userid)?.role ===
-                "visitor" ? (
+                  "visitor" ? (
                   <UserOutlined />
                 ) : (
                   <CustomerServiceOutlined />
@@ -59,7 +59,7 @@ export default function Page() {
               description={item.message}
               title={
                 (data?.users.find((user) => user.id === item.userid)?.role ===
-                "visitor"
+                  "visitor"
                   ? "Anda"
                   : data?.users.find((user) => user.id === item.userid)?.name) +
                 ` - ${formatDate(item.datecreated)}`
