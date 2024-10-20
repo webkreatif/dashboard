@@ -54,7 +54,7 @@ export default function Home() {
           number={
             userData.checkouts.filter(
               (v: any) => v.status.toLowerCase() === "paid",
-            ).length
+            ).length.toString()
           }
           title="Sudah dibayar"
         />
@@ -63,13 +63,13 @@ export default function Home() {
           number={
             userData.checkouts.filter(
               (v: any) => v.status.toLowerCase() === "pending",
-            ).length
+            ).length.toString()
           }
           title="Belum dibayar"
         />
         <HomeCard
           href="/checkouts"
-          number={userData.checkouts.length}
+          number={userData.checkouts.length.toString()}
           title="Total Order"
         />
         <Badge.Ribbon text={`${data?.open ?? 0} Tiket terbuka`}>
