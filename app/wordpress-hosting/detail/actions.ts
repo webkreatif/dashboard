@@ -56,11 +56,9 @@ export interface WordpressGuide {
 }
 
 export interface Datum {
-  id: number;
-  date_created: Date;
-  date_updated: null;
-  name: string;
-  url: string;
+  id: string;
+  title: string;
+  href: string;
 }
 
 export async function getGuides(): Promise<WordpressGuide> {

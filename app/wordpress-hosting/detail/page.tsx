@@ -137,8 +137,8 @@ export default function Page() {
           <ul>
             {guides?.data.map((guide) => (
               <li key={guide.id}>
-                <Link href={guide.url} target="_blank">
-                  {guide.name}
+                <Link href={guide.href} target="_blank">
+                  {guide.title}
                 </Link>
               </li>
             ))}
