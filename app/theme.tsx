@@ -52,7 +52,7 @@ export default function Theme({
           {userData && (
             <Layout.Sider
               breakpoint="lg"
-              className="overflow-auto lg:h-screen lg:fixed lg:top-0 lg:bottom-0 bg-background py-10 lg:py-6 z-10"
+              className="overflow-auto lg:h-screen lg:fixed lg:top-0 lg:bottom-0 bg-background py-10 lg:py-6 z-10 shadow-md"
               collapsed={collapsed}
               collapsedWidth="0"
               trigger={null}
