@@ -21,7 +21,7 @@ jobs:
         run: echo "::set-output name=VERSION::${GITHUB_REF#refs/tags/v}"
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@5d8785b43a795ee002a17dbf1a2235dc1997224b
+        uses: docker/login-action@06895751d15a223ec091bea144ad5c7f50d228d0
         if: ${{ github.event_name != 'pull_request' }}
         with:
           registry: ghcr.io
