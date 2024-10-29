@@ -2,6 +2,7 @@ import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import clsx from "clsx";
 import { Rubik } from "next/font/google";
+import { GoogleTagManager } from '@next/third-parties/google'
 
 import { Providers } from "./providers";
 import Context from "./context";
@@ -40,6 +41,7 @@ export default function RootLayout({
 }) {
   return (
     <html suppressHydrationWarning lang="en">
+      <GoogleTagManager gtmId="GTM-K2J8RJ3T" />
       <body
         className={clsx(
           "min-h-screen bg-background font-sans antialiased selection:bg-primary selection:text-foreground light:selection:text-background",
