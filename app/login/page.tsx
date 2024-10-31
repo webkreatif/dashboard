@@ -44,7 +44,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat masuk ke akun Anda",
+            "Terjadi kesalahan saat masuk ke akun Anda",
         );
       })
       .finally(() => {

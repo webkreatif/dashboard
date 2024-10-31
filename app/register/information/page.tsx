@@ -70,7 +70,7 @@ export default function Page() {
       {contextHolder}
       <Card bordered={false}>
         <Card.Grid
-          className="bg-primary w-1/2 hidden lg:block"
+          className="bg-[url('/server.jpg')] bg-cover bg-center w-1/2 hidden lg:block"
           hoverable={false}
         />
         <Card.Grid
@@ -151,116 +151,6 @@ export default function Page() {
           </Form>
         </Card.Grid>
       </Card>
-      {/* <Card
-        className="px-6 py-4 rounded-none w-full max-w-screen-sm"
-        shadow="md"
-      >
-        <CardHeader className="flex flex-col gap-y-6">
-          <Image
-            alt="Logo"
-            height={100}
-            src="/logo-transparent.png"
-            width={100}
-          />
-          <h1 className="text-xl md:text-3xl font-semibold text-center mb-3">
-            Masukkan Informasi Anda
-          </h1>
-          {errorMessage && (
-            <p className="text-red-500 text-sm text-center">{errorMessage}</p>
-          )}
-        </CardHeader>
-        <form onSubmit={register}>
-          <CardBody className="flex flex-col gap-y-12">
-            <div>
-              <h2 className="text-base md:text-lg">Informasi Pengguna</h2>
-              <div className="md:flex gap-x-4">
-                <Input
-                  isRequired
-                  required
-                  label="Nama Pengguna"
-                  labelPlacement="outside"
-                  name="username"
-                  radius="none"
-                  variant="faded"
-                />
-                <Input
-                  isRequired
-                  required
-                  label="Nama Lengkap"
-                  labelPlacement="outside"
-                  name="fullName"
-                  radius="none"
-                  variant="faded"
-                />
-              </div>
-              <div className="md:flex gap-x-4">
-                <Input
-                  isRequired
-                  required
-                  label="Nomor Telepon"
-                  labelPlacement="outside"
-                  name="phoneNumber"
-                  radius="none"
-                  variant="faded"
-                />
-              </div>
-            </div>
-            <div>
-              <h2 className="text-base md:text-lg">Alamat Pembayaran</h2>
-              <div className="md:flex gap-x-4">
-                <Input
-                  isRequired
-                  required
-                  label="Alamat"
-                  labelPlacement="outside"
-                  name="address"
-                  radius="none"
-                  variant="faded"
-                />
-                <Input
-                  isRequired
-                  required
-                  label="Kota"
-                  labelPlacement="outside"
-                  name="city"
-                  radius="none"
-                  variant="faded"
-                />
-              </div>
-              <div className="md:flex gap-x-4">
-                <Input
-                  isRequired
-                  required
-                  label="Provinsi"
-                  labelPlacement="outside"
-                  name="state"
-                  radius="none"
-                  variant="faded"
-                />
-                <Input
-                  isRequired
-                  required
-                  label="Kode Pos"
-                  labelPlacement="outside"
-                  name="zip"
-                  radius="none"
-                  variant="faded"
-                />
-              </div>
-            </div>
-          </CardBody>
-          <CardFooter className="mt-10 flex flex-col gap-y-4">
-            <Button
-              className="w-full"
-              color="primary"
-              radius="none"
-              type="submit"
-            >
-              Konfirmasi
-            </Button>
-          </CardFooter>
-        </form>
-      </Card> */}
     </main>
   );
 }

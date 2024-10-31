@@ -4,7 +4,10 @@ import { Card, Form, Input, Button, message } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import { useContext, useState } from "react";
-import { createUserWithEmailAndPassword, validatePassword } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  validatePassword,
+} from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -40,7 +43,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-          "Terjadi kesalahan saat membuat akun Anda",
+            "Terjadi kesalahan saat membuat akun Anda",
         );
       });
   }
@@ -85,16 +88,17 @@ export default function Page() {
 
                     return Promise.resolve();
                   },
-                  message: "Password harus memiliki huruf besar, kecil, angka, dan simbol"
+                  message:
+                    "Password harus memiliki huruf besar, kecil, angka, dan simbol",
                 },
                 {
                   min: 8,
-                  message: "Password harus memiliki minimal 8 karakter"
+                  message: "Password harus memiliki minimal 8 karakter",
                 },
                 {
                   max: 4096,
-                  message: "Password harus memiliki maksimal 4096 karakter"
-                }
+                  message: "Password harus memiliki maksimal 4096 karakter",
+                },
               ]}
             >
               <Input.Password placeholder="Password" />
