@@ -7,8 +7,8 @@ export default function Page() {
       <Result
         extra={
           <div className="flex gap-x-3 items-center justify-center">
-            <Link href="https://wa.me/6285186654526">
-              <Button type="primary">Kontak WhatsApp</Button>
+            <Link href="/">
+              <Button type="primary">Kembali</Button>
             </Link>
             <Link href="mailto:cs@webkreatif.id">
               <Button type="primary">Kontak Email</Button>
