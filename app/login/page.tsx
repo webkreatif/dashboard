@@ -44,7 +44,7 @@ export default function Page() {
       .catch((err: FirebaseError) => {
         messageApi.error(
           authErrorMessage[err.code as keyof typeof authErrorMessage] ||
-            "Terjadi kesalahan saat masuk ke akun Anda",
+          "Terjadi kesalahan saat masuk ke akun Anda",
         );
       })
       .finally(() => {
@@ -57,7 +57,7 @@ export default function Page() {
       {contextHolder}
       <Card bordered={false}>
         <Card.Grid
-          className="bg-primary w-1/2 hidden lg:block"
+          className="bg-[url('/server.jpg')] bg-cover bg-center w-1/2 hidden lg:block"
           hoverable={false}
         />
         <Card.Grid
