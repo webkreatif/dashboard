@@ -73,7 +73,8 @@ export default function Context({ children }: { children: React.ReactNode }) {
 
     if (firebaseAuth) {
       onAuthStateChanged(firebaseAuth, (user) => {
-        if (path.includes("/auth") || path.includes("transaction-success")) return;
+        if (path.includes("/auth") || path.includes("transaction-success"))
+          return;
 
         if (!user && path !== "/login" && path !== "/register") {
           return router.push(`/login?redirect=${path}`);
