@@ -4,7 +4,14 @@ import { Card, Checkbox, Form, Input, Button, Divider, message } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useContext, useState } from "react";
-import { signInWithEmailAndPassword, setPersistence } from "firebase/auth";
+import {
+  signInWithEmailAndPassword,
+  setPersistence,
+  GoogleAuthProvider,
+  signInWithPopup,
+  browserSessionPersistence,
+  browserLocalPersistence,
+} from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -25,14 +32,39 @@ export default function Page() {
       remember: boolean;
     };
 
-    if (!values.remember) {
-      setPersistence(auth!, {
-        type: "SESSION",
-      });
-    }
+    const persistent = values.remember
+      ? browserLocalPersistence
+      : browserSessionPersistence;
 
     setLoading(true);
-    signInWithEmailAndPassword(auth!, values.email, values.password)
+    setPersistence(auth!, persistent).then(() => {
+      signInWithEmailAndPassword(auth!, values.email, values.password)
+        .then(() => {
+          if (searchParams.get("redirect")) {
+            router.push(searchParams.get("redirect") as string);
+
+            return;
+          }
+          router.push("/");
+        })
+        .catch((err: FirebaseError) => {
+          messageApi.error(
+            authErrorMessage[err.code as keyof typeof authErrorMessage] ||
+              "Terjadi kesalahan saat masuk ke akun Anda",
+          );
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    });
+  }
+  function loginGoogle() {
+    const provider = new GoogleAuthProvider();
+
+    provider.setDefaultLanguage("id");
+
+    setLoading(true);
+    signInWithPopup(auth!, provider)
       .then(() => {
         if (searchParams.get("redirect")) {
           router.push(searchParams.get("redirect") as string);
@@ -86,16 +118,20 @@ export default function Page() {
               name="email"
               rules={[{ required: true, message: "Email harus diisi" }]}
             >
-              <Input placeholder="Email" type="email" />
+              <Input autoComplete="username" placeholder="Email" type="email" />
             </Form.Item>
             <Form.Item
               name="password"
               rules={[{ required: true, message: "Password harus diisi" }]}
             >
-              <Input.Password placeholder="Password" type="password" />
+              <Input.Password
+                autoComplete="current-password"
+                placeholder="Password"
+                type="password"
+              />
             </Form.Item>
             <div className="flex justify-between items-center">
-              <Form.Item name={"remember"} valuePropName="checked">
+              <Form.Item name={"remember"}>
                 <Checkbox>Ingat saya</Checkbox>
               </Form.Item>
               <Form.Item>
@@ -116,7 +152,31 @@ export default function Page() {
 
           <Divider className="my-10">Atau</Divider>
 
-          <p className="text-center">
+          <div className="space-y-5">
+            <Button className="w-full flex" onClick={loginGoogle}>
+              <Image
+                alt="Google"
+                className="h-full w-fit mr-2"
+                height={100}
+                src={"/icons/google.svg"}
+                width={100}
+              />
+              Akun Google
+            </Button>
+
+            <Button disabled className="w-full flex">
+              <Image
+                alt="Google"
+                className="h-full w-fit mr-2"
+                height={100}
+                src={"/icons/facebook.svg"}
+                width={100}
+              />
+              Akun Facebook
+            </Button>
+          </div>
+
+          <p className="text-center mt-10">
             Belum punya akun?
             <Link
               className="text-primary"
