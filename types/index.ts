@@ -25,7 +25,7 @@ export interface TotalFee {
 }
 
 export interface Pack {
-  id: number;
+  id: number | string;
   date_updated: null;
   name: string;
   feature: string[];

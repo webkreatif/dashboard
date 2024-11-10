@@ -112,3 +112,29 @@ export async function createCheckout(
 
   return result.data;
 }
+
+export async function createWordPressTrial(
+  token: string,
+  data: {
+    username: string;
+    password: string;
+    domain: string;
+  },
+): Promise<boolean> {
+  const res = await fetch(
+    process.env.BASE_API_URL + "/checkout/trial/wordpress-hosting",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Api-Key": process.env.API_KEY!,
+        Authorization: token,
+      },
+      body: JSON.stringify({
+        data
+      }),
+    },
+  );
+
+  return res.ok;
+}

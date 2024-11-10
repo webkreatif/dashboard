@@ -23,6 +23,7 @@ import {
   checkDomainAvailable,
   checkUser,
   createCheckout,
+  createWordPressTrial,
   getGross,
   getWordPressProduct,
 } from "./actions";
@@ -99,7 +100,7 @@ export default function Page() {
   }
 
   function nextStep() {
-    if (!details.duration || !details.package || !details.payment)
+    if ((!details.duration || !details.package || !details.payment) && details.package?.id !== "free")
       return messageApi.error("Data wajib diisi");
 
     setCurrentStep((prev) => prev + 1);
@@ -110,12 +111,21 @@ export default function Page() {
     if (!details.domain || !details.user || !details.password)
       return messageApi.error("Data wajib diisi");
 
-    if (!details.gross) return;
-
     setLoading(true);
 
-    user?.getIdToken().then((token) => {
-      createCheckout(
+    user?.getIdToken().then(async (token) => {
+      if (details.package?.id === "free") {
+        return await createWordPressTrial(token, {
+          domain: details.domain!,
+          password: details.password!,
+          username: details.user!,
+        }).then((data) => {
+          if (!data) return messageApi.error("Gagal membuat order");
+          router.push("/wordpress-hosting");
+        })
+      }
+
+      await createCheckout(
         token,
         {
           data: {
@@ -131,8 +141,7 @@ export default function Page() {
         .then((data) => {
           router.push(data.redirectUrl);
         })
-        .finally(() => setLoading(false));
-    });
+    }).finally(() => setLoading(false));
   }
 
   if (!user || methods.isPending || pckgs.isPending) {
@@ -178,9 +187,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                  ?.price!,
-              )
+              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                ?.price!,
+            )
             : "-",
       },
       {
@@ -256,59 +265,106 @@ export default function Page() {
             </Badge.Ribbon>
           ))}
         </div>
-
-        <div className="mt-10">
-          <h2 className="font-semibold text-xl">2. Pilih durasi hosting</h2>
-
-          <div className="flex flex-wrap gap-3 mt-5">
-            {Array.from({ length: 12 }, (_, index) => {
-              return (
-                <Button
-                  key={index}
-                  type={details.duration === index + 1 ? "primary" : "default"}
-                  onClick={() =>
-                    setDetails({ ...details, duration: index + 1 })
-                  }
-                >
-                  {index + 1} Bulan
-                </Button>
-              );
-            })}
+        <Card
+          className="w-full mt-3"
+          actions={[
+            ,
+          ]}
+          title={"Mini"}
+        >
+          <div className="flex">
+            <ul className="*:capitalize space-y-2 *:font-">
+              <li>1 Website WordPress</li>
+              <li>500Mb SSD</li>
+              <li>1 Database</li>
+              <li>Subdomain Gratis</li>
+            </ul>
           </div>
-        </div>
 
-        <div className="mt-10">
-          <h2 className="font-semibold text-xl">3. Pilih metode pembayaran</h2>
-
-          <div className="flex flex-wrap gap-3 mt-5">
-            {methods.data?.map((method) => (
-              <Button
-                key={method.code}
-                type={
-                  details.payment?.code === method.code ? "primary" : "default"
+          <div className="flex justify-between items-center mt-10 flex-col lg:flex-row gap-y-5">
+            <p className="font-semibold">
+              Gratis untuk 2 hari pertama
+            </p>
+            <Button
+              className="font-semibold"
+              type={
+                details.package?.id.toString() === "free" ? "primary" : "default"
+              }
+              onClick={() => setDetails({
+                ...details, package: {
+                  date_updated: null,
+                  feature: [],
+                  id: "free",
+                  name: "Free",
+                  price: 0,
                 }
-                onClick={() => setDetails({ ...details, payment: method })}
-              >
-                <Image
-                  alt=""
-                  className="w-5"
-                  height={1000}
-                  src={method.icon_url}
-                  width={1000}
-                />
-                {method.name}
-              </Button>
-            ))}
+              })}
+            >
+              {details.package?.id.toString() === "free"
+                ? "Paket ini dipilih"
+                : "Pilih paket ini"}
+            </Button>
           </div>
-        </div>
+        </Card>
 
-        <div className="mt-10">
-          <h2 className="font-semibold text-xl">Rincian pembayaran</h2>
+        {
+          details.package?.id !== "free" && (
+            <>
+              <div className="mt-10">
+                <h2 className="font-semibold text-xl">2. Pilih durasi hosting</h2>
 
-          <div className="flex flex-wrap gap-3 mt-5">
-            <Descriptions items={descItem} />
-          </div>
-        </div>
+                <div className="flex flex-wrap gap-3 mt-5">
+                  {Array.from({ length: 12 }, (_, index) => {
+                    return (
+                      <Button
+                        key={index}
+                        type={details.duration === index + 1 ? "primary" : "default"}
+                        onClick={() =>
+                          setDetails({ ...details, duration: index + 1 })
+                        }
+                      >
+                        {index + 1} Bulan
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-10">
+                <h2 className="font-semibold text-xl">3. Pilih metode pembayaran</h2>
+
+                <div className="flex flex-wrap gap-3 mt-5">
+                  {methods.data?.map((method) => (
+                    <Button
+                      key={method.code}
+                      type={
+                        details.payment?.code === method.code ? "primary" : "default"
+                      }
+                      onClick={() => setDetails({ ...details, payment: method })}
+                    >
+                      <Image
+                        alt=""
+                        className="w-5"
+                        height={1000}
+                        src={method.icon_url}
+                        width={1000}
+                      />
+                      {method.name}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-10">
+                <h2 className="font-semibold text-xl">Rincian pembayaran</h2>
+
+                <div className="flex flex-wrap gap-3 mt-5">
+                  <Descriptions items={descItem} />
+                </div>
+              </div>
+            </>
+          )
+        }
 
         <div className="flex justify-end">
           <Button className="mt-10" type="primary" onClick={() => nextStep()}>
@@ -496,29 +552,33 @@ export default function Page() {
       },
       {
         label: "Durasi hosting",
-        children: `${details.duration} Bulan`,
+        children: details.package?.id === "free" ? "2 Hari" : `${details.duration} Bulan`,
       },
       {
         label: "Metode pembayaran",
         children: details.payment?.name,
+        className: details.package?.id === "free" ? "hidden" : ""
       },
       {
         label: "Harga perbulan",
         children:
           pckgs && details.package
             ? formatCurrency(
-                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                  ?.price!,
-              )
+              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                ?.price!,
+            )
             : "-",
+        className: details.package?.id === "free" ? "hidden" : ""
       },
       {
         label: "Estimasi",
         children: details.gross ? formatCurrency(details.gross.amount) : "-",
+        className: details.package?.id === "free" ? "hidden" : ""
       },
       {
         label: "Fee",
         children: details.gross ? formatCurrency(details.gross.tax) : "-",
+        className: details.package?.id === "free" ? "hidden" : ""
       },
       {
         label: "Total pembayaran",
@@ -526,6 +586,7 @@ export default function Page() {
           ? formatCurrency(details.gross.amount + details.gross.tax)
           : "-",
         span: 3,
+        className: details.package?.id === "free" ? "hidden" : ""
       },
       {
         label: null,
@@ -564,17 +625,17 @@ export default function Page() {
 
         <div className="mt-20">
           <Descriptions
-            className="font-semibold"
+            className={details.package?.id === "free" ? "hidden" : "font-semibold"}
             items={[
               {
                 label: "Metode pembayaran",
-                children: details.payment?.name,
+                children: details.payment?.name
               },
               {
                 label: "Total pembayaran",
-                children: formatCurrency(
+                children: details.gross ? formatCurrency(
                   details.gross!.amount + details.gross!.tax,
-                ),
+                ) : "-",
               },
             ]}
             layout="vertical"
