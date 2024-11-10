@@ -131,7 +131,7 @@ export async function createWordPressTrial(
         Authorization: token,
       },
       body: JSON.stringify({
-        data
+        data,
       }),
     },
   );
