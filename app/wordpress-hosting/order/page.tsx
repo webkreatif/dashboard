@@ -192,9 +192,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                  ?.price!,
-              )
+              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                ?.price!,
+            )
             : "-",
       },
       {
@@ -482,6 +482,10 @@ export default function Page() {
                         return Promise.reject("Nama user tidak valid");
                       }
 
+                      if (/^[A-Za-z]+$/.test(value)) {
+                        return Promise.reject("Nama user tidak valid");
+                      }
+
                       const token = await user?.getIdToken();
 
                       const available = await checkUser({
@@ -573,9 +577,9 @@ export default function Page() {
         children:
           pckgs && details.package
             ? formatCurrency(
-                pckgs.data?.find((pkg) => pkg.id === details.package?.id)
-                  ?.price!,
-              )
+              pckgs.data?.find((pkg) => pkg.id === details.package?.id)
+                ?.price!,
+            )
             : "-",
         className: details.package?.id === "free" ? "hidden" : "",
       },
