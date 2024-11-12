@@ -468,7 +468,7 @@ export default function Page() {
                     message: "Nama user minimal 3 karakter",
                   },
                   {
-                    pattern: /^[a-zA-Z0-9-]+$/g,
+                    pattern: /^[A-Za-z]+$/g,
                     message: "Nama user tidak valid",
                   },
                   {
@@ -479,10 +479,6 @@ export default function Page() {
                         value.toLowerCase() ===
                         selectedDomain.split(".")[1].toLowerCase()
                       ) {
-                        return Promise.reject("Nama user tidak valid");
-                      }
-
-                      if (/^[A-Za-z]+$/.test(value)) {
                         return Promise.reject("Nama user tidak valid");
                       }
 
