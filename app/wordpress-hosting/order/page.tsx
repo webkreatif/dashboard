@@ -102,7 +102,7 @@ export default function Page() {
   function nextStep() {
     if (
       (!details.duration || !details.package || !details.payment) &&
-      details.package?.id !== "free"
+      details.package?.id !== "mini"
     )
       return messageApi.error("Data wajib diisi");
 
@@ -119,7 +119,7 @@ export default function Page() {
     user
       ?.getIdToken()
       .then(async (token) => {
-        if (details.package?.id === "free") {
+        if (details.package?.id === "mini") {
           return await createWordPressTrial(token, {
             domain: details.domain!,
             password: details.password!,
@@ -281,11 +281,11 @@ export default function Page() {
           </div>
 
           <div className="flex justify-between items-center mt-10 flex-col lg:flex-row gap-y-5">
-            <p className="font-semibold">Gratis untuk 2 hari pertama</p>
+            <p className="font-semibold">Gratis untuk 1 bulan pertama</p>
             <Button
               className="font-semibold"
               type={
-                details.package?.id.toString() === "free"
+                details.package?.id.toString() === "mini"
                   ? "primary"
                   : "default"
               }
@@ -295,21 +295,21 @@ export default function Page() {
                   package: {
                     date_updated: null,
                     feature: [],
-                    id: "free",
-                    name: "Free",
+                    id: "mini",
+                    name: "mini",
                     price: 0,
                   },
                 })
               }
             >
-              {details.package?.id.toString() === "free"
+              {details.package?.id.toString() === "mini"
                 ? "Paket ini dipilih"
                 : "Pilih paket ini"}
             </Button>
           </div>
         </Card>
 
-        {details.package?.id !== "free" && (
+        {details.package?.id !== "mini" && (
           <>
             <div className="mt-10">
               <h2 className="font-semibold text-xl">2. Pilih durasi hosting</h2>
@@ -559,14 +559,14 @@ export default function Page() {
       {
         label: "Durasi hosting",
         children:
-          details.package?.id === "free"
+          details.package?.id === "mini"
             ? "2 Hari"
             : `${details.duration} Bulan`,
       },
       {
         label: "Metode pembayaran",
         children: details.payment?.name,
-        className: details.package?.id === "free" ? "hidden" : "",
+        className: details.package?.id === "mini" ? "hidden" : "",
       },
       {
         label: "Harga perbulan",
@@ -577,17 +577,17 @@ export default function Page() {
                 ?.price!,
             )
             : "-",
-        className: details.package?.id === "free" ? "hidden" : "",
+        className: details.package?.id === "mini" ? "hidden" : "",
       },
       {
         label: "Estimasi",
         children: details.gross ? formatCurrency(details.gross.amount) : "-",
-        className: details.package?.id === "free" ? "hidden" : "",
+        className: details.package?.id === "mini" ? "hidden" : "",
       },
       {
         label: "Fee",
         children: details.gross ? formatCurrency(details.gross.tax) : "-",
-        className: details.package?.id === "free" ? "hidden" : "",
+        className: details.package?.id === "mini" ? "hidden" : "",
       },
       {
         label: "Total pembayaran",
@@ -595,7 +595,7 @@ export default function Page() {
           ? formatCurrency(details.gross.amount + details.gross.tax)
           : "-",
         span: 3,
-        className: details.package?.id === "free" ? "hidden" : "",
+        className: details.package?.id === "mini" ? "hidden" : "",
       },
       {
         label: null,
@@ -635,7 +635,7 @@ export default function Page() {
         <div className="mt-20">
           <Descriptions
             className={
-              details.package?.id === "free" ? "hidden" : "font-semibold"
+              details.package?.id === "mini" ? "hidden" : "font-semibold"
             }
             items={[
               {
