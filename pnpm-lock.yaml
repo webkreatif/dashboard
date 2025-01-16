@@ -46,7 +46,7 @@ importers:
         version: 5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       antd-phone-input:
         specifier: ^0.3.9
-        version: 0.3.10(antd@5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
+        version: 0.3.12(antd@5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       autoprefixer:
         specifier: 10.4.20
         version: 10.4.20(postcss@8.4.47)
@@ -1030,8 +1030,8 @@ packages:
     resolution: {integrity: sha512-bN798gFfQX+viw3R7yrGWRqnrN2oRkEkUjjl4JNn4E8GxxbjtG3FbrEIIY3l8/hrwUwIeCZvi4QuOTP4MErVug==}
     engines: {node: '>=12'}
 
-  antd-phone-input@0.3.10:
-    resolution: {integrity: sha512-oa0TXMYAdg+vy1aW0tKUcp0cwDQGt7rjqLrhk3gfqZY6i1K44SuYuusieCREvRXoPk7TLlnDXM6KF/jj/6Dnig==}
+  antd-phone-input@0.3.12:
+    resolution: {integrity: sha512-aOb+EOLeU5W0M1lzPJXAFOjxGP5RyYTMUMgKGOYOodx9AZVkrdY0YfOQ2eWNXJrNaUL0CA7qpqjaByjrjm4UwQ==}
     peerDependencies:
       antd: '>=4'
       react: '>=16'
@@ -2887,8 +2887,8 @@ packages:
       '@types/react': '>=18'
       react: '>=18'
 
-  react-phone-hooks@0.1.11:
-    resolution: {integrity: sha512-UOsHmuYKYI/T4STLUN2PPaSmvPTBBI6I0j8LpuyHJgBKB5m5XE3iAwmajYKMH+FCxOt0S5I+3uYORgs/jxZoew==}
+  react-phone-hooks@0.1.12:
+    resolution: {integrity: sha512-ilFdc0w+40hmA5DeeasrxT6CJN1mGyavCAZRbKsJinbuodVjNYe+XnJg+mw3UdaHAQqHV0oo3A0mBUOSIvc/fA==}
     peerDependencies:
       react: '>=16'
 
@@ -4556,11 +4556,11 @@ snapshots:
 
   ansi-styles@6.2.1: {}
 
-  antd-phone-input@0.3.10(antd@5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1):
+  antd-phone-input@0.3.12(antd@5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1):
     dependencies:
       antd: 5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
-      react-phone-hooks: 0.1.11(react@18.3.1)
+      react-phone-hooks: 0.1.12(react@18.3.1)
 
   antd@5.21.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
@@ -7072,7 +7072,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  react-phone-hooks@0.1.11(react@18.3.1):
+  react-phone-hooks@0.1.12(react@18.3.1):
     dependencies:
       react: 18.3.1
 
