@@ -1,4 +1,4 @@
-FROM node:20.18-alpine as build-stage
+FROM node:22.15-alpine as build-stage
 
 WORKDIR /tmp/build
 
@@ -18,7 +18,7 @@ RUN pnpm run build
 
 RUN pnpm prune --production
 
-FROM node:20.18-alpine
+FROM node:22.15-alpine
 
 RUN corepack enable && corepack prepare pnpm@latest
 
